@@ -1,0 +1,35 @@
+program DualAuthorityTreasury {
+    import "std/pq.qora";
+    account Treasury {
+        primary: Address,
+        secondary: Address,
+        policy: AuthorityPolicy,
+        nonce: u64
+    }
+    instruction initialize(primary: Mut<Signer>, secondary: Signer, treasury: Init<PDA<Treasury>>[payer: primary, seeds:["treasury", primary.key]], system: SystemProgram, policy: AuthorityPolicy) {
+        treasury.primary = primary.key;
+        treasury.secondary = secondary.key;
+        treasury.policy = policy;
+        treasury.nonce = 0;
+    }
+    instruction set_policy(primary: Signer, secondary: Signer, treasury: Mut<Account<Treasury>>[has_one: primary, has_one: secondary], policy: AuthorityPolicy, expected_nonce: u64) {
+        require(treasury.nonce == expected_nonce, AuthorityError::Replay);
+        treasury.policy = policy;
+        treasury.nonce = treasury.nonce + 1;
+    }
+    instruction deposit(primary: Mut<Signer>, treasury: Mut<Account<Treasury>>[has_one: primary], system: SystemProgram, amount: u64) {
+        system_transfer(primary, treasury, amount, system);
+    }
+    instruction withdraw_single(primary: Signer, recipient: Mut<Recipient>, treasury: Mut<Account<Treasury>>[has_one: primary], amount: u64, expected_nonce: u64) {
+        require(treasury.policy == AuthorityPolicy::Single, AuthorityError::InvalidPolicy);
+        require(treasury.nonce == expected_nonce, AuthorityError::Replay);
+        transfer_lamports(treasury, recipient, amount);
+        treasury.nonce = treasury.nonce + 1;
+    }
+    instruction withdraw_dual(primary: Signer, secondary: Signer, recipient: Mut<Recipient>, treasury: Mut<Account<Treasury>>[has_one: primary, has_one: secondary], amount: u64, expected_nonce: u64) {
+        require(treasury.policy == AuthorityPolicy::Dual, AuthorityError::InvalidPolicy);
+        require(treasury.nonce == expected_nonce, AuthorityError::Replay);
+        transfer_lamports(treasury, recipient, amount);
+        treasury.nonce = treasury.nonce + 1;
+    }
+}

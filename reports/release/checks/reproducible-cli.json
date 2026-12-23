@@ -1,0 +1,15 @@
+{
+  "name": "reproducible-cli",
+  "command": [
+    "bash",
+    "scripts/release-build.sh"
+  ],
+  "status": "PASSED",
+  "exitCode": 0,
+  "signal": null,
+  "startedAt": "2026-12-23T11:46:13.124Z",
+  "finishedAt": "2026-12-23T11:46:23.057Z",
+  "elapsedMs": 9934,
+  "platform": "linux",
+  "log": "checks/reproducible-cli.log"
+}

@@ -1,0 +1,2 @@
+// expect: duplicate declaration
+program Invalid { struct S { x: u64, x: bool } }

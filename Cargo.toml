@@ -1,0 +1,32 @@
+[workspace]
+members = ["crates/qora-compiler", "crates/qora-cli", "crates/qora-runtime", "crates/qora-pq", "crates/qora-wasm"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+rust-version = "1.100"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = "warn"
+
+# Match published Edgenet's SDK registry substitutions. Only v2-specific crates
+# come from the pinned fork; core SDK types use its compatible released versions.
+[patch."https://github.com/blueshift-gg/solana-sdk"]
+solana-address = { version = "=2.9.1", registry = "crates-io" }
+solana-hash = { version = "=4.7.0", registry = "crates-io" }
+solana-instruction = { version = "=4.0.0", registry = "crates-io" }
+solana-instruction-error = { version = "=3.1.0", registry = "crates-io" }
+solana-keypair = { version = "=4.0.1", registry = "crates-io" }
+solana-pubkey = { version = "=4.4.0", registry = "crates-io" }
+solana-sanitize = { version = "=3.0.1", registry = "crates-io" }
+solana-sdk-ids = { version = "=3.1.0", registry = "crates-io" }
+solana-sha256-hasher = { version = "=3.1.0", registry = "crates-io" }
+solana-short-vec = { version = "=3.3.0", registry = "crates-io" }
+solana-signature = { version = "=3.6.0", registry = "crates-io" }
+solana-signer = { version = "=4.0.0", registry = "crates-io" }
+solana-transaction-error = { version = "=4.1.0", registry = "crates-io" }

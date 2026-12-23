@@ -1,0 +1,2 @@
+// expect: PDA requires 1..15 seeds
+program Invalid { account State { n: u64 } instruction f(a: PDA<State> [seeds: []]) {} }

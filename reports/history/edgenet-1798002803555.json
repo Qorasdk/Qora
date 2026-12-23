@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "network": "edgenet",
+  "scope": "live-network",
+  "startedAt": "2026-12-23T05:07:15.108Z",
+  "endpoint": "https://edgenet.solana.com",
+  "wallet": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+  "identity": {
+    "genesisHash": "wnK3YuJPu95kQmNkCsSNZVphQBANPDxqXVrwBQndFWk",
+    "nodeVersion": {
+      "feature-set": 1495167912,
+      "solana-core": "5.0.0-alpha.2"
+    },
+    "checkedAt": "2026-12-23T05:07:31.072Z",
+    "evidence": "trusted RPC genesis comparison"
+  },
+  "funding": {
+    "airdrop": {
+      "network": "edgenet",
+      "address": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+      "timestamp": "2026-12-23T04:56:31.000Z",
+      "requestedLamports": 20000000000,
+      "result": {
+        "http": 200,
+        "retryAfter": null,
+        "body": {
+          "jsonrpc": "2.0",
+          "result": "5AXsA9u4ySmTinYDXcqgAVZBMbWxLJZK5WgqxaKFjPJxxDyhjnd5cXiqscB1rk344c2GvzS3cnnjXGFPhDxbobW4",
+          "id": 1
+        }
+      }
+    },
+    "balanceLamports": 20000000000,
+    "estimate": {
+      "kind": "conservative rent quotes plus estimated fee/test reserve; not a fee guarantee",
+      "programs": [
+        {
+          "name": "counter",
+          "artifactBytes": 94424,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 658395120,
+          "temporaryBufferRentLamports": 658339440,
+          "estimatedFeeAllowanceLamports": 1110000
+        },
+        {
+          "name": "registry",
+          "artifactBytes": 93240,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 650154480,
+          "temporaryBufferRentLamports": 650098800,
+          "estimatedFeeAllowanceLamports": 1100000
+        },
+        {
+          "name": "vault",
+          "artifactBytes": 101960,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 710845680,
+          "temporaryBufferRentLamports": 710790000,
+          "estimatedFeeAllowanceLamports": 1200000
+        },
+        {
+          "name": "token",
+          "artifactBytes": 149376,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 1040861040,
+          "temporaryBufferRentLamports": 1040805360,
+          "estimatedFeeAllowanceLamports": 1720000
+        },
+        {
+          "name": "migration",
+          "artifactBytes": 85848,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 598706160,
+          "temporaryBufferRentLamports": 598650480,
+          "estimatedFeeAllowanceLamports": 1020000
+        },
+        {
+          "name": "recovery",
+          "artifactBytes": 106704,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 743863920,
+          "temporaryBufferRentLamports": 743808240,
+          "estimatedFeeAllowanceLamports": 1250000
+        },
+        {
+          "name": "multisig",
+          "artifactBytes": 114504,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 798151920,
+          "temporaryBufferRentLamports": 798096240,
+          "estimatedFeeAllowanceLamports": 1340000
+        },
+        {
+          "name": "amm",
+          "artifactBytes": 169784,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 1182900720,
+          "temporaryBufferRentLamports": 1182845040,
+          "estimatedFeeAllowanceLamports": 1950000
+        }
+      ],
+      "testReserveLamports": 200000000,
+      "requiredLamports": 7786545600,
+      "additionalLamports": 0
+    },
+    "finalBalanceLamports": 20000000000
+  },
+  "deployments": [
+    {
+      "name": "counter",
+      "status": "FAILED",
+      "programId": null,
+      "requestedProgramId": "F4fr6eRsmn7jav5s9LTcKfn13HH9ZHTWPsmXiR5wsgTL",
+      "bufferAddress": "9rnn26DdiewVJAuUBLjZGH84E8Wn1VRXRXMMiK5DYaao",
+      "artifactSha256": "6ae82ada0c02a19e5e2cbc77107333bff56179fd1d36e22b3909cbcb55daebba",
+      "reason": "Deployment tool exited 1: error: Invalid value for '--buffer <BUFFER_SIGNER>': unrecognized signer source"
+    },
+    {
+      "name": "registry",
+      "status": "FAILED",
+      "programId": null,
+      "requestedProgramId": "Cef1EUTwqNzVMbRUn49wC2ZdJyjFLJedBCy9Tqjfj6Mq",
+      "bufferAddress": "CxrzzfNuusmGCMDbnknatrruJbkr3foMUQvsbdAc6YCJ",
+      "artifactSha256": "d27d58b2f31fa5312d9c0bce6bf7e4cbb8049e9e2dcfcd3bac9f25609f5a6d22",
+      "reason": "Deployment tool exited 1: error: Invalid value for '--fee-payer <KEYPAIR>': unrecognized signer source"
+    },
+    {
+      "name": "vault",
+      "status": "FAILED",
+      "programId": null,
+      "requestedProgramId": "6gjVG4JDCr6wQHSEKws5QEAmj1AAuU1ZuuNY7oToyVf5",
+      "bufferAddress": "9G2MncJTRQGDEBXRiAkFNDoiVDXC5ZiWFj4iKzADSyex",
+      "artifactSha256": "156c77d42b0fff49db832f57e3d58374fd7ddbd2aca77b3203b04dfab54607fd",
+      "reason": "Deployment tool exited 1: error: Invalid value for '--program-id <PROGRAM_ID>': unrecognized signer source"
+    },
+    {
+      "name": "token",
+      "status": "FAILED",
+      "programId": null,
+      "requestedProgramId": "2vgTgCJFeaeJ5GL7DCA9TddkDU4L7xvs43JQUXQTSXQG",
+      "bufferAddress": "BvGfExkTN24hFSB95jg3yygY6qjh3SM1x6KPfWHphxBX",
+      "artifactSha256": "7702024698c436882e31c79fddba44252d3ef2640dfe1c84f019047673012b9a",
+      "reason": "Deployment tool exited 1: error: Invalid value for '--fee-payer <KEYPAIR>': unrecognized signer source"
+    },
+    {
+      "name": "migration",
+      "status": "FAILED",
+      "programId": null,
+      "requestedProgramId": "BCxLhPJLZkayrdeAxzPEB16QD8zFw7btKYAcpMv12H1G",
+      "bufferAddress": "9htRDNTq12UfZTd61Dhm63KCvgDeCipTQSSJ2htH6dTa",
+      "artifactSha256": "c37b675d8b2ee4747cf828275ae72c9beed26a6d6d040f704a8db30165922002",
+      "reason": "Deployment tool exited 1: error: Invalid value for '--upgrade-authority <UPGRADE_AUTHORITY_SIGNER>': unrecognized signer source"
+    },
+    {
+      "name": "recovery",
+      "status": "FAILED",
+      "programId": null,
+      "requestedProgramId": "B6AXdZed4knpqJpqmN4Usu7M7UmpCFYVSzFgDH2xwTvB",
+      "bufferAddress": "FRxH4wi5N6sExT3CRf1MNAB5tKfABA4g3RXzh8tGtmf4",
+      "artifactSha256": "19dbbdb5f1ee3e6c07dd6034d06270fce04a93ee1e1e1ff0bf6224958e9833e7",
+      "reason": "Deployment tool exited 1: error: Invalid value for '--fee-payer <KEYPAIR>': unrecognized signer source"
+    },
+    {
+      "name": "multisig",
+      "status": "FAILED",
+      "programId": null,
+      "requestedProgramId": "G74HfTMZDYHUKLi1njCXqSwLLnSZHymhkL7wERX1f24r",
+      "bufferAddress": "4mDwwF7Xibq9BbR4ZTaS53SHdwwsEKH69VyvdY9VyAUU",
+      "artifactSha256": "e6866fadbd99fd45b98c4f22fb90dad1679852a7a3591e82f2a31c4e65340c4f",
+      "reason": "Deployment tool exited 1: error: Invalid value for '--buffer <BUFFER_SIGNER>': unrecognized signer source"
+    },
+    {
+      "name": "amm",
+      "status": "FAILED",
+      "programId": null,
+      "requestedProgramId": "A23opkhhE9jjjk5aTD1c16gY4Bh7FQHNxivUF1rekb4k",
+      "bufferAddress": "AsPRy2Tfc2rqDJsHZ3ifMYQjyAgvpTVCurgP71b6X5oL",
+      "artifactSha256": "fa309de4117f156641e8a5f18a02df94393ec39fea596be5593e4be95b924a93",
+      "reason": "Deployment tool exited 1: error: Invalid value for '--program-id <PROGRAM_ID>': unrecognized signer source"
+    }
+  ],
+  "tests": [],
+  "transactions": [],
+  "limitations": [],
+  "status": "FAILED",
+  "capabilities": {
+    "endpoint": "https://edgenet.solana.com",
+    "checkedAt": "2026-12-23T05:07:17.898Z",
+    "researchDate": "2026-12-22",
+    "genesisHash": "wnK3YuJPu95kQmNkCsSNZVphQBANPDxqXVrwBQndFWk",
+    "nodeVersion": "5.0.0-alpha.2",
+    "nativeMlDsa44": {
+      "status": "SUPPORTED",
+      "reason": "published Edgenet genesis and finalized v1/v2/8192-byte feature accounts match; native execution is separately tested",
+      "experimental": true
+    },
+    "versions": {
+      "0": {
+        "status": "SUPPORTED",
+        "reason": "established Solana v0 format",
+        "experimental": false
+      },
+      "1": {
+        "status": "SUPPORTED",
+        "reason": "active feature account reported by finalized RPC",
+        "experimental": false
+      },
+      "2": {
+        "status": "SUPPORTED",
+        "reason": "published Edgenet genesis and finalized v1/v2/8192-byte feature accounts match; native execution is separately tested",
+        "experimental": true
+      },
+      "legacy": {
+        "status": "SUPPORTED",
+        "reason": "established Solana legacy format",
+        "experimental": false
+      }
+    },
+    "maxSerializedBytes": {
+      "0": 1232,
+      "1": 8192,
+      "2": 8192,
+      "legacy": 1232
+    },
+    "runtimeAlgorithmIntrospection": {
+      "status": "UNSUPPORTED",
+      "reason": "the supported program ABI exposes is_signer, not authenticated signature-scheme metadata",
+      "experimental": false
+    },
+    "features": [
+      {
+        "address": "txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL",
+        "active": true,
+        "activationSlot": "0",
+        "contextSlot": 2456125,
+        "reason": "active feature account reported by finalized RPC"
+      },
+      {
+        "address": "8KTXNkRZFexjDHadwxurDbhuchNWptwkzPxVTgVDCMy9",
+        "active": true,
+        "activationSlot": "0",
+        "contextSlot": 2456125,
+        "reason": "active feature account reported by finalized RPC"
+      },
+      {
+        "address": "TxV2Dev111111111111111111111111111111111111",
+        "active": true,
+        "activationSlot": "0",
+        "contextSlot": 2456127,
+        "reason": "active feature account reported by finalized RPC"
+      }
+    ],
+    "evidence": "rpc-reported",
+    "nativeVerification": "NOT_RUN"
+  },
+  "updatedAt": "2026-12-23T05:07:31.919Z",
+  "finishedAt": "2026-12-23T05:07:31.919Z"
+}

@@ -1,0 +1,2 @@
+// expect: instructions cannot
+program Invalid { instruction f() -> u64 { return 1; } }

@@ -1,0 +1,2 @@
+// expect: undefined function
+program Invalid { function f() { missing(); } }

@@ -1,0 +1,12 @@
+import {spawn} from 'node:child_process';
+import {mkdirSync,createWriteStream,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+const [name,command,...args]=process.argv.slice(2);
+if(!/^[a-z0-9-]+$/.test(name??'')||!command)throw new Error('usage: node scripts/record-check.mjs NAME COMMAND [ARGS...]');
+const directory=resolve('reports/release/checks');mkdirSync(directory,{recursive:true});
+const start=Date.now(),startedAt=new Date().toISOString();const log=createWriteStream(`${directory}/${name}.log`);
+console.log(`START ${name}`);
+const child=spawn(command,args,{stdio:['ignore','pipe','pipe'],windowsHide:true,shell:false});
+child.stdout.pipe(log,{end:false});child.stderr.pipe(log,{end:false});
+let spawnError;child.on('error',e=>{spawnError=String(e);log.write(spawnError+'\n');});
+child.on('close',(code,signal)=>{log.end();const result={name,command:[command,...args],status:code===0?'PASSED':'FAILED',exitCode:code,signal,startedAt,finishedAt:new Date().toISOString(),elapsedMs:Date.now()-start,platform:process.platform,log:`checks/${name}.log`,...(spawnError?{error:spawnError}:{})};writeFileSync(`${directory}/${name}.json`,JSON.stringify(result,null,2)+'\n');console.log(`${name}: ${result.status} (${result.elapsedMs} ms)`);process.exitCode=code===0?0:1;});

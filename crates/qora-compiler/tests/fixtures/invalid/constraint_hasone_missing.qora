@@ -1,0 +1,2 @@
+// expect: has_one requires an Address field
+program Invalid { account State { n: u64 } instruction f(a: Account<State> [has_one: s], s: Signer) {} }

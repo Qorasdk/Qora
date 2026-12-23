@@ -1,0 +1,2 @@
+// expect: seeds and bump require PDA
+program Invalid { account State { n: u64 } instruction f(a: Account<State> [seeds: [1]]) {} }

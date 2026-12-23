@@ -1,0 +1,22 @@
+struct MultisigPolicy { members: Array<Address, 3>, threshold: u8, epoch: u64 }
+struct MultisigApprovals { first: bool, second: bool, third: bool, epoch: u64 }
+error MultisigError { InvalidPolicy, NotMember, Duplicate, Stale, Threshold }
+function multisig_valid(policy: MultisigPolicy) -> bool {
+    return policy.threshold >= 1 && policy.threshold <= 3 && policy.members[0] != policy.members[1] && policy.members[0] != policy.members[2] && policy.members[1] != policy.members[2];
+}
+function multisig_approve(policy: MultisigPolicy, votes: MultisigApprovals, signer: Address) -> MultisigApprovals {
+    require(multisig_valid(policy), MultisigError::InvalidPolicy);
+    require(votes.epoch == policy.epoch, MultisigError::Stale);
+    let mut result: MultisigApprovals = votes;
+    if (signer == policy.members[0]) { require(!votes.first, MultisigError::Duplicate); result.first = true; }
+    else { if (signer == policy.members[1]) { require(!votes.second, MultisigError::Duplicate); result.second = true; }
+    else { require(signer == policy.members[2], MultisigError::NotMember); require(!votes.third, MultisigError::Duplicate); result.third = true; } }
+    return result;
+}
+function multisig_ready(policy: MultisigPolicy, votes: MultisigApprovals) -> bool {
+    let mut count: u8 = 0;
+    if (votes.first) { count = count + 1; }
+    if (votes.second) { count = count + 1; }
+    if (votes.third) { count = count + 1; }
+    return multisig_valid(policy) && votes.epoch == policy.epoch && count >= policy.threshold;
+}

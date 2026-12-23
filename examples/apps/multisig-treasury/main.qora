@@ -1,0 +1,71 @@
+program MultisigTreasury {
+    import "qora.multisig";
+    import "qora.system";
+    import "qora.accounts";
+    account Treasury {
+        policy: MultisigPolicy,
+        nonce: u64
+    }
+    account Proposal {
+        treasury: Address,
+        proposer: Address,
+        recipient: Address,
+        amount: u64,
+        nonce: u64,
+        approvals: MultisigApprovals,
+        executed: bool
+    }
+    error TreasuryError {
+        InvalidPolicy,
+        Replay,
+        Executed,
+        Recipient,
+        Amount
+    }
+    instruction initialize(creator: Mut<Signer>, treasury: Init<PDA<Treasury>>[payer: creator, seeds:["treasury", creator.key]], system: SystemProgram, members: Array<Address, 3>, threshold: u8) {
+        let policy: MultisigPolicy = MultisigPolicy {
+            members: members,
+            threshold: threshold,
+            epoch: 0
+        };
+        require(multisig::valid(policy), TreasuryError::InvalidPolicy);
+        treasury.policy = policy;
+        treasury.nonce = 0;
+    }
+    instruction deposit(user: Mut<Signer>, treasury: Mut<Account<Treasury>>, system: SystemProgram, amount: u64) {
+        system::transfer(user, treasury, amount, system);
+    }
+    instruction propose(proposer: Mut<Signer>, treasury: Mut<Account<Treasury>>, proposal: Init<PDA<Proposal>>[payer: proposer, seeds:["proposal", treasury.key, nonce]], system: SystemProgram, nonce: u64, recipient: Address, amount: u64) {
+        require(nonce == treasury.nonce, TreasuryError::Replay);
+        require(amount > 0, TreasuryError::Amount);
+        let empty: MultisigApprovals = MultisigApprovals {
+            first: false,
+            second: false,
+            third: false,
+            epoch: treasury.policy.epoch
+        };
+        proposal.approvals = multisig::approve(treasury.policy, empty, proposer.key);
+        proposal.treasury = treasury.key;
+        proposal.proposer = proposer.key;
+        proposal.recipient = recipient;
+        proposal.amount = amount;
+        proposal.nonce = nonce;
+        proposal.executed = false;
+        treasury.nonce = treasury.nonce + 1;
+    }
+    instruction approve(voter: Signer, treasury: Account<Treasury>, proposal: Mut<PDA<Proposal>>[seeds:["proposal", treasury.key, nonce], has_one: treasury], nonce: u64) {
+        require(! proposal.executed, TreasuryError::Executed);
+        proposal.approvals = multisig::approve(treasury.policy, proposal.approvals, voter.key);
+    }
+    instruction execute(caller: Signer, treasury: Mut<Account<Treasury>>, proposal: Mut<PDA<Proposal>>[seeds:["proposal", treasury.key, nonce], has_one: treasury], recipient: Mut<Recipient>, nonce: u64) {
+        require(! proposal.executed, TreasuryError::Executed);
+        require(multisig::ready(treasury.policy, proposal.approvals), MultisigError::Threshold);
+        require(recipient.key == proposal.recipient, TreasuryError::Recipient);
+        transfer_lamports(treasury, recipient, proposal.amount);
+        proposal.executed = true;
+    }
+    instruction close(proposer: Mut<Recipient>, treasury: Account<Treasury>, proposal: Mut<PDA<Proposal>>[seeds:["proposal", treasury.key, nonce], has_one: treasury, has_one: proposer], nonce: u64) {
+        require(proposal.executed, TreasuryError::Executed);
+        accounts::close(proposal, proposer);
+    }
+}

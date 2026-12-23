@@ -1,0 +1,16 @@
+Qora
+Copyright 2026 Qora contributors
+
+Original implementation licensed under the Apache License, Version 2.0.
+Architectural research considered Lean-Client/lean-solana-kit and
+RattleSolana/rattlec. No implementation code from those projects is included.
+They are independent projects and do not endorse Qora.
+
+Dependencies retain their own copyrights and licenses. Cargo.lock and
+pnpm-lock.yaml identify the dependencies used by this repository.
+
+The browser build preserves bundled third-party notices in
+third-party-notices.txt alongside its static files.
+
+Optional source verification invokes the separately installed MIT-licensed Z3
+solver (https://github.com/Z3Prover/z3). No Z3 implementation is bundled here.

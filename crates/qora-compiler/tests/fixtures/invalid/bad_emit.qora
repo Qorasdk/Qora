@@ -1,0 +1,2 @@
+// expect: event value
+program Invalid { function f() { emit 1; } }

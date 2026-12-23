@@ -1,0 +1,2 @@
+// expect: duplicate declaration
+program Invalid { function f() { let x: u64 = 1; let x: u64 = 2; } }

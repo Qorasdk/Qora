@@ -1,0 +1,2 @@
+// expect: Init requires exactly one
+program Invalid { account State { n: u64 } instruction f(s: Mut<Signer>, a: Init<State> [payer: s], x: SystemProgram, y: SystemProgram) {} }

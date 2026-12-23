@@ -1,0 +1,759 @@
+{
+  "schemaVersion": 1,
+  "network": "devnet",
+  "scope": "live-network",
+  "startedAt": "2026-12-23T06:27:17.306Z",
+  "endpoint": "https://api.devnet.solana.com",
+  "wallet": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+  "identity": {
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "nodeVersion": {
+      "feature-set": 1114245175,
+      "solana-core": "4.5.0"
+    },
+    "checkedAt": "2026-12-23T06:28:11.496Z",
+    "evidence": "trusted RPC genesis comparison"
+  },
+  "funding": {
+    "airdrop": {
+      "network": "devnet",
+      "address": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+      "timestamp": "2026-12-23T04:56:29.295Z",
+      "requestedLamports": 2000000000,
+      "result": {
+        "http": 410,
+        "retryAfter": null,
+        "body": {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": 410,
+            "message": "The RPC faucet is closed on this cluster. Request test SOL at https://faucet.solana.com"
+          },
+          "id": 1
+        }
+      }
+    },
+    "balanceLamports": 17345051200,
+    "estimate": {
+      "kind": "conservative rent quotes plus estimated fee/test reserve; not a fee guarantee",
+      "programs": [
+        {
+          "name": "counter",
+          "artifactBytes": 88872,
+          "programRentLamports": 422300,
+          "programDataRentLamports": 229290875,
+          "temporaryBufferRentLamports": 229270275,
+          "estimatedFeeAllowanceLamports": 1050000
+        },
+        {
+          "name": "registry",
+          "artifactBytes": 87440,
+          "programRentLamports": 422300,
+          "programDataRentLamports": 225603475,
+          "temporaryBufferRentLamports": 225582875,
+          "estimatedFeeAllowanceLamports": 1040000
+        },
+        {
+          "name": "vault",
+          "artifactBytes": 96120,
+          "programRentLamports": 422300,
+          "programDataRentLamports": 247954475,
+          "temporaryBufferRentLamports": 247933875,
+          "estimatedFeeAllowanceLamports": 1130000
+        },
+        {
+          "name": "token",
+          "artifactBytes": 143280,
+          "programRentLamports": 422300,
+          "programDataRentLamports": 369391475,
+          "temporaryBufferRentLamports": 369370875,
+          "estimatedFeeAllowanceLamports": 1660000
+        },
+        {
+          "name": "migration",
+          "artifactBytes": 80680,
+          "programRentLamports": 422300,
+          "programDataRentLamports": 208196475,
+          "temporaryBufferRentLamports": 208175875,
+          "estimatedFeeAllowanceLamports": 960000
+        },
+        {
+          "name": "recovery",
+          "artifactBytes": 102376,
+          "programRentLamports": 422300,
+          "programDataRentLamports": 264063675,
+          "temporaryBufferRentLamports": 264043075,
+          "estimatedFeeAllowanceLamports": 1200000
+        },
+        {
+          "name": "multisig",
+          "artifactBytes": 108408,
+          "programRentLamports": 422300,
+          "programDataRentLamports": 279596075,
+          "temporaryBufferRentLamports": 279575475,
+          "estimatedFeeAllowanceLamports": 1270000
+        },
+        {
+          "name": "amm",
+          "artifactBytes": 163712,
+          "programRentLamports": 422300,
+          "programDataRentLamports": 422003875,
+          "temporaryBufferRentLamports": 421983275,
+          "estimatedFeeAllowanceLamports": 1880000
+        }
+      ],
+      "testReserveLamports": 600000000,
+      "requiredLamports": 3281652075,
+      "additionalLamports": 0
+    },
+    "finalBalanceLamports": 17345051200
+  },
+  "deployments": [
+    {
+      "name": "counter",
+      "status": "PASSED",
+      "programId": "FsndfXSb3ER66nVEMwUiHKykjBvDkHSHcHHAAJQAV55X",
+      "programDataAddress": "BrVSqZzaNrsycomJcxAVQeMkPVeU1afjwty1yCFnugZf",
+      "explorer": "https://explorer.solana.com/address/FsndfXSb3ER66nVEMwUiHKykjBvDkHSHcHHAAJQAV55X?cluster=devnet",
+      "artifactBytes": 88872,
+      "buildTimeMs": 8937,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "572938b27475c1611a11624bade064647ba5cc43f111c41d80d103ffa45446e3",
+      "onchainSha256": "572938b27475c1611a11624bade064647ba5cc43f111c41d80d103ffa45446e3",
+      "deploymentSlot": "536124960",
+      "verifiedAt": "2026-12-23T06:27:34.269Z",
+      "contextSlot": 536134059,
+      "programLamports": 422300,
+      "programDataLamports": 229290875,
+      "upgradeAuthority": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3"
+    },
+    {
+      "name": "registry",
+      "status": "PASSED",
+      "programId": "8QtRvJ41oKSibHosRS1XvKq4GnvvFv4KNywYHHkR2wrW",
+      "programDataAddress": "5JvKqz1oGbDD69pACS2Ta63LcRJh2NBuSGYnJ6fH1avw",
+      "explorer": "https://explorer.solana.com/address/8QtRvJ41oKSibHosRS1XvKq4GnvvFv4KNywYHHkR2wrW?cluster=devnet",
+      "artifactBytes": 87440,
+      "buildTimeMs": 4545,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "96f2426d904f2bc97ac8e108bc1f9254344d111547eeef2338f78b8af274dd7f",
+      "onchainSha256": "96f2426d904f2bc97ac8e108bc1f9254344d111547eeef2338f78b8af274dd7f",
+      "deploymentSlot": "536125770",
+      "verifiedAt": "2026-12-23T06:27:39.606Z",
+      "contextSlot": 536134081,
+      "programLamports": 422300,
+      "programDataLamports": 225603475,
+      "upgradeAuthority": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3"
+    },
+    {
+      "name": "vault",
+      "status": "PASSED",
+      "programId": "B6mhM88uESbxN4wmJC9bHGENZuE5EMeGjq5QmUBLLMJg",
+      "programDataAddress": "6V5NVKsLXEsYGPZQGeUi4YYHHMqpQk19cN1EKw3HatTu",
+      "explorer": "https://explorer.solana.com/address/B6mhM88uESbxN4wmJC9bHGENZuE5EMeGjq5QmUBLLMJg?cluster=devnet",
+      "artifactBytes": 96120,
+      "buildTimeMs": 6732,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "2a768e60385a3e5463b44271f18602b100de8c3e8a2d056316d965248e9aed81",
+      "onchainSha256": "2a768e60385a3e5463b44271f18602b100de8c3e8a2d056316d965248e9aed81",
+      "deploymentSlot": "536128505",
+      "verifiedAt": "2026-12-23T06:27:45.086Z",
+      "contextSlot": 536134105,
+      "programLamports": 422300,
+      "programDataLamports": 247954475,
+      "upgradeAuthority": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3"
+    },
+    {
+      "name": "token",
+      "status": "PASSED",
+      "programId": "2g6SpevBBPF8v74gw1HZjTTJbjhuB2q2KoacaQgSNWVL",
+      "programDataAddress": "CivPy7gt2CKbJydCjTHs23QvbZyMqiV8SyD1rsQgjurJ",
+      "explorer": "https://explorer.solana.com/address/2g6SpevBBPF8v74gw1HZjTTJbjhuB2q2KoacaQgSNWVL?cluster=devnet",
+      "artifactBytes": 143280,
+      "buildTimeMs": 7401,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "c0665af85a9f49cec1ea3457a527d15bf9555b3989017321d61a4bd20193a0f5",
+      "onchainSha256": "c0665af85a9f49cec1ea3457a527d15bf9555b3989017321d61a4bd20193a0f5",
+      "deploymentSlot": "536129240",
+      "verifiedAt": "2026-12-23T06:27:50.620Z",
+      "contextSlot": 536134129,
+      "programLamports": 422300,
+      "programDataLamports": 369391475,
+      "upgradeAuthority": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3"
+    },
+    {
+      "name": "migration",
+      "status": "PASSED",
+      "programId": "5Ee6N8xssqYSqQLinwXiPuZGSkvnXwN7MZMSuktMtrNU",
+      "programDataAddress": "BQWqgNF7XNmV6HXPxP6PELUdg193TTxQ1WEeAmcvMNJJ",
+      "explorer": "https://explorer.solana.com/address/5Ee6N8xssqYSqQLinwXiPuZGSkvnXwN7MZMSuktMtrNU?cluster=devnet",
+      "artifactBytes": 80680,
+      "buildTimeMs": 9927,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "2568eece56e9936f0d47d4ae7dc47761c42ef83488f2d635bc66f66972b3f76f",
+      "onchainSha256": "2568eece56e9936f0d47d4ae7dc47761c42ef83488f2d635bc66f66972b3f76f",
+      "deploymentSlot": "536129714",
+      "verifiedAt": "2026-12-23T06:27:56.034Z",
+      "contextSlot": 536134152,
+      "programLamports": 422300,
+      "programDataLamports": 208196475,
+      "upgradeAuthority": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3"
+    },
+    {
+      "name": "recovery",
+      "status": "PASSED",
+      "programId": "6hB86aYY7z3j4gHCyrVPQj6rRf5YzvhMTid2nt1eD6aD",
+      "programDataAddress": "CVCiNrYsh7wyV7H4Suv8xoM6otVfdccWGAfdcbSYww6r",
+      "explorer": "https://explorer.solana.com/address/6hB86aYY7z3j4gHCyrVPQj6rRf5YzvhMTid2nt1eD6aD?cluster=devnet",
+      "artifactBytes": 102376,
+      "buildTimeMs": 9526,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "cc4e0ffc7e34702ad7041af1c32f83745c476e2fb2dd862d65a8368e261438ad",
+      "onchainSha256": "cc4e0ffc7e34702ad7041af1c32f83745c476e2fb2dd862d65a8368e261438ad",
+      "deploymentSlot": "536130604",
+      "verifiedAt": "2026-12-23T06:28:01.560Z",
+      "contextSlot": 536134173,
+      "programLamports": 422300,
+      "programDataLamports": 264063675,
+      "upgradeAuthority": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3"
+    },
+    {
+      "name": "multisig",
+      "status": "PASSED",
+      "programId": "2PeZgHcHCqacXPUkZqpPfYqtbHZxRynriURsfUm61Doq",
+      "programDataAddress": "CCjqEHgV7HRF8MWG75FUn7qPU5n4iSrDrQX2XNUGr4As",
+      "explorer": "https://explorer.solana.com/address/2PeZgHcHCqacXPUkZqpPfYqtbHZxRynriURsfUm61Doq?cluster=devnet",
+      "artifactBytes": 108408,
+      "buildTimeMs": 6282,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "4b67e86ac0d133aa8c491e11c03605585269286f113a243643bdbf13345bf19a",
+      "onchainSha256": "4b67e86ac0d133aa8c491e11c03605585269286f113a243643bdbf13345bf19a",
+      "deploymentSlot": "536131556",
+      "verifiedAt": "2026-12-23T06:28:07.065Z",
+      "contextSlot": 536134197,
+      "programLamports": 422300,
+      "programDataLamports": 279596075,
+      "upgradeAuthority": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3"
+    },
+    {
+      "name": "amm",
+      "status": "PASSED",
+      "programId": "CJr81X4NYmrbGjDP17nkGoYBqdLNtGAbiGRGnt5mbDWJ",
+      "programDataAddress": "EHELwbVLtxn8uMeEuUoJVVBHeTsyKWbcDTVrk9zwhcDR",
+      "explorer": "https://explorer.solana.com/address/CJr81X4NYmrbGjDP17nkGoYBqdLNtGAbiGRGnt5mbDWJ?cluster=devnet",
+      "artifactBytes": 163712,
+      "buildTimeMs": 7644,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "33158b50e7b86a606d7740cf5ff76d2396ef43da5207104d67fb36f6246b28a6",
+      "onchainSha256": "33158b50e7b86a606d7740cf5ff76d2396ef43da5207104d67fb36f6246b28a6",
+      "deploymentSlot": "536132842",
+      "verifiedAt": "2026-12-23T06:28:12.598Z",
+      "contextSlot": 536134220,
+      "programLamports": 422300,
+      "programDataLamports": 422003875,
+      "upgradeAuthority": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3"
+    }
+  ],
+  "tests": [],
+  "transactions": [
+    {
+      "label": "counter: existing deployment",
+      "signature": "hdT8HXmoZzmfLJqsrtLJdRy4349foNfZkCqrY2rszNX2uxVGPvKoG6oRuudMFcW2GsRGiJcckdASrdGiZq2xQ3n",
+      "explorer": "https://explorer.solana.com/tx/hdT8HXmoZzmfLJqsrtLJdRy4349foNfZkCqrY2rszNX2uxVGPvKoG6oRuudMFcW2GsRGiJcckdASrdGiZq2xQ3n?cluster=devnet",
+      "timestamp": "2026-12-23T06:27:35.489Z",
+      "confirmationStatus": "finalized",
+      "slot": 536124960,
+      "computeUnits": 2670,
+      "serializedBytes": 516,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 1,
+      "preBalances": [
+        19544425650,
+        0,
+        229290875,
+        0,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "postBalances": [
+        19543993350,
+        422300,
+        0,
+        229290875,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "accountKeys": [
+        "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+        "FsndfXSb3ER66nVEMwUiHKykjBvDkHSHcHHAAJQAV55X",
+        "9xpnrPLNra3rwcEUqKvzyGWDzwHoZkpxBHPcrzg5FyNK",
+        "BrVSqZzaNrsycomJcxAVQeMkPVeU1afjwty1yCFnugZf",
+        "11111111111111111111111111111111",
+        "BPFLoaderUpgradeab1e11111111111111111111111",
+        "SysvarC1ock11111111111111111111111111111111",
+        "SysvarRent111111111111111111111111111111111"
+      ],
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success",
+        "Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Deployed program FsndfXSb3ER66nVEMwUiHKykjBvDkHSHcHHAAJQAV55X",
+        "Program BPFLoaderUpgradeab1e11111111111111111111111 success"
+      ]
+    },
+    {
+      "label": "registry: existing deployment",
+      "signature": "3cC9Srff3CJa5nk5R3s8AmanN2bXSRrPmqx6u1WbShb9hWtRFiTPcaugoZLyt4SWumLGth3Zumtjsd5LnEGX3acX",
+      "explorer": "https://explorer.solana.com/tx/3cC9Srff3CJa5nk5R3s8AmanN2bXSRrPmqx6u1WbShb9hWtRFiTPcaugoZLyt4SWumLGth3Zumtjsd5LnEGX3acX?cluster=devnet",
+      "timestamp": "2026-12-23T06:27:40.984Z",
+      "confirmationStatus": "finalized",
+      "slot": 536125770,
+      "computeUnits": 2670,
+      "serializedBytes": 516,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 1,
+      "preBalances": [
+        19543768350,
+        0,
+        0,
+        225603475,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "postBalances": [
+        19543336050,
+        422300,
+        225603475,
+        0,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "accountKeys": [
+        "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+        "8QtRvJ41oKSibHosRS1XvKq4GnvvFv4KNywYHHkR2wrW",
+        "5JvKqz1oGbDD69pACS2Ta63LcRJh2NBuSGYnJ6fH1avw",
+        "9pTZkRTKLeFcDbLHXNwyZsw8aGHf9WAdkXUtAgaZW8Pv",
+        "11111111111111111111111111111111",
+        "BPFLoaderUpgradeab1e11111111111111111111111",
+        "SysvarC1ock11111111111111111111111111111111",
+        "SysvarRent111111111111111111111111111111111"
+      ],
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success",
+        "Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Deployed program 8QtRvJ41oKSibHosRS1XvKq4GnvvFv4KNywYHHkR2wrW",
+        "Program BPFLoaderUpgradeab1e11111111111111111111111 success"
+      ]
+    },
+    {
+      "label": "vault: existing deployment",
+      "signature": "2DoKugk8pu6ZrGWUnXAYrMizkveFkfLeQriecywgEd1mtbav5vtK2dVPouCu6CVhcnaQasN2AS5CUB7yy8HpcZdt",
+      "explorer": "https://explorer.solana.com/tx/2DoKugk8pu6ZrGWUnXAYrMizkveFkfLeQriecywgEd1mtbav5vtK2dVPouCu6CVhcnaQasN2AS5CUB7yy8HpcZdt?cluster=devnet",
+      "timestamp": "2026-12-23T06:27:46.486Z",
+      "confirmationStatus": "finalized",
+      "slot": 536128505,
+      "computeUnits": 2670,
+      "serializedBytes": 516,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 1,
+      "preBalances": [
+        18716668625,
+        0,
+        0,
+        247954475,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "postBalances": [
+        18716236325,
+        422300,
+        247954475,
+        0,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "accountKeys": [
+        "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+        "B6mhM88uESbxN4wmJC9bHGENZuE5EMeGjq5QmUBLLMJg",
+        "6V5NVKsLXEsYGPZQGeUi4YYHHMqpQk19cN1EKw3HatTu",
+        "E8JidnZCRxWJzssePK8iAG4aU7HhobT8BzmBCbbK11V8",
+        "11111111111111111111111111111111",
+        "BPFLoaderUpgradeab1e11111111111111111111111",
+        "SysvarC1ock11111111111111111111111111111111",
+        "SysvarRent111111111111111111111111111111111"
+      ],
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success",
+        "Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Deployed program B6mhM88uESbxN4wmJC9bHGENZuE5EMeGjq5QmUBLLMJg",
+        "Program BPFLoaderUpgradeab1e11111111111111111111111 success"
+      ]
+    },
+    {
+      "label": "token: existing deployment",
+      "signature": "2Y9tdxbB4BzVm2WewYjkjsEPphwmMrtjQZmcPZTA17BghrnUUm64m9jHdzNJncpf1bGXETC8zmYkRKL57hkFbAjv",
+      "explorer": "https://explorer.solana.com/tx/2Y9tdxbB4BzVm2WewYjkjsEPphwmMrtjQZmcPZTA17BghrnUUm64m9jHdzNJncpf1bGXETC8zmYkRKL57hkFbAjv?cluster=devnet",
+      "timestamp": "2026-12-23T06:27:52.079Z",
+      "confirmationStatus": "finalized",
+      "slot": 536129240,
+      "computeUnits": 2670,
+      "serializedBytes": 516,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 1,
+      "preBalances": [
+        18715746325,
+        0,
+        369391475,
+        0,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "postBalances": [
+        18715314025,
+        422300,
+        0,
+        369391475,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "accountKeys": [
+        "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+        "2g6SpevBBPF8v74gw1HZjTTJbjhuB2q2KoacaQgSNWVL",
+        "5PHDJuHLy41TpVR3QWLc748RSoqyPgcktcnChuD5L1YS",
+        "CivPy7gt2CKbJydCjTHs23QvbZyMqiV8SyD1rsQgjurJ",
+        "11111111111111111111111111111111",
+        "BPFLoaderUpgradeab1e11111111111111111111111",
+        "SysvarC1ock11111111111111111111111111111111",
+        "SysvarRent111111111111111111111111111111111"
+      ],
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success",
+        "Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Deployed program 2g6SpevBBPF8v74gw1HZjTTJbjhuB2q2KoacaQgSNWVL",
+        "Program BPFLoaderUpgradeab1e11111111111111111111111 success"
+      ]
+    },
+    {
+      "label": "migration: existing deployment",
+      "signature": "5gzppCxf7okPqXXXC9YpTrG9FLHaGQkxu8sXRxHjr3tDjSza9nA4pM2SypeCzNoAtF4yRNG2XonjpMFi7HRxjNEV",
+      "explorer": "https://explorer.solana.com/tx/5gzppCxf7okPqXXXC9YpTrG9FLHaGQkxu8sXRxHjr3tDjSza9nA4pM2SypeCzNoAtF4yRNG2XonjpMFi7HRxjNEV?cluster=devnet",
+      "timestamp": "2026-12-23T06:27:57.485Z",
+      "confirmationStatus": "finalized",
+      "slot": 536129714,
+      "computeUnits": 2670,
+      "serializedBytes": 516,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 1,
+      "preBalances": [
+        18715004025,
+        0,
+        0,
+        208196475,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "postBalances": [
+        18714571725,
+        422300,
+        208196475,
+        0,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "accountKeys": [
+        "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+        "5Ee6N8xssqYSqQLinwXiPuZGSkvnXwN7MZMSuktMtrNU",
+        "BQWqgNF7XNmV6HXPxP6PELUdg193TTxQ1WEeAmcvMNJJ",
+        "H778Y2wqgLpYDyhPgMHs4niGpd1MKQHdpz9NDSPyPSA9",
+        "11111111111111111111111111111111",
+        "BPFLoaderUpgradeab1e11111111111111111111111",
+        "SysvarC1ock11111111111111111111111111111111",
+        "SysvarRent111111111111111111111111111111111"
+      ],
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success",
+        "Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Deployed program 5Ee6N8xssqYSqQLinwXiPuZGSkvnXwN7MZMSuktMtrNU",
+        "Program BPFLoaderUpgradeab1e11111111111111111111111 success"
+      ]
+    },
+    {
+      "label": "recovery: existing deployment",
+      "signature": "5tYELkpNtp4nuTtcHhKXFKeRWi7ujALEKsy8gqnfmctxep6dDMRU7fdnvVyyftvsbQ996mRGNLuWp6Lxt5xDetu",
+      "explorer": "https://explorer.solana.com/tx/5tYELkpNtp4nuTtcHhKXFKeRWi7ujALEKsy8gqnfmctxep6dDMRU7fdnvVyyftvsbQ996mRGNLuWp6Lxt5xDetu?cluster=devnet",
+      "timestamp": "2026-12-23T06:28:02.986Z",
+      "confirmationStatus": "finalized",
+      "slot": 536130604,
+      "computeUnits": 2670,
+      "serializedBytes": 516,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 1,
+      "preBalances": [
+        18449948650,
+        0,
+        264043075,
+        0,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "postBalances": [
+        18449495750,
+        422300,
+        0,
+        264063675,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "accountKeys": [
+        "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+        "6hB86aYY7z3j4gHCyrVPQj6rRf5YzvhMTid2nt1eD6aD",
+        "5YkSyxLN2ofmgSGSHEyEYtfTzvV9BcWfXLGQU3VrtPCY",
+        "CVCiNrYsh7wyV7H4Suv8xoM6otVfdccWGAfdcbSYww6r",
+        "11111111111111111111111111111111",
+        "BPFLoaderUpgradeab1e11111111111111111111111",
+        "SysvarC1ock11111111111111111111111111111111",
+        "SysvarRent111111111111111111111111111111111"
+      ],
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success",
+        "Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Deployed program 6hB86aYY7z3j4gHCyrVPQj6rRf5YzvhMTid2nt1eD6aD",
+        "Program BPFLoaderUpgradeab1e11111111111111111111111 success"
+      ]
+    },
+    {
+      "label": "multisig: existing deployment",
+      "signature": "5BtSNZhpsHYeeyGHfMj9smxJRtyKXtwv8QQWAgEHsXgwLKC41FHEgiM9gMGGPpJzNmGUZcv6WAPEVGBKCMqYJJxS",
+      "explorer": "https://explorer.solana.com/tx/5BtSNZhpsHYeeyGHfMj9smxJRtyKXtwv8QQWAgEHsXgwLKC41FHEgiM9gMGGPpJzNmGUZcv6WAPEVGBKCMqYJJxS?cluster=devnet",
+      "timestamp": "2026-12-23T06:28:08.487Z",
+      "confirmationStatus": "finalized",
+      "slot": 536131556,
+      "computeUnits": 2670,
+      "serializedBytes": 516,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 1,
+      "preBalances": [
+        18169305275,
+        0,
+        279575475,
+        0,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "postBalances": [
+        18168852375,
+        422300,
+        0,
+        279596075,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "accountKeys": [
+        "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+        "2PeZgHcHCqacXPUkZqpPfYqtbHZxRynriURsfUm61Doq",
+        "3M4BtwSLdZiCen3FLu4BWaAQGmpEH1bM4Td6UxoCdyT3",
+        "CCjqEHgV7HRF8MWG75FUn7qPU5n4iSrDrQX2XNUGr4As",
+        "11111111111111111111111111111111",
+        "BPFLoaderUpgradeab1e11111111111111111111111",
+        "SysvarC1ock11111111111111111111111111111111",
+        "SysvarRent111111111111111111111111111111111"
+      ],
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success",
+        "Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Deployed program 2PeZgHcHCqacXPUkZqpPfYqtbHZxRynriURsfUm61Doq",
+        "Program BPFLoaderUpgradeab1e11111111111111111111111 success"
+      ]
+    },
+    {
+      "label": "amm: existing deployment",
+      "signature": "3SZbix4MgKMRhaN2dh6VDygybXNYsYn5SkMfuhM7fdct9jpymojTRMQryxPVh9qKGp8NQMo6aPaWoydw6RStv7Gv",
+      "explorer": "https://explorer.solana.com/tx/3SZbix4MgKMRhaN2dh6VDygybXNYsYn5SkMfuhM7fdct9jpymojTRMQryxPVh9qKGp8NQMo6aPaWoydw6RStv7Gv?cluster=devnet",
+      "timestamp": "2026-12-23T06:28:13.986Z",
+      "confirmationStatus": "finalized",
+      "slot": 536132842,
+      "computeUnits": 2670,
+      "serializedBytes": 516,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 1,
+      "preBalances": [
+        17745949100,
+        0,
+        421983275,
+        0,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "postBalances": [
+        17745496200,
+        422300,
+        0,
+        422003875,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "accountKeys": [
+        "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+        "CJr81X4NYmrbGjDP17nkGoYBqdLNtGAbiGRGnt5mbDWJ",
+        "4nszjq9wucKRBGeyx9a37knZE6b7qfEb58dmjsWy2qsk",
+        "EHELwbVLtxn8uMeEuUoJVVBHeTsyKWbcDTVrk9zwhcDR",
+        "11111111111111111111111111111111",
+        "BPFLoaderUpgradeab1e11111111111111111111111",
+        "SysvarC1ock11111111111111111111111111111111",
+        "SysvarRent111111111111111111111111111111111"
+      ],
+      "logs": [
+        "Program 11111111111111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 success",
+        "Program BPFLoaderUpgradeab1e11111111111111111111111 invoke [1]",
+        "Program 11111111111111111111111111111111 invoke [2]",
+        "Program 11111111111111111111111111111111 success",
+        "Deployed program CJr81X4NYmrbGjDP17nkGoYBqdLNtGAbiGRGnt5mbDWJ",
+        "Program BPFLoaderUpgradeab1e11111111111111111111111 success"
+      ]
+    }
+  ],
+  "limitations": [],
+  "status": "PASSED",
+  "capabilities": {
+    "endpoint": "https://api.devnet.solana.com",
+    "checkedAt": "2026-12-23T06:27:18.138Z",
+    "researchDate": "2026-12-22",
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "nodeVersion": "4.5.0",
+    "nativeMlDsa44": {
+      "status": "UNSUPPORTED",
+      "reason": "no production v2 feature identity/activation supported by the pinned SDK; experimental v2 is restricted to the researched Edgenet genesis",
+      "experimental": true
+    },
+    "versions": {
+      "0": {
+        "status": "SUPPORTED",
+        "reason": "established Solana v0 format",
+        "experimental": false
+      },
+      "1": {
+        "status": "SUPPORTED",
+        "reason": "active feature account reported by finalized RPC",
+        "experimental": false
+      },
+      "2": {
+        "status": "UNSUPPORTED",
+        "reason": "no production v2 feature identity/activation supported by the pinned SDK; experimental v2 is restricted to the researched Edgenet genesis",
+        "experimental": true
+      },
+      "legacy": {
+        "status": "SUPPORTED",
+        "reason": "established Solana legacy format",
+        "experimental": false
+      }
+    },
+    "maxSerializedBytes": {
+      "0": 1232,
+      "1": 4096,
+      "2": null,
+      "legacy": 1232
+    },
+    "runtimeAlgorithmIntrospection": {
+      "status": "UNSUPPORTED",
+      "reason": "the supported program ABI exposes is_signer, not authenticated signature-scheme metadata",
+      "experimental": false
+    },
+    "features": [
+      {
+        "address": "txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL",
+        "active": true,
+        "activationSlot": "492480000",
+        "contextSlot": 536133997,
+        "reason": "active feature account reported by finalized RPC"
+      },
+      {
+        "address": "8KTXNkRZFexjDHadwxurDbhuchNWptwkzPxVTgVDCMy9",
+        "active": false,
+        "activationSlot": null,
+        "contextSlot": 536134000,
+        "reason": "feature account absent"
+      },
+      {
+        "address": "TxV2Dev111111111111111111111111111111111111",
+        "active": false,
+        "activationSlot": null,
+        "contextSlot": 536134003,
+        "reason": "feature account absent"
+      }
+    ],
+    "evidence": "rpc-reported",
+    "nativeVerification": "NOT_RUN"
+  },
+  "updatedAt": "2026-12-23T06:28:14.997Z",
+  "deploymentTool": "solana-cli 4.5.0 (src:889c59a6; feat:426a0837, client:Agave)",
+  "finishedAt": "2026-12-23T06:28:14.997Z"
+}

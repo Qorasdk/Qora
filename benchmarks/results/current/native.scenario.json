@@ -1,0 +1,293 @@
+{
+  "schemaVersion": 1,
+  "keys": [
+    "payer",
+    "authority",
+    "next",
+    "recipient",
+    "state",
+    "source",
+    "mint",
+    "destination",
+    "stranger"
+  ],
+  "feePayer": "payer",
+  "version": "legacy",
+  "programs": [
+    {
+      "address": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+      "artifact": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/benchmarks/artifacts/native/program.so"
+    }
+  ],
+  "accounts": [
+    {
+      "address": "@state",
+      "owner": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+      "lamports": "1453200",
+      "data": "TkFUQkVOMDF68dZ208GL9L4fcfZLIIAqZOBRtlo3sWRp9CGAxwfYOmQAAAAAAAAA"
+    },
+    {
+      "address": "3ahwRM67xwL9aZea1C8ffPgWSwnStEQgdnQA8gAcJwcg",
+      "owner": "11111111111111111111111111111111",
+      "lamports": "1",
+      "data": ""
+    },
+    {
+      "address": "@source",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "10000000",
+      "data": "HXs90ivamqBqTnF+nbPGsBSiwkBh+dafHmmuNypnRU968dZ208GL9L4fcfZLIIAqZOBRtlo3sWRp9CGAxwfYOugDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    {
+      "address": "@mint",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "10000000",
+      "data": "AQAAAHrx1nbTwYv0vh9x9ksggCpk4FG2WjexZGn0IYDHB9g6QEIPAAAAAAAGAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    {
+      "address": "@destination",
+      "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "lamports": "10000000",
+      "data": "HXs90ivamqBqTnF+nbPGsBSiwkBh+dafHmmuNypnRU968dZ208GL9L4fcfZLIIAqZOBRtlo3sWRp9CGAxwfYOgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+  ],
+  "cases": [
+    {
+      "name": "counter",
+      "instructions": [
+        {
+          "programId": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+          "data": "AAAAAAcAAAAAAAAA",
+          "accounts": [
+            {
+              "address": "9Gvd4GEVrx458goPkrpTcmDZ6YaVgy7npUBEZjEyZvp1",
+              "isSigner": true,
+              "isWritable": false
+            },
+            {
+              "address": "4arHq8BvZYrMRKjNpEFdko8cEzwzo95K2QUeS3zuy5NN",
+              "isSigner": false,
+              "isWritable": true
+            }
+          ]
+        }
+      ],
+      "signers": [
+        "authority"
+      ],
+      "expected": "success",
+      "assertions": [
+        {
+          "address": "@state",
+          "data": "TkFUQkVOMDF68dZ208GL9L4fcfZLIIAqZOBRtlo3sWRp9CGAxwfYOmsAAAAAAAAA"
+        }
+      ]
+    },
+    {
+      "name": "sol_transfer",
+      "instructions": [
+        {
+          "programId": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+          "data": "AQAAAAcAAAAAAAAA",
+          "accounts": [
+            {
+              "address": "9Gvd4GEVrx458goPkrpTcmDZ6YaVgy7npUBEZjEyZvp1",
+              "isSigner": true,
+              "isWritable": true
+            },
+            {
+              "address": "FzaLDQY97WQJhFJQ43xoSVquW4jHM34QSnvANrsKBqmU",
+              "isSigner": false,
+              "isWritable": true
+            },
+            {
+              "address": "11111111111111111111111111111111",
+              "isSigner": false,
+              "isWritable": false
+            }
+          ]
+        }
+      ],
+      "signers": [
+        "authority"
+      ],
+      "expected": "success",
+      "assertions": [
+        {
+          "address": "@recipient",
+          "lamports": "20000000007"
+        },
+        {
+          "address": "@authority",
+          "lamports": "19999999993"
+        }
+      ]
+    },
+    {
+      "name": "pda_initialize",
+      "instructions": [
+        {
+          "programId": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+          "data": "AgAAAA==",
+          "accounts": [
+            {
+              "address": "9Gvd4GEVrx458goPkrpTcmDZ6YaVgy7npUBEZjEyZvp1",
+              "isSigner": true,
+              "isWritable": true
+            },
+            {
+              "address": "3ahwRM67xwL9aZea1C8ffPgWSwnStEQgdnQA8gAcJwcg",
+              "isSigner": false,
+              "isWritable": true
+            },
+            {
+              "address": "11111111111111111111111111111111",
+              "isSigner": false,
+              "isWritable": false
+            }
+          ]
+        }
+      ],
+      "signers": [
+        "authority"
+      ],
+      "expected": "success",
+      "assertions": [
+        {
+          "address": "3ahwRM67xwL9aZea1C8ffPgWSwnStEQgdnQA8gAcJwcg",
+          "owner": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+          "lamports": "453200",
+          "data": "TkFUQkVOMDF68dZ208GL9L4fcfZLIIAqZOBRtlo3sWRp9CGAxwfYOgAAAAAAAAAA"
+        }
+      ]
+    },
+    {
+      "name": "token_transfer",
+      "instructions": [
+        {
+          "programId": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+          "data": "AwAAAAbd9uHXZaGT2cvhRs7reawctIXtX1s3kTqM9YV+/wCpBwAAAAAAAAAG",
+          "accounts": [
+            {
+              "address": "9Gvd4GEVrx458goPkrpTcmDZ6YaVgy7npUBEZjEyZvp1",
+              "isSigner": true,
+              "isWritable": false
+            },
+            {
+              "address": "9dkb8q8BksH1rzuVZo2ozqGfRe2FxLgXsLGnkhXosZjg",
+              "isSigner": false,
+              "isWritable": true
+            },
+            {
+              "address": "2z5pUsvq6MDsyvmj1zEpWQFJbDt5moGg4u7RVn4dkdPk",
+              "isSigner": false,
+              "isWritable": false
+            },
+            {
+              "address": "3dz88Zt1hpUzJuReYPjaEJ136Hh6MwG7wFVuxPCmxoBe",
+              "isSigner": false,
+              "isWritable": true
+            },
+            {
+              "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+              "isSigner": false,
+              "isWritable": false
+            }
+          ]
+        }
+      ],
+      "signers": [
+        "authority"
+      ],
+      "expected": "success",
+      "assertions": [
+        {
+          "address": "@source",
+          "data": "HXs90ivamqBqTnF+nbPGsBSiwkBh+dafHmmuNypnRU968dZ208GL9L4fcfZLIIAqZOBRtlo3sWRp9CGAxwfYOuEDAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        {
+          "address": "@destination",
+          "data": "HXs90ivamqBqTnF+nbPGsBSiwkBh+dafHmmuNypnRU968dZ208GL9L4fcfZLIIAqZOBRtlo3sWRp9CGAxwfYOgcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      ]
+    },
+    {
+      "name": "vault_withdrawal",
+      "instructions": [
+        {
+          "programId": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+          "data": "BAAAAAcAAAAAAAAA",
+          "accounts": [
+            {
+              "address": "9Gvd4GEVrx458goPkrpTcmDZ6YaVgy7npUBEZjEyZvp1",
+              "isSigner": true,
+              "isWritable": false
+            },
+            {
+              "address": "FzaLDQY97WQJhFJQ43xoSVquW4jHM34QSnvANrsKBqmU",
+              "isSigner": false,
+              "isWritable": true
+            },
+            {
+              "address": "4arHq8BvZYrMRKjNpEFdko8cEzwzo95K2QUeS3zuy5NN",
+              "isSigner": false,
+              "isWritable": true
+            }
+          ]
+        }
+      ],
+      "signers": [
+        "authority"
+      ],
+      "expected": "success",
+      "assertions": [
+        {
+          "address": "@state",
+          "lamports": "1453193",
+          "data": "TkFUQkVOMDF68dZ208GL9L4fcfZLIIAqZOBRtlo3sWRp9CGAxwfYOmQAAAAAAAAA"
+        },
+        {
+          "address": "@recipient",
+          "lamports": "20000000007"
+        }
+      ]
+    },
+    {
+      "name": "authority_rotation",
+      "instructions": [
+        {
+          "programId": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+          "data": "BQAAAA==",
+          "accounts": [
+            {
+              "address": "9Gvd4GEVrx458goPkrpTcmDZ6YaVgy7npUBEZjEyZvp1",
+              "isSigner": true,
+              "isWritable": false
+            },
+            {
+              "address": "As3srHWXcVoGsonZ4esEB2P56PaZrJL9XyoFdmC4mfXS",
+              "isSigner": true,
+              "isWritable": false
+            },
+            {
+              "address": "4arHq8BvZYrMRKjNpEFdko8cEzwzo95K2QUeS3zuy5NN",
+              "isSigner": false,
+              "isWritable": true
+            }
+          ]
+        }
+      ],
+      "signers": [
+        "authority",
+        "next"
+      ],
+      "expected": "success",
+      "assertions": [
+        {
+          "address": "@state",
+          "data": "TkFUQkVOMDGSi3m65lLosQrV4yhpvZa13YTAsmly1h6VFn0ZobRFLWQAAAAAAAAA"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+program TokenEscrow {
+    import "qora.token";
+    import "qora.accounts";
+    account Offer {
+        maker: Address,
+        mint_a: Address,
+        mint_b: Address,
+        vault: Address,
+        amount_a: u64,
+        amount_b: u64,
+        nonce: u64,
+        decimals_a: u8,
+        decimals_b: u8
+    }
+    error EscrowError {
+        Amount,
+        WrongOwner,
+        Quote
+    }
+    instruction offer(maker: Mut<Signer>, source: Mut<Recipient>, mint_a: Recipient, mint_b: Recipient, vault: Mut<Signer>, escrow: Init<PDA<Offer>>[payer: maker, seeds:["escrow", maker.key, nonce]], token: Program[address: token_id], system: SystemProgram, token_id: Address, nonce: u64, amount_a: u64, amount_b: u64) {
+        require(amount_a > 0 && amount_b > 0, EscrowError::Amount);
+        require(token::owner(source, token) == maker.key, EscrowError::WrongOwner);
+        let da: u8 = token::decimals(mint_a, token);
+        let db: u8 = token::decimals(mint_b, token);
+        token::create_account(maker, vault, mint_a, escrow.key, token, system);
+        token::transfer(source, mint_a, vault, maker, token, amount_a, da);
+        escrow.maker = maker.key;
+        escrow.mint_a = mint_a.key;
+        escrow.mint_b = mint_b.key;
+        escrow.vault = vault.key;
+        escrow.amount_a = amount_a;
+        escrow.amount_b = amount_b;
+        escrow.nonce = nonce;
+        escrow.decimals_a = da;
+        escrow.decimals_b = db;
+    }
+    instruction take(taker: Signer, maker: Mut<Recipient>, source_b: Mut<Recipient>, destination_a: Mut<Recipient>, destination_b: Mut<Recipient>, mint_a: Recipient, mint_b: Recipient, vault: Mut<Recipient>, escrow: Mut<PDA<Offer>>[seeds:["escrow", maker.key, nonce], has_one: maker, has_one: mint_a, has_one: mint_b, has_one: vault], token: Program[address: token_id], token_id: Address, nonce: u64, expected_a: u64, expected_b: u64) {
+        require(escrow.amount_a == expected_a && escrow.amount_b == expected_b && escrow.nonce == nonce, EscrowError::Quote);
+        require(token::owner(source_b, token) == taker.key && token::owner(destination_a, token) == taker.key && token::owner(destination_b, token) == maker.key, EscrowError::WrongOwner);
+        let balance: u64 = token::amount(vault, token);
+        require(balance >= escrow.amount_a, EscrowError::Amount);
+        token::transfer(source_b, mint_b, destination_b, taker, token, escrow.amount_b, escrow.decimals_b);
+        token::transfer(vault, mint_a, destination_a, escrow, token, balance, escrow.decimals_a);
+        token::close(vault, maker, escrow, token);
+        accounts::close(escrow, maker);
+    }
+    instruction cancel(maker: Mut<Signer>, destination: Mut<Recipient>, mint_a: Recipient, vault: Mut<Recipient>, escrow: Mut<PDA<Offer>>[seeds:["escrow", maker.key, nonce], has_one: maker, has_one: mint_a, has_one: vault], token: Program[address: token_id], token_id: Address, nonce: u64) {
+        require(token::owner(destination, token) == maker.key, EscrowError::WrongOwner);
+        let balance: u64 = token::amount(vault, token);
+        token::transfer(vault, mint_a, destination, escrow, token, balance, escrow.decimals_a);
+        token::close(vault, maker, escrow, token);
+        accounts::close(escrow, maker);
+    }
+}

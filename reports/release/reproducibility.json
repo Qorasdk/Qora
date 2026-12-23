@@ -1,0 +1,11 @@
+{
+  "version": "0.1.0",
+  "scope": "native Linux x86_64 CLI, two independent target directories",
+  "reproducible": true,
+  "binarySha256": "4ca8d64766e0377a2c275c114e555a0ba4ebf837cf09ba5774a1ed2c83a9effc",
+  "archiveSha256": "69e37bf5e0e8666f7112fa0a3bbbca1ab534ddaf090c83991a5cffe1082a5d5e",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargoLockSha256": "cdf4a9fcd25902e18e31a0b82d374d62726a7cf49b3cedcda3ebc267635ac70d",
+  "timestamp": "2026-12-23T11:46:23.004762+00:00",
+  "published": false
+}

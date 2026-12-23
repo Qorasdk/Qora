@@ -1,0 +1,2 @@
+// expect: payer must be Mut<Signer>
+program Invalid { account State { n: u64 } instruction f(s: Signer, a: Init<State> [payer: s], system: SystemProgram) {} }

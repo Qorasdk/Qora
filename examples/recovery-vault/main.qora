@@ -1,0 +1,81 @@
+program RecoveryVault {
+    import "std/pq.qora";
+    account Vault {
+        authority: Address,
+        recovery: RecoveryKeySet,
+        epoch: u64,
+        nonce: u64,
+        pending: bool,
+        proposed: Address,
+        ready_at: u64
+    }
+    instruction initialize(authority: Mut<Signer>, vault: Init<PDA<Vault>>[payer: authority, seeds:["recovery", authority.key]], system: SystemProgram, recovery: RecoveryKeySet) {
+        require(recovery_valid(recovery), AuthorityError::InvalidPolicy);
+        vault.authority = authority.key;
+        vault.recovery = recovery;
+        vault.epoch = 0;
+        vault.nonce = 0;
+        vault.pending = false;
+        vault.proposed = authority.key;
+        vault.ready_at = 0;
+    }
+    instruction configure(authority: Signer, vault: Mut<Account<Vault>>[has_one: authority], recovery: RecoveryKeySet, expected_nonce: u64) {
+        require(vault.nonce == expected_nonce, AuthorityError::Replay);
+        require(recovery_valid(recovery), AuthorityError::InvalidPolicy);
+        vault.recovery = recovery;
+        vault.pending = false;
+        vault.epoch = vault.epoch + 1;
+        vault.nonce = vault.nonce + 1;
+    }
+    instruction propose_one(guardian: Signer, new_authority: Signer, vault: Mut<Account<Vault>>, expected_nonce: u64) {
+        require(vault.nonce == expected_nonce, AuthorityError::Replay);
+        require(! vault.pending, AuthorityError::PendingRecovery);
+        require(vault.recovery.threshold == 1 && recovery_member(vault.recovery, guardian.key), AuthorityError::Unauthorized);
+        vault.proposed = new_authority.key;
+        vault.ready_at = slot() + vault.recovery.delay_slots;
+        vault.pending = true;
+        vault.nonce = vault.nonce + 1;
+    }
+    instruction propose_two(guardian: Signer, guardian_two: Signer, new_authority: Signer, vault: Mut<Account<Vault>>, expected_nonce: u64) {
+        require(vault.nonce == expected_nonce, AuthorityError::Replay);
+        require(! vault.pending, AuthorityError::PendingRecovery);
+        require(vault.recovery.threshold <= 2 && recovery_member(vault.recovery, guardian.key) && recovery_member(vault.recovery, guardian_two.key), AuthorityError::Unauthorized);
+        vault.proposed = new_authority.key;
+        vault.ready_at = slot() + vault.recovery.delay_slots;
+        vault.pending = true;
+        vault.nonce = vault.nonce + 1;
+    }
+    instruction propose_three(guardian: Signer, guardian_two: Signer, guardian_three: Signer, new_authority: Signer, vault: Mut<Account<Vault>>, expected_nonce: u64) {
+        require(vault.nonce == expected_nonce, AuthorityError::Replay);
+        require(! vault.pending, AuthorityError::PendingRecovery);
+        require(recovery_member(vault.recovery, guardian.key) && recovery_member(vault.recovery, guardian_two.key) && recovery_member(vault.recovery, guardian_three.key), AuthorityError::Unauthorized);
+        vault.proposed = new_authority.key;
+        vault.ready_at = slot() + vault.recovery.delay_slots;
+        vault.pending = true;
+        vault.nonce = vault.nonce + 1;
+    }
+    instruction cancel(authority: Signer, vault: Mut<Account<Vault>>[has_one: authority], expected_nonce: u64) {
+        require(vault.nonce == expected_nonce, AuthorityError::Replay);
+        require(vault.pending, AuthorityError::NoRecovery);
+        vault.pending = false;
+        vault.nonce = vault.nonce + 1;
+    }
+    instruction recover(new_authority: Signer, vault: Mut<Account<Vault>>, expected_epoch: u64, expected_nonce: u64) {
+        require(vault.nonce == expected_nonce && vault.epoch == expected_epoch, AuthorityError::Replay);
+        require(vault.pending, AuthorityError::NoRecovery);
+        require(vault.proposed == new_authority.key, AuthorityError::Unauthorized);
+        require(slot() >= vault.ready_at, AuthorityError::Timelock);
+        vault.authority = new_authority.key;
+        vault.pending = false;
+        vault.epoch = vault.epoch + 1;
+        vault.nonce = vault.nonce + 1;
+    }
+    instruction deposit(authority: Mut<Signer>, vault: Mut<Account<Vault>>[has_one: authority], system: SystemProgram, amount: u64) {
+        system_transfer(authority, vault, amount, system);
+    }
+    instruction withdraw(authority: Signer, recipient: Mut<Recipient>, vault: Mut<Account<Vault>>[has_one: authority], amount: u64, expected_nonce: u64) {
+        require(vault.nonce == expected_nonce, AuthorityError::Replay);
+        transfer_lamports(vault, recipient, amount);
+        vault.nonce = vault.nonce + 1;
+    }
+}

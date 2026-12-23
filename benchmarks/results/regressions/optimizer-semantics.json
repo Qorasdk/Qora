@@ -1,0 +1,652 @@
+{
+  "scope": "actual SBF differential semantics",
+  "passed": 12,
+  "reports": [
+    {
+      "mode": "baseline",
+      "schemaVersion": 1,
+      "scope": "local-vm-real-sbf",
+      "engine": "litesvm 1.6.5",
+      "networkSupport": "NOT_INFERRED",
+      "signatureAlgorithm": "Ed25519",
+      "testKeys": "deterministic public fixtures; never fund on a live cluster",
+      "iterations": 1,
+      "warmup": 0,
+      "artifacts": [
+        {
+          "address": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+          "bytes": 30392,
+          "sha256": "6312d8e8f3dc4814e3ce69f02fb09a447e9d42710c708770035b06c4d67eae17",
+          "machine": 263
+        }
+      ],
+      "accountStorage": [
+        {
+          "address": "6HMuZhCcXbCX7wKuwzDiP62XPqtd3eEq4cB2UciuXzeE",
+          "bytes": 0
+        },
+        {
+          "address": "9Gvd4GEVrx458goPkrpTcmDZ6YaVgy7npUBEZjEyZvp1",
+          "bytes": 0
+        },
+        {
+          "address": "4arHq8BvZYrMRKjNpEFdko8cEzwzo95K2QUeS3zuy5NN",
+          "bytes": 48
+        }
+      ],
+      "cases": [
+        {
+          "name": "fold-inline-load-dce-short-circuit",
+          "expected": "success",
+          "transaction": {
+            "serializedBytes": 303,
+            "signatureBytes": 128,
+            "signatureCount": 2,
+            "accountCount": 4,
+            "writableAccounts": 2,
+            "kind": "actual signed serialized transaction"
+          },
+          "computeUnits": {
+            "count": 1,
+            "min": 1356,
+            "max": 1356,
+            "mean": 1356,
+            "median": 1356,
+            "p95": 1356,
+            "standardDeviation": 0
+          },
+          "cpiCount": {
+            "count": 1,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "median": 0,
+            "p95": 0,
+            "standardDeviation": 0
+          },
+          "elapsedMs": {
+            "count": 1,
+            "min": 56.040366000001086,
+            "max": 56.040366000001086,
+            "mean": 56.040366000001086,
+            "median": 56.040366000001086,
+            "p95": 56.040366000001086,
+            "standardDeviation": 0
+          },
+          "samples": [
+            {
+              "computeUnits": 1356,
+              "cpiCount": 0,
+              "elapsedMs": 56.040366000001086,
+              "success": true,
+              "error": null
+            }
+          ]
+        },
+        {
+          "name": "remainder_i8",
+          "expected": "failure",
+          "transaction": {
+            "serializedBytes": 173,
+            "signatureBytes": 64,
+            "signatureCount": 1,
+            "accountCount": 2,
+            "writableAccounts": 1,
+            "kind": "actual signed serialized transaction"
+          },
+          "computeUnits": {
+            "count": 1,
+            "min": 159,
+            "max": 159,
+            "mean": 159,
+            "median": 159,
+            "p95": 159,
+            "standardDeviation": 0
+          },
+          "cpiCount": {
+            "count": 1,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "median": 0,
+            "p95": 0,
+            "standardDeviation": 0
+          },
+          "elapsedMs": {
+            "count": 1,
+            "min": 16.484490000000733,
+            "max": 16.484490000000733,
+            "mean": 16.484490000000733,
+            "median": 16.484490000000733,
+            "p95": 16.484490000000733,
+            "standardDeviation": 0
+          },
+          "samples": [
+            {
+              "computeUnits": 159,
+              "cpiCount": 0,
+              "elapsedMs": 16.484490000000733,
+              "success": false,
+              "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1)), meta: TransactionMetadata { signature: 51KMwF9AqR1fDAXrWBrUZkrYD72pThzjF9BdjZ9cX1cZBDPdXMvnVMYNrUyTaNTwLovfcSAKYFsMF9w9N9vhFc91, logs: [\"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx invoke [1]\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx consumed 159 of 200000 compute units\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx failed: custom program error: 0x1\"], inner_instructions: [[]], compute_units_consumed: 159, return_data: TransactionReturnData { program_id: US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx, data: [] }, fee: 5000, loaded_accounts_data_size: 30665 } })"
+            }
+          ]
+        },
+        {
+          "name": "remainder_i16",
+          "expected": "failure",
+          "transaction": {
+            "serializedBytes": 173,
+            "signatureBytes": 64,
+            "signatureCount": 1,
+            "accountCount": 2,
+            "writableAccounts": 1,
+            "kind": "actual signed serialized transaction"
+          },
+          "computeUnits": {
+            "count": 1,
+            "min": 158,
+            "max": 158,
+            "mean": 158,
+            "median": 158,
+            "p95": 158,
+            "standardDeviation": 0
+          },
+          "cpiCount": {
+            "count": 1,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "median": 0,
+            "p95": 0,
+            "standardDeviation": 0
+          },
+          "elapsedMs": {
+            "count": 1,
+            "min": 17.101988999998866,
+            "max": 17.101988999998866,
+            "mean": 17.101988999998866,
+            "median": 17.101988999998866,
+            "p95": 17.101988999998866,
+            "standardDeviation": 0
+          },
+          "samples": [
+            {
+              "computeUnits": 158,
+              "cpiCount": 0,
+              "elapsedMs": 17.101988999998866,
+              "success": false,
+              "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1)), meta: TransactionMetadata { signature: 3D8Lkgqm3uouxgGTx35ohtnUMUZ3DTjtnLascdtK8w9R7XKSwxozHqLBfzdzY2XQ4gLAqasCetBDkStYjgtQjBm6, logs: [\"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx invoke [1]\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx consumed 158 of 200000 compute units\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx failed: custom program error: 0x1\"], inner_instructions: [[]], compute_units_consumed: 158, return_data: TransactionReturnData { program_id: US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx, data: [] }, fee: 5000, loaded_accounts_data_size: 30665 } })"
+            }
+          ]
+        },
+        {
+          "name": "overflow",
+          "expected": "failure",
+          "transaction": {
+            "serializedBytes": 173,
+            "signatureBytes": 64,
+            "signatureCount": 1,
+            "accountCount": 2,
+            "writableAccounts": 1,
+            "kind": "actual signed serialized transaction"
+          },
+          "computeUnits": {
+            "count": 1,
+            "min": 159,
+            "max": 159,
+            "mean": 159,
+            "median": 159,
+            "p95": 159,
+            "standardDeviation": 0
+          },
+          "cpiCount": {
+            "count": 1,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "median": 0,
+            "p95": 0,
+            "standardDeviation": 0
+          },
+          "elapsedMs": {
+            "count": 1,
+            "min": 17.48098899999968,
+            "max": 17.48098899999968,
+            "mean": 17.48098899999968,
+            "median": 17.48098899999968,
+            "p95": 17.48098899999968,
+            "standardDeviation": 0
+          },
+          "samples": [
+            {
+              "computeUnits": 159,
+              "cpiCount": 0,
+              "elapsedMs": 17.48098899999968,
+              "success": false,
+              "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1)), meta: TransactionMetadata { signature: 3WE2rQnFxWL6ZSRiHsEn92zYTtrPxK393gW4hgaMdFQWPB5cZxKgu5MtJrbBR3RHjW8rDnL31so4qRmSvaZVdDAs, logs: [\"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx invoke [1]\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx consumed 159 of 200000 compute units\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx failed: custom program error: 0x1\"], inner_instructions: [[]], compute_units_consumed: 159, return_data: TransactionReturnData { program_id: US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx, data: [] }, fee: 5000, loaded_accounts_data_size: 30665 } })"
+            }
+          ]
+        },
+        {
+          "name": "division_zero",
+          "expected": "failure",
+          "transaction": {
+            "serializedBytes": 173,
+            "signatureBytes": 64,
+            "signatureCount": 1,
+            "accountCount": 2,
+            "writableAccounts": 1,
+            "kind": "actual signed serialized transaction"
+          },
+          "computeUnits": {
+            "count": 1,
+            "min": 160,
+            "max": 160,
+            "mean": 160,
+            "median": 160,
+            "p95": 160,
+            "standardDeviation": 0
+          },
+          "cpiCount": {
+            "count": 1,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "median": 0,
+            "p95": 0,
+            "standardDeviation": 0
+          },
+          "elapsedMs": {
+            "count": 1,
+            "min": 15.922790999999052,
+            "max": 15.922790999999052,
+            "mean": 15.922790999999052,
+            "median": 15.922790999999052,
+            "p95": 15.922790999999052,
+            "standardDeviation": 0
+          },
+          "samples": [
+            {
+              "computeUnits": 160,
+              "cpiCount": 0,
+              "elapsedMs": 15.922790999999052,
+              "success": false,
+              "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1)), meta: TransactionMetadata { signature: 42v1vQkbCvwhuHdMVfStU26nBjXAEafFvnrypEASpeeszdS3gCaY3YkwWfevFrHXENFjwnkbH9gpcarDueGuvQ3q, logs: [\"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx invoke [1]\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx consumed 160 of 200000 compute units\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx failed: custom program error: 0x1\"], inner_instructions: [[]], compute_units_consumed: 160, return_data: TransactionReturnData { program_id: US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx, data: [] }, fee: 5000, loaded_accounts_data_size: 30665 } })"
+            }
+          ]
+        },
+        {
+          "name": "dynamic-overflow",
+          "expected": "failure",
+          "transaction": {
+            "serializedBytes": 303,
+            "signatureBytes": 128,
+            "signatureCount": 2,
+            "accountCount": 4,
+            "writableAccounts": 2,
+            "kind": "actual signed serialized transaction"
+          },
+          "computeUnits": {
+            "count": 1,
+            "min": 1298,
+            "max": 1298,
+            "mean": 1298,
+            "median": 1298,
+            "p95": 1298,
+            "standardDeviation": 0
+          },
+          "cpiCount": {
+            "count": 1,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "median": 0,
+            "p95": 0,
+            "standardDeviation": 0
+          },
+          "elapsedMs": {
+            "count": 1,
+            "min": 35.44177800000034,
+            "max": 35.44177800000034,
+            "mean": 35.44177800000034,
+            "median": 35.44177800000034,
+            "p95": 35.44177800000034,
+            "standardDeviation": 0
+          },
+          "samples": [
+            {
+              "computeUnits": 1298,
+              "cpiCount": 0,
+              "elapsedMs": 35.44177800000034,
+              "success": false,
+              "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1)), meta: TransactionMetadata { signature: 2RYDTrkct1ZNXCDTyZw9b5xp7bHpKg4FkB1wDNM2crrpVZqyjKtY7pXBo3vnQwMbkpJX2MXNzsSaRw2bb99w54WE, logs: [\"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx invoke [1]\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx consumed 1298 of 200000 compute units\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx failed: custom program error: 0x1\"], inner_instructions: [[]], compute_units_consumed: 1298, return_data: TransactionReturnData { program_id: US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx, data: [] }, fee: 10000, loaded_accounts_data_size: 30841 } })"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "release",
+      "schemaVersion": 1,
+      "scope": "local-vm-real-sbf",
+      "engine": "litesvm 1.6.5",
+      "networkSupport": "NOT_INFERRED",
+      "signatureAlgorithm": "Ed25519",
+      "testKeys": "deterministic public fixtures; never fund on a live cluster",
+      "iterations": 1,
+      "warmup": 0,
+      "artifacts": [
+        {
+          "address": "US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx",
+          "bytes": 30336,
+          "sha256": "ec22924c7e04d25429f10fe93d5a143b0125b528932c6bcbc25f153eb1fe5136",
+          "machine": 263
+        }
+      ],
+      "accountStorage": [
+        {
+          "address": "6HMuZhCcXbCX7wKuwzDiP62XPqtd3eEq4cB2UciuXzeE",
+          "bytes": 0
+        },
+        {
+          "address": "9Gvd4GEVrx458goPkrpTcmDZ6YaVgy7npUBEZjEyZvp1",
+          "bytes": 0
+        },
+        {
+          "address": "4arHq8BvZYrMRKjNpEFdko8cEzwzo95K2QUeS3zuy5NN",
+          "bytes": 48
+        }
+      ],
+      "cases": [
+        {
+          "name": "fold-inline-load-dce-short-circuit",
+          "expected": "success",
+          "transaction": {
+            "serializedBytes": 303,
+            "signatureBytes": 128,
+            "signatureCount": 2,
+            "accountCount": 4,
+            "writableAccounts": 2,
+            "kind": "actual signed serialized transaction"
+          },
+          "computeUnits": {
+            "count": 1,
+            "min": 1313,
+            "max": 1313,
+            "mean": 1313,
+            "median": 1313,
+            "p95": 1313,
+            "standardDeviation": 0
+          },
+          "cpiCount": {
+            "count": 1,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "median": 0,
+            "p95": 0,
+            "standardDeviation": 0
+          },
+          "elapsedMs": {
+            "count": 1,
+            "min": 25.029884999999922,
+            "max": 25.029884999999922,
+            "mean": 25.029884999999922,
+            "median": 25.029884999999922,
+            "p95": 25.029884999999922,
+            "standardDeviation": 0
+          },
+          "samples": [
+            {
+              "computeUnits": 1313,
+              "cpiCount": 0,
+              "elapsedMs": 25.029884999999922,
+              "success": true,
+              "error": null
+            }
+          ]
+        },
+        {
+          "name": "remainder_i8",
+          "expected": "failure",
+          "transaction": {
+            "serializedBytes": 173,
+            "signatureBytes": 64,
+            "signatureCount": 1,
+            "accountCount": 2,
+            "writableAccounts": 1,
+            "kind": "actual signed serialized transaction"
+          },
+          "computeUnits": {
+            "count": 1,
+            "min": 159,
+            "max": 159,
+            "mean": 159,
+            "median": 159,
+            "p95": 159,
+            "standardDeviation": 0
+          },
+          "cpiCount": {
+            "count": 1,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "median": 0,
+            "p95": 0,
+            "standardDeviation": 0
+          },
+          "elapsedMs": {
+            "count": 1,
+            "min": 12.963191999999253,
+            "max": 12.963191999999253,
+            "mean": 12.963191999999253,
+            "median": 12.963191999999253,
+            "p95": 12.963191999999253,
+            "standardDeviation": 0
+          },
+          "samples": [
+            {
+              "computeUnits": 159,
+              "cpiCount": 0,
+              "elapsedMs": 12.963191999999253,
+              "success": false,
+              "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1)), meta: TransactionMetadata { signature: 51KMwF9AqR1fDAXrWBrUZkrYD72pThzjF9BdjZ9cX1cZBDPdXMvnVMYNrUyTaNTwLovfcSAKYFsMF9w9N9vhFc91, logs: [\"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx invoke [1]\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx consumed 159 of 200000 compute units\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx failed: custom program error: 0x1\"], inner_instructions: [[]], compute_units_consumed: 159, return_data: TransactionReturnData { program_id: US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx, data: [] }, fee: 5000, loaded_accounts_data_size: 30609 } })"
+            }
+          ]
+        },
+        {
+          "name": "remainder_i16",
+          "expected": "failure",
+          "transaction": {
+            "serializedBytes": 173,
+            "signatureBytes": 64,
+            "signatureCount": 1,
+            "accountCount": 2,
+            "writableAccounts": 1,
+            "kind": "actual signed serialized transaction"
+          },
+          "computeUnits": {
+            "count": 1,
+            "min": 158,
+            "max": 158,
+            "mean": 158,
+            "median": 158,
+            "p95": 158,
+            "standardDeviation": 0
+          },
+          "cpiCount": {
+            "count": 1,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "median": 0,
+            "p95": 0,
+            "standardDeviation": 0
+          },
+          "elapsedMs": {
+            "count": 1,
+            "min": 13.105593000000226,
+            "max": 13.105593000000226,
+            "mean": 13.105593000000226,
+            "median": 13.105593000000226,
+            "p95": 13.105593000000226,
+            "standardDeviation": 0
+          },
+          "samples": [
+            {
+              "computeUnits": 158,
+              "cpiCount": 0,
+              "elapsedMs": 13.105593000000226,
+              "success": false,
+              "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1)), meta: TransactionMetadata { signature: 3D8Lkgqm3uouxgGTx35ohtnUMUZ3DTjtnLascdtK8w9R7XKSwxozHqLBfzdzY2XQ4gLAqasCetBDkStYjgtQjBm6, logs: [\"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx invoke [1]\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx consumed 158 of 200000 compute units\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx failed: custom program error: 0x1\"], inner_instructions: [[]], compute_units_consumed: 158, return_data: TransactionReturnData { program_id: US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx, data: [] }, fee: 5000, loaded_accounts_data_size: 30609 } })"
+            }
+          ]
+        },
+        {
+          "name": "overflow",
+          "expected": "failure",
+          "transaction": {
+            "serializedBytes": 173,
+            "signatureBytes": 64,
+            "signatureCount": 1,
+            "accountCount": 2,
+            "writableAccounts": 1,
+            "kind": "actual signed serialized transaction"
+          },
+          "computeUnits": {
+            "count": 1,
+            "min": 159,
+            "max": 159,
+            "mean": 159,
+            "median": 159,
+            "p95": 159,
+            "standardDeviation": 0
+          },
+          "cpiCount": {
+            "count": 1,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "median": 0,
+            "p95": 0,
+            "standardDeviation": 0
+          },
+          "elapsedMs": {
+            "count": 1,
+            "min": 9.418895000000703,
+            "max": 9.418895000000703,
+            "mean": 9.418895000000703,
+            "median": 9.418895000000703,
+            "p95": 9.418895000000703,
+            "standardDeviation": 0
+          },
+          "samples": [
+            {
+              "computeUnits": 159,
+              "cpiCount": 0,
+              "elapsedMs": 9.418895000000703,
+              "success": false,
+              "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1)), meta: TransactionMetadata { signature: 3WE2rQnFxWL6ZSRiHsEn92zYTtrPxK393gW4hgaMdFQWPB5cZxKgu5MtJrbBR3RHjW8rDnL31so4qRmSvaZVdDAs, logs: [\"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx invoke [1]\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx consumed 159 of 200000 compute units\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx failed: custom program error: 0x1\"], inner_instructions: [[]], compute_units_consumed: 159, return_data: TransactionReturnData { program_id: US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx, data: [] }, fee: 5000, loaded_accounts_data_size: 30609 } })"
+            }
+          ]
+        },
+        {
+          "name": "division_zero",
+          "expected": "failure",
+          "transaction": {
+            "serializedBytes": 173,
+            "signatureBytes": 64,
+            "signatureCount": 1,
+            "accountCount": 2,
+            "writableAccounts": 1,
+            "kind": "actual signed serialized transaction"
+          },
+          "computeUnits": {
+            "count": 1,
+            "min": 160,
+            "max": 160,
+            "mean": 160,
+            "median": 160,
+            "p95": 160,
+            "standardDeviation": 0
+          },
+          "cpiCount": {
+            "count": 1,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "median": 0,
+            "p95": 0,
+            "standardDeviation": 0
+          },
+          "elapsedMs": {
+            "count": 1,
+            "min": 11.574792999999772,
+            "max": 11.574792999999772,
+            "mean": 11.574792999999772,
+            "median": 11.574792999999772,
+            "p95": 11.574792999999772,
+            "standardDeviation": 0
+          },
+          "samples": [
+            {
+              "computeUnits": 160,
+              "cpiCount": 0,
+              "elapsedMs": 11.574792999999772,
+              "success": false,
+              "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1)), meta: TransactionMetadata { signature: 42v1vQkbCvwhuHdMVfStU26nBjXAEafFvnrypEASpeeszdS3gCaY3YkwWfevFrHXENFjwnkbH9gpcarDueGuvQ3q, logs: [\"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx invoke [1]\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx consumed 160 of 200000 compute units\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx failed: custom program error: 0x1\"], inner_instructions: [[]], compute_units_consumed: 160, return_data: TransactionReturnData { program_id: US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx, data: [] }, fee: 5000, loaded_accounts_data_size: 30609 } })"
+            }
+          ]
+        },
+        {
+          "name": "dynamic-overflow",
+          "expected": "failure",
+          "transaction": {
+            "serializedBytes": 303,
+            "signatureBytes": 128,
+            "signatureCount": 2,
+            "accountCount": 4,
+            "writableAccounts": 2,
+            "kind": "actual signed serialized transaction"
+          },
+          "computeUnits": {
+            "count": 1,
+            "min": 1325,
+            "max": 1325,
+            "mean": 1325,
+            "median": 1325,
+            "p95": 1325,
+            "standardDeviation": 0
+          },
+          "cpiCount": {
+            "count": 1,
+            "min": 0,
+            "max": 0,
+            "mean": 0,
+            "median": 0,
+            "p95": 0,
+            "standardDeviation": 0
+          },
+          "elapsedMs": {
+            "count": 1,
+            "min": 20.29838799999925,
+            "max": 20.29838799999925,
+            "mean": 20.29838799999925,
+            "median": 20.29838799999925,
+            "p95": 20.29838799999925,
+            "standardDeviation": 0
+          },
+          "samples": [
+            {
+              "computeUnits": 1325,
+              "cpiCount": 0,
+              "elapsedMs": 20.29838799999925,
+              "success": false,
+              "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1)), meta: TransactionMetadata { signature: 2RYDTrkct1ZNXCDTyZw9b5xp7bHpKg4FkB1wDNM2crrpVZqyjKtY7pXBo3vnQwMbkpJX2MXNzsSaRw2bb99w54WE, logs: [\"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx invoke [1]\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx consumed 1325 of 200000 compute units\", \"Program US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx failed: custom program error: 0x1\"], inner_instructions: [[]], compute_units_consumed: 1325, return_data: TransactionReturnData { program_id: US517G5965aydkZ46HS38QLi7UQiSojurfbQfKCELFx, data: [] }, fee: 10000, loaded_accounts_data_size: 30785 } })"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 1,
+  "network": "devnet",
+  "scope": "live-network",
+  "startedAt": "2026-12-23T06:10:32.083Z",
+  "endpoint": "https://api.devnet.solana.com",
+  "wallet": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+  "identity": {
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "nodeVersion": {
+      "feature-set": 1114245175,
+      "solana-core": "4.5.0"
+    },
+    "checkedAt": "2026-12-23T06:10:44.587Z",
+    "evidence": "trusted RPC genesis comparison"
+  },
+  "funding": {
+    "airdrop": {
+      "network": "devnet",
+      "address": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+      "timestamp": "2026-12-23T04:56:29.295Z",
+      "requestedLamports": 2000000000,
+      "result": {
+        "http": 410,
+        "retryAfter": null,
+        "body": {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": 410,
+            "message": "The RPC faucet is closed on this cluster. Request test SOL at https://faucet.solana.com"
+          },
+          "id": 1
+        }
+      }
+    },
+    "finalBalanceLamports": 18450438650
+  },
+  "deployments": [
+    {
+      "name": "counter",
+      "status": "PASSED",
+      "programId": "FsndfXSb3ER66nVEMwUiHKykjBvDkHSHcHHAAJQAV55X",
+      "programDataAddress": "BrVSqZzaNrsycomJcxAVQeMkPVeU1afjwty1yCFnugZf",
+      "explorer": "https://explorer.solana.com/address/FsndfXSb3ER66nVEMwUiHKykjBvDkHSHcHHAAJQAV55X?cluster=devnet",
+      "artifactBytes": 88872,
+      "buildTimeMs": 8937,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "572938b27475c1611a11624bade064647ba5cc43f111c41d80d103ffa45446e3",
+      "onchainSha256": "572938b27475c1611a11624bade064647ba5cc43f111c41d80d103ffa45446e3",
+      "deploymentSlot": "536124960",
+      "verifiedAt": "2026-12-23T06:10:37.679Z",
+      "contextSlot": 536129815,
+      "programLamports": 422300,
+      "programDataLamports": 229290875,
+      "upgradeAuthority": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3"
+    },
+    {
+      "name": "registry",
+      "status": "PASSED",
+      "programId": "8QtRvJ41oKSibHosRS1XvKq4GnvvFv4KNywYHHkR2wrW",
+      "programDataAddress": "5JvKqz1oGbDD69pACS2Ta63LcRJh2NBuSGYnJ6fH1avw",
+      "explorer": "https://explorer.solana.com/address/8QtRvJ41oKSibHosRS1XvKq4GnvvFv4KNywYHHkR2wrW?cluster=devnet",
+      "artifactBytes": 87440,
+      "buildTimeMs": 4545,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "96f2426d904f2bc97ac8e108bc1f9254344d111547eeef2338f78b8af274dd7f",
+      "onchainSha256": "96f2426d904f2bc97ac8e108bc1f9254344d111547eeef2338f78b8af274dd7f",
+      "deploymentSlot": "536125770",
+      "verifiedAt": "2026-12-23T06:10:39.712Z",
+      "contextSlot": 536129825,
+      "programLamports": 422300,
+      "programDataLamports": 225603475,
+      "upgradeAuthority": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3"
+    },
+    {
+      "name": "vault",
+      "status": "PASSED",
+      "programId": "B6mhM88uESbxN4wmJC9bHGENZuE5EMeGjq5QmUBLLMJg",
+      "programDataAddress": "6V5NVKsLXEsYGPZQGeUi4YYHHMqpQk19cN1EKw3HatTu",
+      "explorer": "https://explorer.solana.com/address/B6mhM88uESbxN4wmJC9bHGENZuE5EMeGjq5QmUBLLMJg?cluster=devnet",
+      "artifactBytes": 96120,
+      "buildTimeMs": 6732,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "2a768e60385a3e5463b44271f18602b100de8c3e8a2d056316d965248e9aed81",
+      "onchainSha256": "2a768e60385a3e5463b44271f18602b100de8c3e8a2d056316d965248e9aed81",
+      "deploymentSlot": "536128505",
+      "verifiedAt": "2026-12-23T06:10:41.701Z",
+      "contextSlot": 536129833,
+      "programLamports": 422300,
+      "programDataLamports": 247954475,
+      "upgradeAuthority": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3"
+    },
+    {
+      "name": "token",
+      "status": "PASSED",
+      "programId": "2g6SpevBBPF8v74gw1HZjTTJbjhuB2q2KoacaQgSNWVL",
+      "programDataAddress": "CivPy7gt2CKbJydCjTHs23QvbZyMqiV8SyD1rsQgjurJ",
+      "explorer": "https://explorer.solana.com/address/2g6SpevBBPF8v74gw1HZjTTJbjhuB2q2KoacaQgSNWVL?cluster=devnet",
+      "artifactBytes": 143280,
+      "buildTimeMs": 7401,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "c0665af85a9f49cec1ea3457a527d15bf9555b3989017321d61a4bd20193a0f5",
+      "onchainSha256": "c0665af85a9f49cec1ea3457a527d15bf9555b3989017321d61a4bd20193a0f5",
+      "deploymentSlot": "536129240",
+      "verifiedAt": "2026-12-23T06:10:43.722Z",
+      "contextSlot": 536129841,
+      "programLamports": 422300,
+      "programDataLamports": 369391475,
+      "upgradeAuthority": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3"
+    },
+    {
+      "name": "migration",
+      "status": "PASSED",
+      "programId": "5Ee6N8xssqYSqQLinwXiPuZGSkvnXwN7MZMSuktMtrNU",
+      "programDataAddress": "BQWqgNF7XNmV6HXPxP6PELUdg193TTxQ1WEeAmcvMNJJ",
+      "explorer": "https://explorer.solana.com/address/5Ee6N8xssqYSqQLinwXiPuZGSkvnXwN7MZMSuktMtrNU?cluster=devnet",
+      "artifactBytes": 80680,
+      "buildTimeMs": 9927,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "2568eece56e9936f0d47d4ae7dc47761c42ef83488f2d635bc66f66972b3f76f",
+      "onchainSha256": "2568eece56e9936f0d47d4ae7dc47761c42ef83488f2d635bc66f66972b3f76f",
+      "deploymentSlot": "536129714",
+      "verifiedAt": "2026-12-23T06:10:45.658Z",
+      "contextSlot": 536129851,
+      "programLamports": 422300,
+      "programDataLamports": 208196475,
+      "upgradeAuthority": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3"
+    }
+  ],
+  "tests": [],
+  "transactions": [],
+  "limitations": [],
+  "status": "PASSED",
+  "capabilities": {
+    "endpoint": "https://api.devnet.solana.com",
+    "checkedAt": "2026-12-23T06:10:32.913Z",
+    "researchDate": "2026-12-22",
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "nodeVersion": "4.5.0",
+    "nativeMlDsa44": {
+      "status": "UNSUPPORTED",
+      "reason": "no production v2 feature identity/activation supported by the pinned SDK; experimental v2 is restricted to the researched Edgenet genesis",
+      "experimental": true
+    },
+    "versions": {
+      "0": {
+        "status": "SUPPORTED",
+        "reason": "established Solana v0 format",
+        "experimental": false
+      },
+      "1": {
+        "status": "SUPPORTED",
+        "reason": "active feature account reported by finalized RPC",
+        "experimental": false
+      },
+      "2": {
+        "status": "UNSUPPORTED",
+        "reason": "no production v2 feature identity/activation supported by the pinned SDK; experimental v2 is restricted to the researched Edgenet genesis",
+        "experimental": true
+      },
+      "legacy": {
+        "status": "SUPPORTED",
+        "reason": "established Solana legacy format",
+        "experimental": false
+      }
+    },
+    "maxSerializedBytes": {
+      "0": 1232,
+      "1": 4096,
+      "2": null,
+      "legacy": 1232
+    },
+    "runtimeAlgorithmIntrospection": {
+      "status": "UNSUPPORTED",
+      "reason": "the supported program ABI exposes is_signer, not authenticated signature-scheme metadata",
+      "experimental": false
+    },
+    "features": [
+      {
+        "address": "txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL",
+        "active": true,
+        "activationSlot": "492480000",
+        "contextSlot": 536129803,
+        "reason": "active feature account reported by finalized RPC"
+      },
+      {
+        "address": "8KTXNkRZFexjDHadwxurDbhuchNWptwkzPxVTgVDCMy9",
+        "active": false,
+        "activationSlot": null,
+        "contextSlot": 536129805,
+        "reason": "feature account absent"
+      },
+      {
+        "address": "TxV2Dev111111111111111111111111111111111111",
+        "active": false,
+        "activationSlot": null,
+        "contextSlot": 536129807,
+        "reason": "feature account absent"
+      }
+    ],
+    "evidence": "rpc-reported",
+    "nativeVerification": "NOT_RUN"
+  },
+  "updatedAt": "2026-12-23T06:10:46.098Z",
+  "finishedAt": "2026-12-23T06:10:46.097Z"
+}

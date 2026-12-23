@@ -1,0 +1,89 @@
+program Features {
+    enum Color {
+        Red,
+        Blue
+    }
+    error Failure {
+        Bad
+    }
+    struct Packet {
+        a: u8,
+        b: u16,
+        c: u32,
+        d: u64,
+        e: u128,
+        f: i8,
+        g: i16,
+        h: i32,
+        i: i64,
+        j: i128,
+        ok: bool,
+        owner: Address,
+        bytes: Bytes<4>,
+        array: Array<u64, 2>,
+        option: Option<u64>,
+        color: Color,
+    }
+    account Vault {
+        count: u64
+    }
+    instruction read(vault: PDA<Vault>) {
+        require(vault.count >= 0, Failure::Bad);
+    }
+    instruction write(vault: Mut<PDA<Vault>>, value: u64) {
+        vault.count = value;
+    }
+    const LOW: i128 = - 170141183460469231731687303715884105728;
+    const HIGH: u128 = 340282366920938463463374607431768211455;
+    function choose(a: u64) -> u64 {
+        if (a > 10) {
+            return max(a, 20);
+        } else {
+            return min(a, 2);
+        }
+    }
+    function subtract(a: u8, b: u8) -> u8 {
+        return a - b;
+    }
+    function multiply(a: u128, b: u128) -> u128 {
+        return a * b;
+    }
+    function divide(a: i64, b: i64) -> i64 {
+        return a / b;
+    }
+    function remainder(a: i64, b: i64) -> i64 {
+        return a % b;
+    }
+    function negate(a: i128) -> i128 {
+        return - a;
+    }
+    function absolute(a: i8) -> i8 {
+        return abs(a);
+    }
+    function element(a: Array<u64, 2>, i: u64) -> u64 {
+        return a[i];
+    }
+    function test_features() {
+        let mut sum: u64 = 0;
+        for i in 0..4 {
+            sum = sum + i;
+        }
+        let a: Array<u64, 2> = [sum, 9];
+        let b: Bytes<2> = [0, 255];
+        let yes: Option<u64> = Some(a[0]);
+        let no: Option<u64> = None;
+        let c: Color = Color::Blue;
+        let negative: i16 = - 42;
+        let data: Vault = Vault {
+            count: 6
+        };
+        require(is_some(yes) && ! is_some(no), Failure::Bad);
+        require(abs(negative) == 42, Failure::Bad);
+        require(c != Color::Red, Failure::Bad);
+        require(sum == data.count && b[1] == 255, Failure::Bad);
+        require(choose(30) == 30, Failure::Bad);
+        require(choose(5) == 2, Failure::Bad);
+        require(true || divide(1, 0) == 0, Failure::Bad);
+        require(!(false && divide(1, 0) == 0), Failure::Bad);
+    }
+}

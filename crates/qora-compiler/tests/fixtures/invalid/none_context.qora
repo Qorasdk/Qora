@@ -1,0 +1,2 @@
+// expect: Option<T> context
+program Invalid { function f() { require(true, None); } }

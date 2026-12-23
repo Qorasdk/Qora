@@ -1,0 +1,9 @@
+// These policy helpers do not authenticate signatures. Programs require Signer
+// accounts, persistent nonces and the runtime Clock before applying them.
+function recovery_ready(proposed_slot: u64, delay: u64, now: u64) -> bool {
+    return delay > 0 && now >= proposed_slot + delay;
+}
+function recovery_next_nonce(current: u64, expected: u64) -> u64 {
+    require(current == expected, AuthorityError::Replay);
+    return current + 1;
+}

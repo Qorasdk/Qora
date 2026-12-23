@@ -1,0 +1,44 @@
+program VotingProgram {
+    account Poll {
+        authority: Address,
+        yes: u64,
+        no: u64,
+        closed: bool
+    }
+    account Receipt {
+        voter: Address,
+        poll: Address,
+        choice: bool
+    }
+    error VoteError {
+        Closed
+    }
+    event Voted {
+        voter: Address,
+        choice: bool
+    }
+    instruction create(authority: Mut<Signer>, poll: Init<Poll>[payer: authority], system: SystemProgram) {
+        poll.authority = authority.key;
+        poll.yes = 0;
+        poll.no = 0;
+        poll.closed = false;
+    }
+    instruction vote(voter: Mut<Signer>, poll: Mut<Account<Poll>>, receipt: Init<PDA<Receipt>>[payer: voter, seeds:["vote", poll.key, voter.key], bump: bump], system: SystemProgram, choice: bool, bump: u8) {
+        require(! poll.closed, VoteError::Closed);
+        if (choice) {
+            poll.yes = poll.yes + 1;
+        } else {
+            poll.no = poll.no + 1;
+        }
+        receipt.voter = voter.key;
+        receipt.poll = poll.key;
+        receipt.choice = choice;
+        emit Voted {
+            voter: voter.key,
+            choice: choice
+        };
+    }
+    instruction close(authority: Signer, poll: Mut<Account<Poll>>[has_one: authority]) {
+        poll.closed = true;
+    }
+}

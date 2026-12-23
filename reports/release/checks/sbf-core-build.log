@@ -1,0 +1,30 @@
+   Compiling qora-pq v0.1.0 (/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-pq)
+   Compiling qora-cli v0.1.0 (/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 16.07s
+Checked examples/hello/main.qora
+   Compiling qora-generated v0.1.0 (/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/hello/build/generated)
+    Finished `release` profile [optimized] target(s) in 7.89s
+Built /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/hello/build/program.so (31320 bytes, 8721 ms)
+Checked examples/counter/main.qora
+   Compiling qora-generated v0.1.0 (/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/counter/build/generated)
+    Finished `release` profile [optimized] target(s) in 4.81s
+Built /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/counter/build/program.so (92360 bytes, 5223 ms)
+Checked examples/profile/main.qora
+   Compiling qora-generated v0.1.0 (/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/profile/build/generated)
+    Finished `release` profile [optimized] target(s) in 7.54s
+Built /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/profile/build/program.so (93136 bytes, 8344 ms)
+Checked examples/vault/main.qora
+   Compiling qora-generated v0.1.0 (/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/vault/build/generated)
+    Finished `release` profile [optimized] target(s) in 8.54s
+Built /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/vault/build/program.so (102248 bytes, 9177 ms)
+Checked examples/voting/main.qora
+   Compiling qora-generated v0.1.0 (/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/voting/build/generated)
+rustc-LLVM ERROR: IO failure on output stream: Read-only file system
+error: could not compile `qora-generated` (lib)
+
+Caused by:
+  failed to create file `/root/.cache/qora/apps-sbf/sbpf-solana-solana/release/.fingerprint/qora-generated-882bcbc67fa06568/output-lib-qora_generated`
+
+Caused by:
+  failed to parse process output: `/root/.rustup/toolchains/solana/bin/rustc --crate-name qora_generated --edition=2021 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type cdylib --crate-type rlib --emit=dep-info,link -C opt-level=3 -C embed-bitcode=no --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("no-entrypoint"))' -C metadata=a8f01f6539d86d5d --out-dir /root/.cache/qora/apps-sbf/sbpf-solana-solana/release/deps --target sbpf-solana-solana -C strip=debuginfo -L dependency=/root/.cache/qora/apps-sbf/sbpf-solana-solana/release/deps -L dependency=/root/.cache/qora/apps-sbf/release/deps --extern solana_program=/root/.cache/qora/apps-sbf/sbpf-solana-solana/release/deps/libsolana_program-64d98549ecceb976.rlib --extern spl_associated_token_account=/root/.cache/qora/apps-sbf/sbpf-solana-solana/release/deps/libspl_associated_token_account-01eb1213b5532128.rlib --extern spl_token=/root/.cache/qora/apps-sbf/sbpf-solana-solana/release/deps/libspl_token-12294e70d806495c.rlib --extern spl_token_2022=/root/.cache/qora/apps-sbf/sbpf-solana-solana/release/deps/libspl_token_2022-f9b77cef8c66c763.rlib` (exit status: 101)
+Solana build failed: exit status: 101

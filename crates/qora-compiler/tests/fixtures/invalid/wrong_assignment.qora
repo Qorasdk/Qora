@@ -1,0 +1,2 @@
+// expect: type mismatch
+program Invalid { function f() { let mut x: u64 = 1; x = true; } }

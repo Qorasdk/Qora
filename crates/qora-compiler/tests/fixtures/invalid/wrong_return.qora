@@ -1,0 +1,2 @@
+// expect: type mismatch
+program Invalid { function f() -> bool { return 5; } }

@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-12-23T12:06:54.977Z",
+  "tracked": 1,
+  "untracked": 472,
+  "ignored": 145532,
+  "inspectedDirectories": 6980,
+  "topLevel": {
+    "(root files)": 17,
+    ".github": 6,
+    ".qora": 58,
+    "benchmarks": 65,
+    "crates": 124,
+    "docs": 27,
+    "examples": 5107,
+    "node_modules": 28139,
+    "packages": 716,
+    "release": 4,
+    "reports": 65,
+    "scripts": 44,
+    "target": 2285
+  },
+  "nestedRepositories": [],
+  "symlinksOrJunctions": 1046,
+  "ignoredGroups": {
+    ".qora": 58,
+    "benchmarks": 38,
+    "examples": 5008,
+    "node_modules": 119992,
+    "packages": 18147,
+    "release": 4,
+    "target": 2285
+  },
+  "worktrees": "worktree C:/Users/User/Downloads/Telegram Desktop/Qora\nHEAD 98db34d90796a0ad5ee6c74dcd8fcebd25e53ee5\nbranch refs/heads/main",
+  "scope": "Full local directory walk including hidden entries; .git internals and symlink/junction targets are not traversed. Git separately inventories ignored paths. No secret file contents are read."
+}

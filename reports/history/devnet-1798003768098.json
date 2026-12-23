@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "network": "devnet",
+  "scope": "live-network",
+  "startedAt": "2026-12-23T05:07:39.978Z",
+  "endpoint": "https://api.devnet.solana.com",
+  "wallet": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+  "identity": {
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "nodeVersion": {
+      "feature-set": 1114245175,
+      "solana-core": "4.5.0"
+    },
+    "checkedAt": "2026-12-23T05:07:54.453Z",
+    "evidence": "trusted RPC genesis comparison"
+  },
+  "funding": {
+    "airdrop": {
+      "network": "devnet",
+      "address": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+      "timestamp": "2026-12-23T04:56:29.295Z",
+      "requestedLamports": 2000000000,
+      "result": {
+        "http": 410,
+        "retryAfter": null,
+        "body": {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": 410,
+            "message": "The RPC faucet is closed on this cluster. Request test SOL at https://faucet.solana.com"
+          },
+          "id": 1
+        }
+      }
+    },
+    "balanceLamports": 0,
+    "estimate": {
+      "kind": "conservative rent quotes plus estimated fee/test reserve; not a fee guarantee",
+      "programs": [
+        {
+          "name": "counter",
+          "artifactBytes": 94424,
+          "programRentLamports": 422300,
+          "programDataRentLamports": 243587275,
+          "temporaryBufferRentLamports": 243566675,
+          "estimatedFeeAllowanceLamports": 1110000
+        },
+        {
+          "name": "registry",
+          "artifactBytes": 93240,
+          "programRentLamports": 422300,
+          "programDataRentLamports": 240538475,
+          "temporaryBufferRentLamports": 240517875,
+          "estimatedFeeAllowanceLamports": 1100000
+        },
+        {
+          "name": "vault",
+          "artifactBytes": 101960,
+          "programRentLamports": 422300,
+          "programDataRentLamports": 262992475,
+          "temporaryBufferRentLamports": 262971875,
+          "estimatedFeeAllowanceLamports": 1200000
+        },
+        {
+          "name": "token",
+          "artifactBytes": 149376,
+          "programRentLamports": 422300,
+          "programDataRentLamports": 385088675,
+          "temporaryBufferRentLamports": 385068075,
+          "estimatedFeeAllowanceLamports": 1720000
+        },
+        {
+          "name": "migration",
+          "artifactBytes": 85848,
+          "programRentLamports": 422300,
+          "programDataRentLamports": 221504075,
+          "temporaryBufferRentLamports": 221483475,
+          "estimatedFeeAllowanceLamports": 1020000
+        },
+        {
+          "name": "recovery",
+          "artifactBytes": 106704,
+          "programRentLamports": 422300,
+          "programDataRentLamports": 275208275,
+          "temporaryBufferRentLamports": 275187675,
+          "estimatedFeeAllowanceLamports": 1250000
+        },
+        {
+          "name": "multisig",
+          "artifactBytes": 114504,
+          "programRentLamports": 422300,
+          "programDataRentLamports": 295293275,
+          "temporaryBufferRentLamports": 295272675,
+          "estimatedFeeAllowanceLamports": 1340000
+        },
+        {
+          "name": "amm",
+          "artifactBytes": 169784,
+          "programRentLamports": 422300,
+          "programDataRentLamports": 437639275,
+          "temporaryBufferRentLamports": 437618675,
+          "estimatedFeeAllowanceLamports": 1950000
+        }
+      ],
+      "testReserveLamports": 200000000,
+      "requiredLamports": 3013538875,
+      "additionalLamports": 3013538875
+    },
+    "finalBalanceLamports": 0
+  },
+  "deployments": [
+    {
+      "name": "counter",
+      "status": "BLOCKED",
+      "programId": null,
+      "artifactSha256": "6ae82ada0c02a19e5e2cbc77107333bff56179fd1d36e22b3909cbcb55daebba",
+      "requiredLamports": 508686250,
+      "balanceLamports": 0,
+      "additionalLamports": 508686250,
+      "reason": "Insufficient isolated test-wallet funding"
+    },
+    {
+      "name": "registry",
+      "status": "BLOCKED",
+      "programId": null,
+      "artifactSha256": "d27d58b2f31fa5312d9c0bce6bf7e4cbb8049e9e2dcfcd3bac9f25609f5a6d22",
+      "requiredLamports": 502578650,
+      "balanceLamports": 0,
+      "additionalLamports": 502578650,
+      "reason": "Insufficient isolated test-wallet funding"
+    },
+    {
+      "name": "vault",
+      "status": "BLOCKED",
+      "programId": null,
+      "artifactSha256": "156c77d42b0fff49db832f57e3d58374fd7ddbd2aca77b3203b04dfab54607fd",
+      "requiredLamports": 547586650,
+      "balanceLamports": 0,
+      "additionalLamports": 547586650,
+      "reason": "Insufficient isolated test-wallet funding"
+    },
+    {
+      "name": "token",
+      "status": "FAILED",
+      "programId": null,
+      "reason": "RPC getBalance: HTTP 429; 429 Connection rate limits exceeded"
+    },
+    {
+      "name": "migration",
+      "status": "FAILED",
+      "programId": null,
+      "reason": "RPC getGenesisHash: HTTP 429; 429 Connection rate limits exceeded"
+    },
+    {
+      "name": "recovery",
+      "status": "FAILED",
+      "programId": null,
+      "reason": "RPC getGenesisHash: HTTP 429; 429 Connection rate limits exceeded"
+    },
+    {
+      "name": "multisig",
+      "status": "FAILED",
+      "programId": null,
+      "reason": "RPC getGenesisHash: HTTP 429; 429 Connection rate limits exceeded"
+    },
+    {
+      "name": "amm",
+      "status": "BLOCKED",
+      "programId": null,
+      "artifactSha256": "fa309de4117f156641e8a5f18a02df94393ec39fea596be5593e4be95b924a93",
+      "requiredLamports": 897630250,
+      "balanceLamports": 0,
+      "additionalLamports": 897630250,
+      "reason": "Insufficient isolated test-wallet funding"
+    }
+  ],
+  "tests": [
+    {
+      "name": "counter",
+      "status": "BLOCKED",
+      "reason": "Program not deployed; see funding/deployment evidence"
+    },
+    {
+      "name": "registry",
+      "status": "BLOCKED",
+      "reason": "Program not deployed; see funding/deployment evidence"
+    },
+    {
+      "name": "vault",
+      "status": "BLOCKED",
+      "reason": "Program not deployed; see funding/deployment evidence"
+    },
+    {
+      "name": "token",
+      "status": "BLOCKED",
+      "reason": "Program not deployed; see funding/deployment evidence"
+    },
+    {
+      "name": "migration",
+      "status": "BLOCKED",
+      "reason": "Program not deployed; see funding/deployment evidence"
+    },
+    {
+      "name": "recovery",
+      "status": "BLOCKED",
+      "reason": "Program not deployed; see funding/deployment evidence"
+    },
+    {
+      "name": "multisig",
+      "status": "BLOCKED",
+      "reason": "Program not deployed; see funding/deployment evidence"
+    },
+    {
+      "name": "amm",
+      "status": "BLOCKED",
+      "reason": "Program not deployed; see funding/deployment evidence"
+    }
+  ],
+  "transactions": [],
+  "limitations": [],
+  "status": "FAILED",
+  "capabilities": {
+    "endpoint": "https://api.devnet.solana.com",
+    "checkedAt": "2026-12-23T05:07:43.029Z",
+    "researchDate": "2026-12-22",
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "nodeVersion": "4.5.0",
+    "nativeMlDsa44": {
+      "status": "UNSUPPORTED",
+      "reason": "no production v2 feature identity/activation supported by the pinned SDK; experimental v2 is restricted to the researched Edgenet genesis",
+      "experimental": true
+    },
+    "versions": {
+      "0": {
+        "status": "SUPPORTED",
+        "reason": "established Solana v0 format",
+        "experimental": false
+      },
+      "1": {
+        "status": "SUPPORTED",
+        "reason": "active feature account reported by finalized RPC",
+        "experimental": false
+      },
+      "2": {
+        "status": "UNSUPPORTED",
+        "reason": "no production v2 feature identity/activation supported by the pinned SDK; experimental v2 is restricted to the researched Edgenet genesis",
+        "experimental": true
+      },
+      "legacy": {
+        "status": "SUPPORTED",
+        "reason": "established Solana legacy format",
+        "experimental": false
+      }
+    },
+    "maxSerializedBytes": {
+      "0": 1232,
+      "1": 4096,
+      "2": null,
+      "legacy": 1232
+    },
+    "runtimeAlgorithmIntrospection": {
+      "status": "UNSUPPORTED",
+      "reason": "the supported program ABI exposes is_signer, not authenticated signature-scheme metadata",
+      "experimental": false
+    },
+    "features": [
+      {
+        "address": "txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL",
+        "active": true,
+        "activationSlot": "492480000",
+        "contextSlot": 536114059,
+        "reason": "active feature account reported by finalized RPC"
+      },
+      {
+        "address": "8KTXNkRZFexjDHadwxurDbhuchNWptwkzPxVTgVDCMy9",
+        "active": false,
+        "activationSlot": null,
+        "contextSlot": 536114059,
+        "reason": "feature account absent"
+      },
+      {
+        "address": "TxV2Dev111111111111111111111111111111111111",
+        "active": false,
+        "activationSlot": null,
+        "contextSlot": 536114061,
+        "reason": "feature account absent"
+      }
+    ],
+    "evidence": "rpc-reported",
+    "nativeVerification": "NOT_RUN"
+  },
+  "updatedAt": "2026-12-23T05:07:55.154Z",
+  "finishedAt": "2026-12-23T05:07:55.153Z"
+}

@@ -1,0 +1,29 @@
+program Bench {
+    account State {
+        authority: Address,
+        value: u64
+    }
+    error BenchError {
+        InvalidAuthority
+    }
+    instruction counter(authority: Signer, state: Mut<Account<State>>[has_one: authority], amount: u64) {
+        state.value = state.value + amount;
+    }
+    instruction sol_transfer(authority: Mut<Signer>, recipient: Mut<Recipient>, system: SystemProgram, amount: u64) {
+        system_transfer(authority, recipient, amount, system);
+    }
+    instruction pda_initialize(authority: Mut<Signer>, state: Init<PDA<State>>[payer: authority, seeds:["bench", authority.key]], system: SystemProgram) {
+        state.authority = authority.key;
+        state.value = 0;
+    }
+    instruction token_transfer(authority: Signer, source: Mut<Recipient>, mint: Recipient, destination: Mut<Recipient>, token: Program[address: token_id], token_id: Address, amount: u64, decimals: u8) {
+        token_transfer_checked(source, mint, destination, authority, token, amount, decimals);
+    }
+    instruction vault_withdrawal(authority: Signer, recipient: Mut<Recipient>, state: Mut<Account<State>>[has_one: authority], amount: u64) {
+        transfer_lamports(state, recipient, amount);
+    }
+    instruction authority_rotation(authority: Signer, new_authority: Signer, state: Mut<Account<State>>[has_one: authority]) {
+        require(authority.key != new_authority.key, BenchError::InvalidAuthority);
+        state.authority = new_authority.key;
+    }
+}

@@ -1,0 +1,95 @@
+program NegativeProperties {
+    function overflow(a: u64) -> u64 {
+        return a + 1;
+    }
+    function conservation(balance: u64, amount: u64) -> u64
+        requires amount < balance
+        ensures result + amount == balance
+    {
+        return balance - amount - 1;
+    }
+    function authorization(caller: Address, owner: Address) -> bool
+        ensures result == (caller == owner)
+    {
+        return true;
+    }
+    function supply(total: u64, amount: u64) -> u64
+        requires amount <= MAX_U64 - total
+        ensures result - total == amount
+    {
+        return total;
+    }
+    function withdrawal(balance: u64, amount: u64, limit: u64) -> u64
+        requires amount <= balance
+        ensures balance - result <= limit
+    {
+        return balance - amount;
+    }
+    function multisig(approvals: u64, threshold: u64) -> bool
+        ensures result == (threshold > 0 && approvals >= threshold)
+    {
+        return approvals > threshold;
+    }
+    function transition(current: u8) -> u8
+        requires current == 0
+        ensures result == 1
+    {
+        return current;
+    }
+    function assertion(a: u64) -> u64 {
+        assert a > 0;
+        return a;
+    }
+    function invariant_entry() -> u64 {
+        let mut total: u64 = 1;
+        for i in 0..2
+            invariant total == i
+        {
+            total = total + 1;
+        }
+        return total;
+    }
+    function invariant_step() -> u64 {
+        let mut total: u64 = 0;
+        for i in 0..2
+            invariant total == i
+        {
+            total = total + 2;
+        }
+        return total;
+    }
+    function invariant_empty() -> u64 {
+        for i in 0..0
+            invariant false
+        {
+        }
+        return 0;
+    }
+    function early_return(a: u64) -> u64
+        ensures result >= a
+    {
+        if (a > 0) {
+            return 0;
+        }
+        return a;
+    }
+    function division(a: i8, b: i8) -> i8
+        requires b != 0
+    {
+        return a / b;
+    }
+    function remainder(a: i8, b: i8) -> i8
+        requires b != 0
+    {
+        return a % b;
+    }
+    function short_circuit(a: u64, b: u64) -> bool {
+        return b == 0 && a / b > 0;
+    }
+    function unsafe_precondition(a: u64) -> u64
+        requires a - 1 > 0
+        ensures result == a
+    {
+        return a;
+    }
+}

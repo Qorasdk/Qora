@@ -1,0 +1,30 @@
+program SolVault {
+    account Vault {
+        authority: Address,
+        deposited: u64,
+        bump: u8
+    }
+    event Withdrawal {
+        amount: u64
+    }
+    instruction initialize(authority: Mut<Signer>, vault: Init<PDA<Vault>>[payer: authority, seeds:["vault", authority.key], bump: bump], system: SystemProgram, bump: u8) {
+        vault.authority = authority.key;
+        vault.deposited = 0;
+        vault.bump = pda_bump(vault);
+    }
+    instruction deposit(authority: Mut<Signer>, vault: Mut<PDA<Vault>>[seeds:["vault", authority.key], bump: bump, has_one: authority], system: SystemProgram, amount: u64, bump: u8) {
+        vault.deposited = vault.deposited + amount;
+        system_transfer(authority, vault, amount, system);
+    }
+    instruction withdraw(authority: Mut<Signer>, vault: Mut<PDA<Vault>>[seeds:["vault", owner], bump: bump, has_one: authority], owner: Address, amount: u64, bump: u8) {
+        vault.deposited = vault.deposited - amount;
+        transfer_lamports(vault, authority, amount);
+        emit Withdrawal {
+            amount: amount
+        };
+    }
+    instruction notify(authority: Signer, vault: PDA<Vault>[seeds:["vault", authority.key], bump: bump, has_one: authority], target: Program[address: target_id], target_id: Address, bump: u8) {
+        cpi(target,[0, 0, 0, 0], authority);
+        cpi_signed(target, vault,[1, 0, 0, 0], vault);
+    }
+}

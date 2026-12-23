@@ -1,0 +1,31 @@
+{
+  "name": "qora-workspace",
+  "private": true,
+  "packageManager": "pnpm@10.15.1",
+  "scripts": {
+    "build": "pnpm --filter @qora/client build && pnpm --filter @qora/pq build && pnpm --filter @qora/profiler build && pnpm --filter @qora/sdk build",
+    "test": "pnpm --filter @qora/client test && pnpm --filter @qora/profiler test && pnpm --filter @qora/sdk test",
+    "check": "pnpm --filter @qora/client check && pnpm --filter @qora/client build && pnpm --filter @qora/pq build && pnpm --filter @qora/profiler check && pnpm --filter @qora/sdk check && pnpm --filter @qora/sdk build && pnpm --filter @qora/app-ui check",
+    "test:pq": "pnpm --filter @qora/pq test",
+    "test:pq:svm": "node packages/svm-tests/test/pq-programs.mjs",
+    "test:svm": "pnpm --filter @qora/client build && pnpm --filter @qora/svm-tests test",
+    "apps:build": "pnpm --filter @qora/app-ui check && pnpm --filter @qora/app-ui build",
+    "apps:serve": "pnpm --filter @qora/app-ui serve",
+    "test:apps": "node packages/svm-tests/test/apps.mjs",
+    "test:network:host": "node --test scripts/network/network.test.mjs scripts/network/rpc-proxy.test.mjs scripts/network/upload.test.mjs",
+    "editor:build": "pnpm --filter @qora/editor-support build && pnpm --filter qora-vscode build",
+    "editor:check": "pnpm --filter @qora/editor-support check && pnpm --filter qora-vscode check",
+    "editor:test": "pnpm --filter @qora/editor-support test && pnpm --filter qora-vscode test",
+    "playground:build": "pnpm --filter @qora/editor-support build && pnpm --filter @qora/playground build",
+    "playground:dev": "pnpm --filter @qora/playground dev",
+    "playground:test": "pnpm --filter @qora/playground test"
+  },
+  "dependencies": {
+    "@qora/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@solana-program/loader-v3": "0.8.0",
+    "@solana/kit": "8.7.0"
+  },
+  "version": "0.1.0"
+}

@@ -1,0 +1,2 @@
+// expect: CPI target must be Program
+program Invalid { instruction f(a: Signer) { cpi(a, [0]); } }

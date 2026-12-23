@@ -1,0 +1,50 @@
+// Data and policy abstractions. None of these values proves a signature scheme.
+// Full ML-DSA public keys and signatures are host SDK types. They are not
+// eagerly decoded onto the SBF stack by this algorithm-neutral policy library.
+struct PqAddress {
+    value: Address
+}
+struct RecoveryKeySet {
+    keys: Array<Address, 3>,
+    threshold: u8,
+    delay_slots: u64
+}
+enum AuthorityPolicy {
+    Single,
+    Dual
+}
+struct HybridAuthority {
+    primary: Address,
+    secondary: Address,
+    policy: AuthorityPolicy
+}
+enum TransactionProfile {
+    Legacy,
+    V0,
+    V1,
+    ExperimentalV2
+}
+struct NetworkCapabilities {
+    native_pq_reported: bool,
+    transaction_profile: TransactionProfile,
+    max_transaction_bytes: u32
+}
+error AuthorityError {
+    Unauthorized,
+    Replay,
+    InvalidPolicy,
+    Timelock,
+    NoRecovery,
+    PendingRecovery
+}
+function recovery_member(set: RecoveryKeySet, key: Address) -> bool {
+    for i in 0..3 {
+        if (set.keys[i] == key) {
+            return true;
+        }
+    }
+    return false;
+}
+function recovery_valid(set: RecoveryKeySet) -> bool {
+    return set.threshold >= 1 && set.threshold <= 3 && set.delay_slots > 0 && set.keys[0] != set.keys[1] && set.keys[0] != set.keys[2] && set.keys[1] != set.keys[2];
+}

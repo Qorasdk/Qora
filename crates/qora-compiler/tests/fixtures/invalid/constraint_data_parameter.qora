@@ -1,0 +1,2 @@
+// expect: constraints require an account
+program Invalid { instruction f(a: u64 [rent_exempt]) {} }

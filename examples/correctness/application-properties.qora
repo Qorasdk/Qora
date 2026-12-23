@@ -1,0 +1,87 @@
+// Pure application specifications. Caller/approval inputs must be authenticated
+// by the invoking Solana instruction; these functions do not prove authentication.
+program ApplicationProperties {
+    function add(a: u64, b: u64) -> u64
+        requires a <= MAX_U64 - b
+        ensures result >= a
+        ensures result - a == b
+    {
+        return a + b;
+    }
+    function withdraw(balance: u64, amount: u64, limit: u64, approved: bool) -> u64
+        requires approved
+        requires amount <= limit
+        requires amount <= balance
+        ensures result + amount == balance
+        ensures balance - result <= limit
+    {
+        assert approved;
+        return balance - amount;
+    }
+    function mint_supply(supply: u64, minted: u64) -> u64
+        requires minted <= MAX_U64 - supply
+        ensures result >= supply
+        ensures result - supply == minted
+    {
+        return supply + minted;
+    }
+    function authorized(caller: Address, owner: Address) -> bool
+        ensures result == (caller == owner)
+    {
+        if (caller == owner) {
+            return true;
+        }
+        return false;
+    }
+    function threshold_met(approvals: u64, threshold: u64) -> bool
+        ensures result == (threshold > 0 && approvals >= threshold)
+    {
+        if (threshold == 0) {
+            return false;
+        }
+        return approvals >= threshold;
+    }
+    function transition(current: u8, next: u8) -> bool
+        ensures result == ((current == 0 && next == 1) ||(current == 1 && next == 2))
+    {
+        if (current == 0) {
+            return next == 1;
+        }
+        if (current == 1) {
+            return next == 2;
+        }
+        return false;
+    }
+    function bounded_counter() -> u64
+        ensures result == 5
+    {
+        let mut total: u64 = 0;
+        for i in 0..5
+            invariant total == i
+            invariant total <= 5
+        {
+            total = total + 1;
+        }
+        return total;
+    }
+    function safe_division(a: u64, b: u64) -> bool
+        ensures result
+    {
+        return b == 0 || a / b <= a;
+    }
+    function signed_division(a: i8, b: i8) -> i8
+        requires b != 0
+        requires a != - 128 || b != - 1
+        ensures result == a / b
+    {
+        return a / b;
+    }
+    function maximum(a: u64, b: u64) -> u64
+        ensures result >= a && result >= b
+    {
+        if (a >= b) {
+            return a;
+        }
+        return b;
+    }
+}

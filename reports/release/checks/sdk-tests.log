@@ -1,0 +1,63 @@
+
+> qora-workspace@0.1.0 test /mnt/c/Users/User/Downloads/Telegram Desktop/Qora
+> pnpm --filter @qora/client test && pnpm --filter @qora/profiler test && pnpm --filter @qora/sdk test
+
+
+> @qora/client@0.1.0 test /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/packages/client
+> pnpm build && node --test test/*.test.mjs
+
+
+> @qora/client@0.1.0 build /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/packages/client
+> tsc
+
+✔ all integer widths round trip and reject overflow (8.84ms)
+✔ nested fixed-width collections and options (4.7993ms)
+✔ instruction bytes, account flags and discriminator (1.6525ms)
+✔ compiler-generated counter ABI matches the Rust counter fixture (13.573301ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 236.490003
+
+> @qora/profiler@0.1.0 test /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/packages/profiler
+> pnpm build && node --test test/*.test.mjs
+
+
+> @qora/profiler@0.1.0 build /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/packages/profiler
+> tsc
+
+✔ actual legacy and v0 serialization includes signature envelope (23.6278ms)
+✔ v0 address table counts include loaded writable keys (8.591ms)
+✔ unsigned plans use actual serializer and label placeholder signatures (6.4598ms)
+✔ proposed sizes are only what-if and cannot authorize deployment (8.1393ms)
+✔ unsupported and noncanonical transaction bytes fail closed (3.691ms)
+✔ summary reports actual samples and dispersion (1.644ms)
+✔ invalid VM scenario and non-ELF inputs are rejected before execution (4.3623ms)
+✔ deployment validation probes live-shaped RPC, verifies signatures and never submits (mock RPC) (30.0314ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7271.887799
+
+> @qora/sdk@0.1.0 test /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/packages/sdk
+> node --test test/*.test.mjs
+
+✔ canonical PDA, fixed instruction ABI and attached native signers (21.8373ms)
+✔ account/event decode preserves addresses and integers, rejects malformed data (5.4161ms)
+✔ RPC transport uses real signed wire bytes, simulates before sending, rejects unsupported versions (159.718302ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13588.979316

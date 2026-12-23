@@ -1,0 +1,2 @@
+// expect: loop bound
+program Invalid { function f() { for i in 0..10001 {} } }

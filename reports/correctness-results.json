@@ -1,0 +1,78 @@
+{
+    "schemaVersion":  1,
+    "researchDate":  "2026-12-23",
+    "scope":  "Source-level pure-function subset and generated host runtime contract checks",
+    "status":  "PASSED",
+    "wholeProgramVerified":  false,
+    "compiledBytecodeVerified":  false,
+    "environment":  {
+                        "platform":  "Windows host / Ubuntu WSL2",
+                        "kernel":  "Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 GNU/Linux",
+                        "rustc":  "1.100.1 (20ddd0171 2026-11-25)",
+                        "cargo":  "1.100.1 (3acc79c0c 2026-11-05)",
+                        "solver":  "Z3 version 4.13.3 - 64 bit",
+                        "solverPackage":  "z3 4.13.3-1build1"
+                    },
+    "workspaceTests":  {
+                           "passed":  47,
+                           "failed":  0,
+                           "newCorrectnessTests":  21,
+                           "command":  "cargo test --workspace --locked",
+                           "log":  "correctness-validation.log"
+                       },
+    "formatting":  {
+                       "rust":  "PASS",
+                       "qoraExamplesAndFixtures":  "PASS"
+                   },
+    "lint":  {
+                 "status":  "PASS",
+                 "command":  "cargo clippy --workspace --all-targets --all-features --locked -- -D warnings"
+             },
+    "proofs":  {
+                   "functions":  10,
+                   "obligations":  53,
+                   "elapsedMs":  668,
+                   "report":  "correctness-proof.json"
+               },
+    "negativeFixtures":  {
+                             "reproducedFailures":  16,
+                             "elapsedMs":  2870,
+                             "report":  "correctness-counterexamples.json"
+                         },
+    "property":  {
+                     "seed":  42,
+                     "requestedPerFunction":  256,
+                     "accepted":  2097,
+                     "discarded":  463,
+                     "elapsedMs":  23,
+                     "report":  "correctness-property.json"
+                 },
+    "fuzz":  {
+                 "seed":  42,
+                 "requestedPerFunction":  1024,
+                 "accepted":  8472,
+                 "discarded":  1768,
+                 "elapsedMs":  96,
+                 "report":  "correctness-fuzz.json"
+             },
+    "generatedRust":  {
+                          "debug":  "PASS",
+                          "release":  "PASS",
+                          "contractTestRuns":  2,
+                          "runtimeContractErrorCode":  5
+                      },
+    "solverFailureTests":  "PASS: unavailable, unknown, protocol error, wall timeout, path limit, all-width overflow and unsupported error-argument calls",
+    "nativeWindowsExecution":  "NOT_RUN; PowerShell script syntax checked; official Z3 install added to Windows CI",
+    "semanticBytecodeVerification":  "UNSUPPORTED",
+    "svmAndNetworkTestsThisPhase":  "NOT_RUN; prior integration reports are separate evidence",
+    "reproduction":  [
+                         "scripts/test-correctness.sh",
+                         "scripts/test-correctness.ps1"
+                     ],
+    "sourceHashes":  [
+                         {
+                             "path":  "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+                             "sha256":  "6e569b9649e6d7331d52477f7aeddc88d0e1da8c51b2d8b039a9edc1e1151804"
+                         }
+                     ]
+}

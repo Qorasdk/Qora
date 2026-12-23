@@ -1,0 +1,2 @@
+// expect: require expects
+program Invalid { function f() { require(true, 1); } }

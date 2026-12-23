@@ -1,0 +1,23 @@
+program HelloWorld {
+    event Greeting {
+        authority: Address
+    }
+    instruction hello(authority: Signer) {
+        log("Hello, Qora!");
+        emit Greeting {
+            authority: authority.key
+        };
+    }
+    instruction receive_pda(authority: Signer) {
+        log("Canonical PDA signed this CPI");
+        emit Greeting {
+            authority: authority.key
+        };
+    }
+    instruction owned(authority: Signer[owner: expected_owner], expected_owner: Address) {
+        log("Owner constraint validated");
+    }
+    instruction check_rent(recipient: Recipient[rent_exempt]) {
+        log("Rent constraint validated");
+    }
+}

@@ -1,0 +1,2 @@
+// expect: argument count
+program Invalid { function g(a: u64) {} function f() { g(); } }

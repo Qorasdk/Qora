@@ -1,0 +1,2 @@
+// expect: only available in instructions
+program P { function f() -> u64 { return slot(); } }

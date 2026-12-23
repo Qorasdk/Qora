@@ -1,0 +1,2 @@
+// expect: account declaration
+program Invalid { struct S { n: u64 } instruction f(a: Account<S>) {} }

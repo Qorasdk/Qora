@@ -1,0 +1,57 @@
+{
+  "scope": "host-sdk-only; no network verification",
+  "recordedAt": "2026-12-22T20:17:23.151Z",
+  "passed": 4,
+  "results": [
+    {
+      "version": "legacy",
+      "kind": "actual-serialized",
+      "serializedBytes": 215,
+      "signatureCount": 1,
+      "signatureBytes": 64,
+      "signatureEnvelopeBytes": 65,
+      "accountCount": 3,
+      "writableAccounts": 2,
+      "signatureVerification": "NOT_PERFORMED",
+      "scheme": "ed25519"
+    },
+    {
+      "version": "0",
+      "kind": "actual-serialized",
+      "serializedBytes": 217,
+      "signatureCount": 1,
+      "signatureBytes": 64,
+      "signatureEnvelopeBytes": 65,
+      "accountCount": 3,
+      "writableAccounts": 2,
+      "signatureVerification": "NOT_PERFORMED",
+      "scheme": "ed25519"
+    },
+    {
+      "version": "1",
+      "kind": "actual-serialized",
+      "serializedBytes": 228,
+      "signatureCount": 1,
+      "signatureBytes": 64,
+      "signatureEnvelopeBytes": 64,
+      "accountCount": 3,
+      "writableAccounts": 2,
+      "writableAccountsKind": "message-requested; runtime reserved-address demotion not applied",
+      "signatureVerification": "host-sdk-verified",
+      "scheme": "ed25519"
+    },
+    {
+      "version": "2",
+      "kind": "actual-serialized",
+      "serializedBytes": 3898,
+      "signatureCount": 1,
+      "signatureBytes": 2420,
+      "signatureEnvelopeBytes": 3734,
+      "accountCount": 3,
+      "writableAccounts": 2,
+      "writableAccountsKind": "message-requested; runtime reserved-address demotion not applied",
+      "signatureVerification": "host-sdk-verified",
+      "scheme": "ml-dsa-44"
+    }
+  ]
+}

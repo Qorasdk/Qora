@@ -1,0 +1,2 @@
+// expect: instructions cannot be called
+program Invalid { instruction f() {} function g() { f(); } }

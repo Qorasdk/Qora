@@ -1,0 +1,422 @@
+{
+  "backendAndRuntimeVerified": false,
+  "compiledBytecodeVerified": false,
+  "compilerVersion": "0.2.0",
+  "elapsedMs": 2870,
+  "functionsInModule": 16,
+  "functionsSelected": 16,
+  "limits": {
+    "executionSteps": 16384,
+    "liveSymbolicPaths": 128,
+    "loopIterations": 64
+  },
+  "mode": "smt-proof",
+  "requestedCases": null,
+  "results": [
+    {
+      "checked": 1,
+      "detail": "Stopped at the first failed obligation; remaining obligations are not claimed proved.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {
+            "a": "18446744073709551615"
+          },
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 16,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora",
+            "line": 3,
+            "offset": 83,
+            "sourceLine": "        return a + 1;"
+          },
+          "message": "Counterexample reproduced by the concrete source interpreter: arithmetic bounds at source byte 83",
+          "status": "FAILED"
+        }
+      ],
+      "function": "overflow",
+      "status": "FAILED"
+    },
+    {
+      "checked": 4,
+      "detail": "Stopped at the first failed obligation; remaining obligations are not claimed proved.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {
+            "amount": "0",
+            "balance": "1"
+          },
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora",
+            "line": 7,
+            "offset": 206,
+            "sourceLine": "        ensures result + amount == balance"
+          },
+          "message": "Counterexample reproduced by the concrete source interpreter: ensures evaluated false: ((0 + 0) == 1)",
+          "status": "FAILED"
+        }
+      ],
+      "function": "conservation",
+      "status": "FAILED"
+    },
+    {
+      "checked": 1,
+      "detail": "Stopped at the first failed obligation; remaining obligations are not claimed proved.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {
+            "caller": "Address!val!0",
+            "owner": "Address!val!1"
+          },
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora",
+            "line": 12,
+            "offset": 366,
+            "sourceLine": "        ensures result == (caller == owner)"
+          },
+          "message": "Counterexample reproduced by the concrete source interpreter: ensures evaluated false: (true == (Address!val!0 == Address!val!1))",
+          "status": "FAILED"
+        }
+      ],
+      "function": "authorization",
+      "status": "FAILED"
+    },
+    {
+      "checked": 3,
+      "detail": "Stopped at the first failed obligation; remaining obligations are not claimed proved.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {
+            "amount": "1",
+            "total": "0"
+          },
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora",
+            "line": 18,
+            "offset": 538,
+            "sourceLine": "        ensures result - total == amount"
+          },
+          "message": "Counterexample reproduced by the concrete source interpreter: ensures evaluated false: ((0 - 0) == 1)",
+          "status": "FAILED"
+        }
+      ],
+      "function": "supply",
+      "status": "FAILED"
+    },
+    {
+      "checked": 3,
+      "detail": "Stopped at the first failed obligation; remaining obligations are not claimed proved.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {
+            "amount": "1",
+            "balance": "1",
+            "limit": "0"
+          },
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora",
+            "line": 24,
+            "offset": 718,
+            "sourceLine": "        ensures balance - result <= limit"
+          },
+          "message": "Counterexample reproduced by the concrete source interpreter: ensures evaluated false: ((1 - 0) <= 0)",
+          "status": "FAILED"
+        }
+      ],
+      "function": "withdrawal",
+      "status": "FAILED"
+    },
+    {
+      "checked": 1,
+      "detail": "Stopped at the first failed obligation; remaining obligations are not claimed proved.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {
+            "approvals": "1",
+            "threshold": "0"
+          },
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora",
+            "line": 29,
+            "offset": 867,
+            "sourceLine": "        ensures result == (threshold > 0 && approvals >= threshold)"
+          },
+          "message": "Counterexample reproduced by the concrete source interpreter: ensures evaluated false: (true == ((0 > 0) && (1 >= 0)))",
+          "status": "FAILED"
+        }
+      ],
+      "function": "multisig",
+      "status": "FAILED"
+    },
+    {
+      "checked": 1,
+      "detail": "Stopped at the first failed obligation; remaining obligations are not claimed proved.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {
+            "current": "0"
+          },
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora",
+            "line": 35,
+            "offset": 1058,
+            "sourceLine": "        ensures result == 1"
+          },
+          "message": "Counterexample reproduced by the concrete source interpreter: ensures evaluated false: (0 == 1)",
+          "status": "FAILED"
+        }
+      ],
+      "function": "transition",
+      "status": "FAILED"
+    },
+    {
+      "checked": 1,
+      "detail": "Stopped at the first failed obligation; remaining obligations are not claimed proved.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {
+            "a": "0"
+          },
+          "kind": "assert",
+          "location": {
+            "column": 16,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora",
+            "line": 40,
+            "offset": 1161,
+            "sourceLine": "        assert a > 0;"
+          },
+          "message": "Counterexample reproduced by the concrete source interpreter: assert evaluated false: (0 > 0)",
+          "status": "FAILED"
+        }
+      ],
+      "function": "assertion",
+      "status": "FAILED"
+    },
+    {
+      "checked": 1,
+      "detail": "Stopped at the first failed obligation; remaining obligations are not claimed proved.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {},
+          "kind": "invariant entry",
+          "location": {
+            "column": 23,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora",
+            "line": 46,
+            "offset": 1308,
+            "sourceLine": "            invariant total == i"
+          },
+          "message": "Counterexample reproduced by the concrete source interpreter: invariant entry evaluated false: (1 == 0)",
+          "status": "FAILED"
+        }
+      ],
+      "function": "invariant_entry",
+      "status": "FAILED"
+    },
+    {
+      "checked": 3,
+      "detail": "Stopped at the first failed obligation; remaining obligations are not claimed proved.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {},
+          "kind": "invariant preservation",
+          "location": {
+            "column": 23,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora",
+            "line": 55,
+            "offset": 1513,
+            "sourceLine": "            invariant total == i"
+          },
+          "message": "Counterexample reproduced by the concrete source interpreter: invariant preservation evaluated false: (2 == 1)",
+          "status": "FAILED"
+        }
+      ],
+      "function": "invariant_step",
+      "status": "FAILED"
+    },
+    {
+      "checked": 1,
+      "detail": "Stopped at the first failed obligation; remaining obligations are not claimed proved.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {},
+          "kind": "invariant entry",
+          "location": {
+            "column": 23,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora",
+            "line": 63,
+            "offset": 1687,
+            "sourceLine": "            invariant false"
+          },
+          "message": "Counterexample reproduced by the concrete source interpreter: invariant entry evaluated false: false",
+          "status": "FAILED"
+        }
+      ],
+      "function": "invariant_empty",
+      "status": "FAILED"
+    },
+    {
+      "checked": 1,
+      "detail": "Stopped at the first failed obligation; remaining obligations are not claimed proved.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {
+            "a": "1"
+          },
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora",
+            "line": 69,
+            "offset": 1794,
+            "sourceLine": "        ensures result >= a"
+          },
+          "message": "Counterexample reproduced by the concrete source interpreter: ensures evaluated false: (0 >= 1)",
+          "status": "FAILED"
+        }
+      ],
+      "function": "early_return",
+      "status": "FAILED"
+    },
+    {
+      "checked": 2,
+      "detail": "Stopped at the first failed obligation; remaining obligations are not claimed proved.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {
+            "a": "-128",
+            "b": "-1"
+          },
+          "kind": "signed division overflow",
+          "location": {
+            "column": 16,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora",
+            "line": 79,
+            "offset": 1976,
+            "sourceLine": "        return a / b;"
+          },
+          "message": "Counterexample reproduced by the concrete source interpreter: signed division overflow at source byte 1976",
+          "status": "FAILED"
+        }
+      ],
+      "function": "division",
+      "status": "FAILED"
+    },
+    {
+      "checked": 2,
+      "detail": "Stopped at the first failed obligation; remaining obligations are not claimed proved.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {
+            "a": "-128",
+            "b": "-1"
+          },
+          "kind": "signed division overflow",
+          "location": {
+            "column": 16,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora",
+            "line": 84,
+            "offset": 2077,
+            "sourceLine": "        return a % b;"
+          },
+          "message": "Counterexample reproduced by the concrete source interpreter: signed division overflow at source byte 2077",
+          "status": "FAILED"
+        }
+      ],
+      "function": "remainder",
+      "status": "FAILED"
+    },
+    {
+      "checked": 1,
+      "detail": "Stopped at the first failed obligation; remaining obligations are not claimed proved.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {
+            "a": "0",
+            "b": "0"
+          },
+          "kind": "division by zero",
+          "location": {
+            "column": 26,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora",
+            "line": 87,
+            "offset": 2168,
+            "sourceLine": "        return b == 0 && a / b > 0;"
+          },
+          "message": "Counterexample reproduced by the concrete source interpreter: division by zero at source byte 2168",
+          "status": "FAILED"
+        }
+      ],
+      "function": "short_circuit",
+      "status": "FAILED"
+    },
+    {
+      "checked": 1,
+      "detail": "Stopped at the first failed obligation; remaining obligations are not claimed proved.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {
+            "a": "0"
+          },
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 18,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora",
+            "line": 90,
+            "offset": 2250,
+            "sourceLine": "        requires a - 1 > 0"
+          },
+          "message": "Counterexample reproduced by the concrete source interpreter: arithmetic bounds at source byte 2250",
+          "status": "FAILED"
+        }
+      ],
+      "function": "unsafe_precondition",
+      "status": "FAILED"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "source-level pure-function subset",
+  "seed": null,
+  "selection": null,
+  "solver": {
+    "timeoutMs": 5000,
+    "version": "Z3 version 4.13.3 - 64 bit"
+  },
+  "sources": [
+    {
+      "path": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora",
+      "sha256": "4efcb20c60ef8e1c928bf29a7cfa945bc0e5a1a09b726f17eeb68b4f7ce87c95"
+    }
+  ],
+  "status": "INCOMPLETE_OR_FAILED",
+  "timestampUnixMs": 1798021976502,
+  "unselectedFunctions": [],
+  "wholeProgramVerified": false
+}

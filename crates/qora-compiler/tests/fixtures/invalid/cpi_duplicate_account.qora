@@ -1,0 +1,2 @@
+// expect: duplicate CPI account
+program Invalid { instruction f(p: SystemProgram, a: Signer) { cpi(p, [0], a, a); } }

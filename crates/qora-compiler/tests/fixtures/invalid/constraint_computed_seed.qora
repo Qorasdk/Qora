@@ -1,0 +1,2 @@
+// expect: constraint expressions must be literals
+program Invalid { account State { n: u64 } instruction f(a: PDA<State> [seeds: [1 + 2]]) {} }

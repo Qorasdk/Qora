@@ -1,0 +1,2 @@
+// expect: payer constraint is only valid on Init
+program Invalid { account State { n: u64 } instruction f(s: Mut<Signer>, a: Account<State> [payer: s]) {} }

@@ -1,0 +1,2 @@
+// expect: length mismatch
+program Invalid { function f() { let x: Bytes<2> = [1]; } }

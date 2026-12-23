@@ -1,0 +1,37 @@
+
+> qora-workspace@0.1.0 test:pq /mnt/c/Users/User/Downloads/Telegram Desktop/Qora
+> pnpm --filter @qora/pq test
+
+
+> @qora/pq@0.1.0 test /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/packages/pq
+> node --test test/*.test.mjs
+
+✔ CLI migration signs both authorities using compiler IDL and an explicit fixture RPC; no submission (11569.369055ms)
+✔ official ACVP and SDK conformance are host-only (272.984303ms)
+✔ key generation needs explicit opt-in, never overwrites, returns public data (37.937901ms)
+✔ key inspection rejects mismatched seed/address metadata (17.6874ms)
+✔ typed address uses SDK derivation and immutable key copies (9.6281ms)
+✔ is_signer never establishes an algorithm (0.9498ms)
+✔ recovery settings require distinct members, threshold and nonzero delay (0.8442ms)
+✔ dual application authorization verifies both real algorithms (61.688201ms)
+✔ host replay store atomically rejects repeated and concurrent authorizations (107.336601ms)
+✔ intent binds domain, cluster, program, account, action, nonce, epoch, payload and window (155.435802ms)
+✔ scheme declarations cannot replace verification or inject SDK commands (50.260701ms)
+✔ capability fixtures require exact genesis and active feature ownership (2.2501ms)
+✔ profile fails closed for stale evidence, wrong genesis, unknown version and disabled v2 (0.9902ms)
+✔ real SDK serializes, signs and verifies legacy (53.223401ms)
+✔ real SDK serializes, signs and verifies 0 (50.7742ms)
+✔ real SDK serializes, signs and verifies 1 (53.983501ms)
+✔ real SDK serializes, signs and verifies 2 (90.875601ms)
+✔ requested PQ never silently downgrades (4.9509ms)
+✔ size checks include actual PQ keys/signatures and reject oversized wire (63.682401ms)
+✔ tampered wire signatures and noncanonical trailing bytes are rejected (87.179501ms)
+✔ submission rechecks fresh network observations before sending (140.905102ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15519.754408

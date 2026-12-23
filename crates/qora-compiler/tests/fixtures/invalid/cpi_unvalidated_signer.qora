@@ -1,0 +1,2 @@
+// expect: cpi_signed requires a validated PDA
+program Invalid { instruction f(p: SystemProgram, a: Signer) { cpi_signed(p, a, [0], a); } }

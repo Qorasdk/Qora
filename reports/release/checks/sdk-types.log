@@ -1,0 +1,32 @@
+
+> qora-workspace@0.1.0 check /mnt/c/Users/User/Downloads/Telegram Desktop/Qora
+> pnpm --filter @qora/client check && pnpm --filter @qora/client build && pnpm --filter @qora/pq build && pnpm --filter @qora/profiler check && pnpm --filter @qora/sdk check && pnpm --filter @qora/sdk build && pnpm --filter @qora/app-ui check
+
+
+> @qora/client@0.1.0 check /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/packages/client
+> tsc --noEmit
+
+
+> @qora/client@0.1.0 build /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/packages/client
+> tsc
+
+
+> @qora/pq@0.1.0 build /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/packages/pq
+> tsc
+
+
+> @qora/profiler@0.1.0 check /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/packages/profiler
+> tsc --noEmit
+
+
+> @qora/sdk@0.1.0 check /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/packages/sdk
+> tsc --noEmit
+
+
+> @qora/sdk@0.1.0 build /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/packages/sdk
+> tsc
+
+
+> @qora/app-ui@0.1.0 check /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/packages/app-ui
+> tsc --noEmit
+

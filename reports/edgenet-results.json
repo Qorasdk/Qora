@@ -1,0 +1,2851 @@
+{
+  "schemaVersion": 1,
+  "network": "edgenet",
+  "scope": "live-network",
+  "startedAt": "2026-12-23T05:55:47.482Z",
+  "endpoint": "https://edgenet.solana.com",
+  "wallet": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+  "identity": {
+    "genesisHash": "wnK3YuJPu95kQmNkCsSNZVphQBANPDxqXVrwBQndFWk",
+    "nodeVersion": {
+      "feature-set": 1495167912,
+      "solana-core": "5.0.0-alpha.2"
+    },
+    "checkedAt": "2026-12-23T06:00:31.689Z",
+    "evidence": "trusted RPC genesis comparison"
+  },
+  "funding": {
+    "airdrop": {
+      "network": "edgenet",
+      "address": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+      "timestamp": "2026-12-23T04:56:31.000Z",
+      "requestedLamports": 20000000000,
+      "result": {
+        "http": 200,
+        "retryAfter": null,
+        "body": {
+          "jsonrpc": "2.0",
+          "result": "5AXsA9u4ySmTinYDXcqgAVZBMbWxLJZK5WgqxaKFjPJxxDyhjnd5cXiqscB1rk344c2GvzS3cnnjXGFPhDxbobW4",
+          "id": 1
+        }
+      }
+    },
+    "balanceLamports": 6676957320,
+    "estimate": {
+      "kind": "conservative rent quotes plus estimated fee/test reserve; not a fee guarantee",
+      "programs": [
+        {
+          "name": "counter",
+          "artifactBytes": 88872,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 619753200,
+          "temporaryBufferRentLamports": 619697520,
+          "estimatedFeeAllowanceLamports": 1050000
+        },
+        {
+          "name": "registry",
+          "artifactBytes": 87440,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 609786480,
+          "temporaryBufferRentLamports": 609730800,
+          "estimatedFeeAllowanceLamports": 1040000
+        },
+        {
+          "name": "vault",
+          "artifactBytes": 96120,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 670199280,
+          "temporaryBufferRentLamports": 670143600,
+          "estimatedFeeAllowanceLamports": 1130000
+        },
+        {
+          "name": "token",
+          "artifactBytes": 143280,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 998432880,
+          "temporaryBufferRentLamports": 998377200,
+          "estimatedFeeAllowanceLamports": 1660000
+        },
+        {
+          "name": "migration",
+          "artifactBytes": 80680,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 562736880,
+          "temporaryBufferRentLamports": 562681200,
+          "estimatedFeeAllowanceLamports": 960000
+        },
+        {
+          "name": "recovery",
+          "artifactBytes": 102376,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 713741040,
+          "temporaryBufferRentLamports": 713685360,
+          "estimatedFeeAllowanceLamports": 1200000
+        },
+        {
+          "name": "multisig",
+          "artifactBytes": 108408,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 755723760,
+          "temporaryBufferRentLamports": 755668080,
+          "estimatedFeeAllowanceLamports": 1270000
+        },
+        {
+          "name": "amm",
+          "artifactBytes": 163712,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 1140639600,
+          "temporaryBufferRentLamports": 1140583920,
+          "estimatedFeeAllowanceLamports": 1880000
+        }
+      ],
+      "testReserveLamports": 600000000,
+      "requiredLamports": 7830918560,
+      "additionalLamports": 1153961240
+    },
+    "finalBalanceLamports": 6255217360
+  },
+  "deployments": [
+    {
+      "name": "counter",
+      "status": "PASSED",
+      "programId": "F4fr6eRsmn7jav5s9LTcKfn13HH9ZHTWPsmXiR5wsgTL",
+      "programDataAddress": "Hq6fPsu6AT5KGTBK1izCP7kZgEkeEBDyLzudxWqZByo8",
+      "explorer": "https://explorer.solana.com/address/F4fr6eRsmn7jav5s9LTcKfn13HH9ZHTWPsmXiR5wsgTL?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "artifactBytes": 88872,
+      "buildTimeMs": 8937,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "572938b27475c1611a11624bade064647ba5cc43f111c41d80d103ffa45446e3",
+      "onchainSha256": "572938b27475c1611a11624bade064647ba5cc43f111c41d80d103ffa45446e3",
+      "deploymentSlot": "2467414",
+      "verifiedAt": "2026-12-23T05:56:17.675Z",
+      "contextSlot": 2471690,
+      "programLamports": 1141440,
+      "programDataLamports": 619753200,
+      "upgradeAuthority": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW"
+    },
+    {
+      "name": "registry",
+      "status": "PASSED",
+      "programId": "Cef1EUTwqNzVMbRUn49wC2ZdJyjFLJedBCy9Tqjfj6Mq",
+      "programDataAddress": "CBoZgaueRxemBZbaqRQ1tuK3AAETwz2BojVmqDT83Jo2",
+      "explorer": "https://explorer.solana.com/address/Cef1EUTwqNzVMbRUn49wC2ZdJyjFLJedBCy9Tqjfj6Mq?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "artifactBytes": 87440,
+      "buildTimeMs": 4545,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "96f2426d904f2bc97ac8e108bc1f9254344d111547eeef2338f78b8af274dd7f",
+      "onchainSha256": "96f2426d904f2bc97ac8e108bc1f9254344d111547eeef2338f78b8af274dd7f",
+      "deploymentSlot": "2467502",
+      "verifiedAt": "2026-12-23T05:56:23.200Z",
+      "contextSlot": 2471719,
+      "programLamports": 1141440,
+      "programDataLamports": 609786480,
+      "upgradeAuthority": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW"
+    },
+    {
+      "name": "vault",
+      "status": "PASSED",
+      "programId": "6gjVG4JDCr6wQHSEKws5QEAmj1AAuU1ZuuNY7oToyVf5",
+      "programDataAddress": "GJPbczyGdNf6MK5SipRnzBEUCboWg4d7GVhezgo3YmyM",
+      "explorer": "https://explorer.solana.com/address/6gjVG4JDCr6wQHSEKws5QEAmj1AAuU1ZuuNY7oToyVf5?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "artifactBytes": 96120,
+      "buildTimeMs": 6732,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "2a768e60385a3e5463b44271f18602b100de8c3e8a2d056316d965248e9aed81",
+      "onchainSha256": "2a768e60385a3e5463b44271f18602b100de8c3e8a2d056316d965248e9aed81",
+      "deploymentSlot": "2467570",
+      "verifiedAt": "2026-12-23T05:56:28.828Z",
+      "contextSlot": 2471748,
+      "programLamports": 1141440,
+      "programDataLamports": 670199280,
+      "upgradeAuthority": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW"
+    },
+    {
+      "name": "token",
+      "status": "PASSED",
+      "programId": "2vgTgCJFeaeJ5GL7DCA9TddkDU4L7xvs43JQUXQTSXQG",
+      "programDataAddress": "BPjSkPsdYt5QyfTyZxD6EefjJXqkSAMbx3dBtE4TZCF9",
+      "explorer": "https://explorer.solana.com/address/2vgTgCJFeaeJ5GL7DCA9TddkDU4L7xvs43JQUXQTSXQG?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "artifactBytes": 143280,
+      "buildTimeMs": 7401,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "c0665af85a9f49cec1ea3457a527d15bf9555b3989017321d61a4bd20193a0f5",
+      "onchainSha256": "c0665af85a9f49cec1ea3457a527d15bf9555b3989017321d61a4bd20193a0f5",
+      "deploymentSlot": "2467638",
+      "verifiedAt": "2026-12-23T05:56:34.371Z",
+      "contextSlot": 2471775,
+      "programLamports": 1141440,
+      "programDataLamports": 998432880,
+      "upgradeAuthority": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW"
+    },
+    {
+      "name": "migration",
+      "status": "PASSED",
+      "programId": "BCxLhPJLZkayrdeAxzPEB16QD8zFw7btKYAcpMv12H1G",
+      "programDataAddress": "7dFkR8LtSPNLM2o1GgUb97zJXrgKkxXiWKbCAYQeQvZf",
+      "explorer": "https://explorer.solana.com/address/BCxLhPJLZkayrdeAxzPEB16QD8zFw7btKYAcpMv12H1G?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "artifactBytes": 80680,
+      "buildTimeMs": 9927,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "2568eece56e9936f0d47d4ae7dc47761c42ef83488f2d635bc66f66972b3f76f",
+      "onchainSha256": "2568eece56e9936f0d47d4ae7dc47761c42ef83488f2d635bc66f66972b3f76f",
+      "deploymentSlot": "2467712",
+      "verifiedAt": "2026-12-23T05:56:39.782Z",
+      "contextSlot": 2471808,
+      "programLamports": 1141440,
+      "programDataLamports": 562736880,
+      "upgradeAuthority": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW"
+    },
+    {
+      "name": "recovery",
+      "status": "PASSED",
+      "programId": "B6AXdZed4knpqJpqmN4Usu7M7UmpCFYVSzFgDH2xwTvB",
+      "programDataAddress": "E73tU1inNPr9Cd2CYBH1Sd2B4JqQeY4gqq6Npz1amGez",
+      "explorer": "https://explorer.solana.com/address/B6AXdZed4knpqJpqmN4Usu7M7UmpCFYVSzFgDH2xwTvB?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "artifactBytes": 102376,
+      "buildTimeMs": 9526,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "cc4e0ffc7e34702ad7041af1c32f83745c476e2fb2dd862d65a8368e261438ad",
+      "onchainSha256": "cc4e0ffc7e34702ad7041af1c32f83745c476e2fb2dd862d65a8368e261438ad",
+      "deploymentSlot": "2467783",
+      "verifiedAt": "2026-12-23T05:56:45.429Z",
+      "contextSlot": 2471837,
+      "programLamports": 1141440,
+      "programDataLamports": 713741040,
+      "upgradeAuthority": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW"
+    },
+    {
+      "name": "multisig",
+      "status": "PASSED",
+      "programId": "G74HfTMZDYHUKLi1njCXqSwLLnSZHymhkL7wERX1f24r",
+      "programDataAddress": "8kwsdRRyjRbWNtFrYNx3h3KT3hRHBoXnwfKxKCy4oaDB",
+      "explorer": "https://explorer.solana.com/address/G74HfTMZDYHUKLi1njCXqSwLLnSZHymhkL7wERX1f24r?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "artifactBytes": 108408,
+      "buildTimeMs": 6282,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "4b67e86ac0d133aa8c491e11c03605585269286f113a243643bdbf13345bf19a",
+      "onchainSha256": "4b67e86ac0d133aa8c491e11c03605585269286f113a243643bdbf13345bf19a",
+      "deploymentSlot": "2467850",
+      "verifiedAt": "2026-12-23T05:56:50.938Z",
+      "contextSlot": 2471866,
+      "programLamports": 1141440,
+      "programDataLamports": 755723760,
+      "upgradeAuthority": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW"
+    },
+    {
+      "name": "amm",
+      "status": "PASSED",
+      "programId": "A23opkhhE9jjjk5aTD1c16gY4Bh7FQHNxivUF1rekb4k",
+      "programDataAddress": "HEiNgwTjBkST3K92KysZebBNKVdBoB2HwMBo31NVFKJr",
+      "explorer": "https://explorer.solana.com/address/A23opkhhE9jjjk5aTD1c16gY4Bh7FQHNxivUF1rekb4k?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "artifactBytes": 163712,
+      "buildTimeMs": 7644,
+      "platformCompiler": "rustc 1.95.0-dev (ae660768a 2026-08-17)",
+      "sbfArchitecture": "v3",
+      "artifactSha256": "33158b50e7b86a606d7740cf5ff76d2396ef43da5207104d67fb36f6246b28a6",
+      "onchainSha256": "33158b50e7b86a606d7740cf5ff76d2396ef43da5207104d67fb36f6246b28a6",
+      "deploymentSlot": "2467918",
+      "verifiedAt": "2026-12-23T05:56:56.542Z",
+      "contextSlot": 2471895,
+      "programLamports": 1141440,
+      "programDataLamports": 1140639600,
+      "upgradeAuthority": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW"
+    }
+  ],
+  "tests": [
+    {
+      "name": "test actor funding",
+      "status": "PASSED",
+      "startedAt": "2026-12-23T05:56:58.359Z",
+      "actors": [
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "28D9K5aWGN4acZ4f4ngkyGXSNH4sRGhmGYdqTRm79JqD",
+        "4gKpgXBWGSJ8hb8Pmg2ZWTotJYHAcw7ocodZG5E7vmKf",
+        "BSN44R3KFZUUzsmyKn7yKUG4oceH9BHKLwcMVtX9Qfm"
+      ],
+      "fundingLamportsEach": 100000000,
+      "finishedAt": "2026-12-23T05:57:01.770Z"
+    },
+    {
+      "name": "counter: initialize and increment five times",
+      "status": "PASSED",
+      "startedAt": "2026-12-23T05:57:01.798Z",
+      "assertion": "confirmed on-chain counter value equals 5",
+      "account": "D3mF3qya5P4ppGdzDRH83h1GhbcysK4fLy5rbDHRrxJA",
+      "state": {
+        "authority": "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "value": "5"
+      },
+      "finishedAt": "2026-12-23T05:57:24.928Z"
+    },
+    {
+      "name": "registry: create and update profile",
+      "status": "PASSED",
+      "startedAt": "2026-12-23T05:57:24.956Z",
+      "assertion": "updated name and age verified from program-owned state",
+      "account": "3Wa4KFH8bVahygmyCzzkvP6hYVYWTaZ8i11j69YETQrP",
+      "state": {
+        "authority": "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "display_name": {
+          "type": "Buffer",
+          "data": [
+            81,
+            111,
+            114,
+            97,
+            32,
+            85,
+            112,
+            100,
+            97,
+            116,
+            101,
+            100,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "age": "21",
+        "bump": "255"
+      },
+      "finishedAt": "2026-12-23T05:57:32.433Z"
+    },
+    {
+      "name": "SOL vault: 0.01 deposit, 0.004 withdrawal",
+      "status": "PASSED",
+      "startedAt": "2026-12-23T05:57:32.466Z",
+      "assertion": "tracked deposited balance equals 6000000 lamports (0.006 test SOL)",
+      "account": "2mvuK7hKvxDCYigx6ahRRG6Qi6r8NgA76vtYeGjVPVdG",
+      "state": {
+        "authority": "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "deposited": "6000000",
+        "bump": "253"
+      },
+      "actualLamports": 7231920,
+      "finishedAt": "2026-12-23T05:57:44.200Z"
+    },
+    {
+      "name": "tokens: create mint, mint 1000, transfer 100",
+      "status": "PASSED",
+      "startedAt": "2026-12-23T05:57:44.239Z",
+      "assertion": "900 and 100 tokens verified in actual token accounts",
+      "mint": "Ab76JZHQmBAN5JbwdzCK4Sx5dLu1ZnMAzpZtwqjrLx8Z",
+      "decimals": 6,
+      "source": "6DCEqcuGTZFKucvLHwyDGhY6M4zzL9vZ4ofwb2TUzpFc",
+      "destination": "CZu3RUjLZtaDExpD5FwPJLrb7LshFYkHRP5Pzv1Cyv8V",
+      "sourceRawAmount": "900000000",
+      "destinationRawAmount": "100000000",
+      "finishedAt": "2026-12-23T05:58:04.472Z"
+    },
+    {
+      "name": "authority migration: old authority rejected",
+      "status": "PASSED",
+      "startedAt": "2026-12-23T05:58:04.654Z",
+      "assertion": "both consented; old authority transaction confirmed with Constraint error",
+      "registry": "DnRQpaEw1asG8FbmWeEiucyNpj6idtxsDKaVzgpRD86P",
+      "state": {
+        "authority": "28D9K5aWGN4acZ4f4ngkyGXSNH4sRGhmGYdqTRm79JqD",
+        "epoch": "1",
+        "nonce": "1"
+      },
+      "finishedAt": "2026-12-23T05:58:15.549Z"
+    },
+    {
+      "name": "recovery: threshold and timelock",
+      "status": "PASSED",
+      "startedAt": "2026-12-23T05:58:15.578Z",
+      "assertion": "2-of-3 consent, early rejection and late recovery verified",
+      "vault": "6r3rfHQWMqRKJvi6L7te4oD2HaEH2sUVuN7bAeUzXSA9",
+      "state": {
+        "authority": "BSN44R3KFZUUzsmyKn7yKUG4oceH9BHKLwcMVtX9Qfm",
+        "recovery": {
+          "keys": [
+            "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+            "28D9K5aWGN4acZ4f4ngkyGXSNH4sRGhmGYdqTRm79JqD",
+            "4gKpgXBWGSJ8hb8Pmg2ZWTotJYHAcw7ocodZG5E7vmKf"
+          ],
+          "threshold": "2",
+          "delay_slots": "100"
+        },
+        "epoch": "1",
+        "nonce": "2",
+        "pending": false,
+        "proposed": "BSN44R3KFZUUzsmyKn7yKUG4oceH9BHKLwcMVtX9Qfm",
+        "ready_at": "2472467"
+      },
+      "finishedAt": "2026-12-23T05:58:49.796Z"
+    },
+    {
+      "name": "multisig: threshold and duplicate rejection",
+      "status": "PASSED",
+      "startedAt": "2026-12-23T05:58:49.874Z",
+      "assertion": "threshold enforced and duplicate vote rejected; approved recipient credited",
+      "treasury": "9trio3v8DRS9SXWqcayVu5jtYpzscQ4r8CKQrrdGScXN",
+      "proposal": "687AQLXhW74dgasb2z1ufPwqHGizhaGL77okDtAF3fBC",
+      "recipient": "BSN44R3KFZUUzsmyKn7yKUG4oceH9BHKLwcMVtX9Qfm",
+      "beforeLamports": 100000000,
+      "afterLamports": 101000000,
+      "finishedAt": "2026-12-23T05:59:15.302Z"
+    },
+    {
+      "name": "AMM: initialize, add liquidity, swap",
+      "status": "PASSED",
+      "startedAt": "2026-12-23T05:59:15.340Z",
+      "assertion": "reserve changes equal checked 0.3% fee quote; product did not decrease",
+      "pool": "6Wj4YW2TbZBN5ti5R71P35ZRL6zT6Cgsm4rSvC4XSirK",
+      "mints": [
+        "Ab76JZHQmBAN5JbwdzCK4Sx5dLu1ZnMAzpZtwqjrLx8Z",
+        "wLFgqhQU4RbYuVyHCXx9fdjptDUd2UpfktwHyz2t4uU"
+      ],
+      "vaultA": "BwExkHyhSa7gxD5F7FavDRwsWs1EStUp8ncpX5EEQzDb",
+      "vaultB": "3MMoCfcFZLFxpus6iuZNKXW2yuXJNUjKwVE1Agi7xSww",
+      "lpMint": "AGQtkwFYHsdZyVyLCBS4jLoavUHYnDLCBKgrjJWCd4Vp",
+      "beforeA": "100000000",
+      "beforeB": "100000000",
+      "afterA": "101000000",
+      "afterB": "99012842",
+      "output": "987158",
+      "finishedAt": "2026-12-23T05:59:41.791Z"
+    },
+    {
+      "name": "PQ: disposable ML-DSA-44 identity",
+      "status": "PASSED",
+      "startedAt": "2026-12-23T05:59:44.328Z",
+      "identity": {
+        "address": "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+        "bump": 253,
+        "publicKey": "X13sDl15pL1GKMxrdF1Q+PFMUOVrMiCkq+LDi5o5u/89RtfA1aXOgF7aFx5ZzD5hO3+RbiRVxEd/9V4A0QT6FYZSso2AL8z/HwGlLujwVa333SdGdRo0XW+ac1SdnygFe4NwQzVbvTAg/jd3Me8LmBKm3vnQMh2QuG481zY8l2mDTyCQCX4bfpNaaNgOsyH6gSq3IGmKJRpSJt4cZmnwtJrck4ccxU6ZsF0M0J3CSrYRipsFrS2nkWGBTmDQB4LdGUK5O8IE1fnO4GbtgIodiIg4gnfalsQscmsUXeGCB8U8WF5Wj5QHEew2CHo3WMjgswFbkDCaX7ohVqKKS0UDrdlUnP+2cbieD+RQPo20fwg5W/K+s0te5CccLgp+WAqST7eEgvzObMnjJKiByU8W+Jh54rlW/pPWd0r6/24BY14gUvMf5PhveDEoLO9+RZefMFQkTMI9/CIXDsm8F6N6BZtyQ3S1FKgD+MKKKE2LrgqH3XdZ9jb+5UNAI3jIBZD8mbWJbeL7vhi78Ae5yWpbHXLPgscHeVew33ZVgJuGo1s/XUplQBAYf/fLlYwLPZ5sHftDlpPY2qVbZTa/e7YkqyMJihSq8CsccnNEiraxUDdE1F21N+xnlUn61s+ct/KGMJoQEkoNA2Ue3X+hE+QFdN2x95YGoIMiBpLychVw8AA90NoStmPExWKPTNdy5PXv0+p25fXskv4l+AP6niCHWzNHFKscK26t8Vrr3DJ9U4omxr4GKTutBTSLjOQRUjb13LUhZKKQmEvRy849aOh5xQ9eDkkukcE6WodPeiVfftUEclt0QG0bEBubWQpn6fmYcikjkGR4BTVoz4uiH2bTxt9kuFZG0kKLUp4F+iSImPG2d/jy5u5iNK3EZLeX6Lzp5G1tVseOekVcFDznaUJUHDSHa1RHVJqCbyI2f4bnHEVnEjhoaR2zl3ZeuuG2BRLciLscAZVAiNe7OokZ2GyGlM6qzqlBx+ooFAQt5ioxGP9yM2+vU3qfZk+Kzvwo15kFmtGAZP23JgBScLyfWmGi9uJCVck/vjClCkai7bYBQZDX3+DAMpBBgm/6l8z6v8wOvKHtTgXSi8HJfL62Wk7amxBIWKFhm3WyqXBi1a8xzZnEXWhCY97MF+k57VtjJy4+j8XmZwixpKl2OApUG3K2k2DXV0JO7AoAUYk+bF+ngrzuxfcOThteSxQcDlgb9HD7JM1ZB28J0sI0gNBRPs98h+Wxw9ZMzB//dH8cA0fR+H43Kp8QUM6rEUyJt/cadSz7jLoSHBi9sjd95pv31FA0qhrfiHwN3e1/xAuGMhAFmH4ACd5SUAMOKfv7yEFqk7B1g5Rtsa3Q7LpKlxQ4Ac7lN7YdTb0uC6UlBlApyEYy7tX/dyGBVtHaQS+UV2iJxFRbd/ix6IjWoX+2F2Phezot5JKdXcoE4oziVzCKIdK+4n/jmY/WEk7ErqWUxM0xqqrhyg+nkwjqzH4LLQfI3vFSOEzaB/f5mojhoA6wSqRBtF3FNa5/qzijYfgLuWLFOOVHGaL4ffd9DYgVPix+q9AWfVpyDxdUA5u+FOUbnHwxcCwUCxi/T02l00k6t6prhvkXOA8fPwI3P17JKf3pSc9KMHUmbWGZ78e+PpBDBsrSSMqrDxYoqNUsVv0m6QM/xLYjtovwLx+wJVNeLRJAf7HCBqtAqVoOoFmIx4MZxHLH1tPw+q2qHR5z3EBISbX2/8WZHhu2uX0D/nHZs6dMBf7oEQ==",
+        "scheme": "ml-dsa-44",
+        "signatureBytes": 2420
+      },
+      "sdkRevision": "68650ae75301f169e060698457594c9339b1bb4f",
+      "verification": "maintained SDK key generation; host operation, not a network proof",
+      "finishedAt": "2026-12-23T05:59:44.384Z"
+    },
+    {
+      "name": "PQ: native v2 transaction",
+      "status": "PASSED",
+      "startedAt": "2026-12-23T05:59:44.416Z",
+      "assertion": "confirmed native v2 receipt and recipient balance increase",
+      "transaction": {
+        "label": "native v2 PQ transfer",
+        "signature": "bddd3f0ad2047de1b1eb7b4ef8883742228c989603425e4ac4910734080182fd",
+        "explorer": "https://explorer.solana.com/tx/bddd3f0ad2047de1b1eb7b4ef8883742228c989603425e4ac4910734080182fd?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+        "timestamp": "2026-12-23T05:59:54.821Z",
+        "confirmationStatus": "finalized",
+        "slot": 2472835,
+        "computeUnits": 150,
+        "serializedBytes": 3898,
+        "feeLamports": 5000,
+        "error": null,
+        "version": 2,
+        "preBalances": [
+          30000000,
+          6274221360,
+          1
+        ],
+        "postBalances": [
+          28995000,
+          6275221360,
+          1
+        ],
+        "accountKeys": [
+          "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+          "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+          "11111111111111111111111111111111"
+        ],
+        "logs": null,
+        "signers": [
+          {
+            "address": "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+            "scheme": "ml-dsa-44",
+            "signatureBytes": 2420
+          }
+        ],
+        "sdkRevision": "68650ae75301f169e060698457594c9339b1bb4f"
+      },
+      "recipient": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+      "beforeLamports": 6274221360,
+      "afterLamports": 6275221360,
+      "finishedAt": "2026-12-23T05:59:55.309Z"
+    },
+    {
+      "name": "PQ: fee payer",
+      "status": "PASSED",
+      "startedAt": "2026-12-23T05:59:55.342Z",
+      "assertion": "native ML-DSA payer confirmed; debit equals transfer plus actual fee",
+      "transaction": {
+        "label": "PQ fee payer transaction",
+        "signature": "8bc56cb916804d4e598fa6710370c7183d3da63a0760b06803c9a61bec158633",
+        "explorer": "https://explorer.solana.com/tx/8bc56cb916804d4e598fa6710370c7183d3da63a0760b06803c9a61bec158633?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+        "timestamp": "2026-12-23T06:00:01.854Z",
+        "confirmationStatus": "finalized",
+        "slot": 2472873,
+        "computeUnits": 150,
+        "serializedBytes": 3898,
+        "feeLamports": 5000,
+        "error": null,
+        "version": 2,
+        "preBalances": [
+          28995000,
+          6275221360,
+          1
+        ],
+        "postBalances": [
+          28989000,
+          6275222360,
+          1
+        ],
+        "accountKeys": [
+          "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+          "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+          "11111111111111111111111111111111"
+        ],
+        "logs": null,
+        "signers": [
+          {
+            "address": "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+            "scheme": "ml-dsa-44",
+            "signatureBytes": 2420
+          }
+        ],
+        "sdkRevision": "68650ae75301f169e060698457594c9339b1bb4f"
+      },
+      "beforeLamports": 28995000,
+      "afterLamports": 28989000,
+      "finishedAt": "2026-12-23T06:00:02.661Z"
+    },
+    {
+      "name": "PQ: Qora counter invocation",
+      "status": "PASSED",
+      "startedAt": "2026-12-23T06:00:02.739Z",
+      "assertion": "Qora-compiled counter changed on-chain under native PQ signer",
+      "programId": "F4fr6eRsmn7jav5s9LTcKfn13HH9ZHTWPsmXiR5wsgTL",
+      "counter": "FCXWytWATVCGkqe473ufbQeSb99fVVxjbHk4j2cRYz6w",
+      "state": {
+        "authority": "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+        "value": "1"
+      },
+      "finishedAt": "2026-12-23T06:00:15.191Z"
+    },
+    {
+      "name": "PQ: authority migration",
+      "status": "PASSED",
+      "startedAt": "2026-12-23T06:00:15.227Z",
+      "assertion": "old and new consent confirmed; old signer rejected; PQ authority stored on-chain",
+      "registry": "9apFE8zr2Mm8AAgsDjvcRGv6LnSSinW2dLi3ccDq9UHu",
+      "state": {
+        "authority": "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+        "epoch": "1",
+        "nonce": "1"
+      },
+      "finishedAt": "2026-12-23T06:00:37.203Z"
+    }
+  ],
+  "transactions": [
+    {
+      "label": "isolated test-wallet airdrop",
+      "signature": "5AXsA9u4ySmTinYDXcqgAVZBMbWxLJZK5WgqxaKFjPJxxDyhjnd5cXiqscB1rk344c2GvzS3cnnjXGFPhDxbobW4",
+      "explorer": "https://explorer.solana.com/tx/5AXsA9u4ySmTinYDXcqgAVZBMbWxLJZK5WgqxaKFjPJxxDyhjnd5cXiqscB1rk344c2GvzS3cnnjXGFPhDxbobW4?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:56:03.209Z",
+      "confirmationStatus": "finalized",
+      "slot": 2452704,
+      "computeUnits": 150,
+      "serializedBytes": 215,
+      "feeLamports": 5000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        499856626558963600,
+        0,
+        1
+      ],
+      "postBalances": [
+        499856606558958600,
+        20000000000,
+        1
+      ],
+      "accountKeys": [
+        "HFTBk75qQYRsFN9c4mfjCsVPDHsa3ZWP9oRWi696aiJq",
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "11111111111111111111111111111111"
+      ],
+      "logs": null
+    },
+    {
+      "label": "counter: existing deployment",
+      "signature": "2Ez6VF1oCNStimb49EGuQF9MHRgZFhaUt3A93UiE2KUp7TW2o3Ah5BX31hwSsCsULMffCsh4q3CCzHGGQxbCzhQT",
+      "explorer": "https://explorer.solana.com/tx/2Ez6VF1oCNStimb49EGuQF9MHRgZFhaUt3A93UiE2KUp7TW2o3Ah5BX31hwSsCsULMffCsh4q3CCzHGGQxbCzhQT?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:56:18.897Z",
+      "confirmationStatus": "finalized",
+      "slot": 2467414,
+      "computeUnits": 2670,
+      "serializedBytes": 516,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 1,
+      "preBalances": [
+        12962283760,
+        0,
+        619753200,
+        0,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "postBalances": [
+        12961132320,
+        1141440,
+        0,
+        619753200,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "F4fr6eRsmn7jav5s9LTcKfn13HH9ZHTWPsmXiR5wsgTL",
+        "5CLFxbFGTMCmYwUKAqe9gzSEGdHQnKJHe8PDwvX9Gvk8",
+        "Hq6fPsu6AT5KGTBK1izCP7kZgEkeEBDyLzudxWqZByo8",
+        "11111111111111111111111111111111",
+        "BPFLoaderUpgradeab1e11111111111111111111111",
+        "SysvarC1ock11111111111111111111111111111111",
+        "SysvarRent111111111111111111111111111111111"
+      ],
+      "logs": null
+    },
+    {
+      "label": "registry: existing deployment",
+      "signature": "3QpJNrV7GVDnnfYauoL66ZPMQxoorxxM2QEXsH2WJG3R7L1ppy7ZUbc7EBMu1C7uyip1owuQLZgYHSaRo7W2VVcK",
+      "explorer": "https://explorer.solana.com/tx/3QpJNrV7GVDnnfYauoL66ZPMQxoorxxM2QEXsH2WJG3R7L1ppy7ZUbc7EBMu1C7uyip1owuQLZgYHSaRo7W2VVcK?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:56:24.451Z",
+      "confirmationStatus": "finalized",
+      "slot": 2467502,
+      "computeUnits": 2670,
+      "serializedBytes": 516,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 1,
+      "preBalances": [
+        12350895840,
+        0,
+        0,
+        609786480,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "postBalances": [
+        12349744400,
+        1141440,
+        609786480,
+        0,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "Cef1EUTwqNzVMbRUn49wC2ZdJyjFLJedBCy9Tqjfj6Mq",
+        "CBoZgaueRxemBZbaqRQ1tuK3AAETwz2BojVmqDT83Jo2",
+        "Fu4g99ZV5LPCW54CyMWBdcbP7iJy4b9m7MQSjaoL7QKQ",
+        "11111111111111111111111111111111",
+        "BPFLoaderUpgradeab1e11111111111111111111111",
+        "SysvarC1ock11111111111111111111111111111111",
+        "SysvarRent111111111111111111111111111111111"
+      ],
+      "logs": null
+    },
+    {
+      "label": "vault: existing deployment",
+      "signature": "56RTQajSpjFma4UEb78vCEXTxqR42ewG7FHxEiFKN7ojH96qNDxcLuSDpmGucLkUsGYTm6t7A9VRuYtb7z9hRs7h",
+      "explorer": "https://explorer.solana.com/tx/56RTQajSpjFma4UEb78vCEXTxqR42ewG7FHxEiFKN7ojH96qNDxcLuSDpmGucLkUsGYTm6t7A9VRuYtb7z9hRs7h?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:56:30.042Z",
+      "confirmationStatus": "finalized",
+      "slot": 2467570,
+      "computeUnits": 2670,
+      "serializedBytes": 516,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 1,
+      "preBalances": [
+        11679050120,
+        0,
+        670199280,
+        0,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "postBalances": [
+        11677898680,
+        1141440,
+        0,
+        670199280,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6gjVG4JDCr6wQHSEKws5QEAmj1AAuU1ZuuNY7oToyVf5",
+        "CWjsHG4Pp4GtaUw1gVCSUC7gNVED6LzE6Wo47gbX6oJP",
+        "GJPbczyGdNf6MK5SipRnzBEUCboWg4d7GVhezgo3YmyM",
+        "11111111111111111111111111111111",
+        "BPFLoaderUpgradeab1e11111111111111111111111",
+        "SysvarC1ock11111111111111111111111111111111",
+        "SysvarRent111111111111111111111111111111111"
+      ],
+      "logs": null
+    },
+    {
+      "label": "token: existing deployment",
+      "signature": "4fqhY8ywzuqk1AFASEhk8q73yhtZMvimDHvwrreVDrm4NkRyYzxe137uScEPHiWvQNARVYPuq2hT1LVHZYbEfXJo",
+      "explorer": "https://explorer.solana.com/tx/4fqhY8ywzuqk1AFASEhk8q73yhtZMvimDHvwrreVDrm4NkRyYzxe137uScEPHiWvQNARVYPuq2hT1LVHZYbEfXJo?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:56:35.628Z",
+      "confirmationStatus": "finalized",
+      "slot": 2467638,
+      "computeUnits": 2670,
+      "serializedBytes": 516,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 1,
+      "preBalances": [
+        10678735800,
+        0,
+        998432880,
+        0,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "postBalances": [
+        10677584360,
+        1141440,
+        0,
+        998432880,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "2vgTgCJFeaeJ5GL7DCA9TddkDU4L7xvs43JQUXQTSXQG",
+        "3KcmyGhQVUkpVF22omvxQ4q3xSNBGUzZg834WuWkuojR",
+        "BPjSkPsdYt5QyfTyZxD6EefjJXqkSAMbx3dBtE4TZCF9",
+        "11111111111111111111111111111111",
+        "BPFLoaderUpgradeab1e11111111111111111111111",
+        "SysvarC1ock11111111111111111111111111111111",
+        "SysvarRent111111111111111111111111111111111"
+      ],
+      "logs": null
+    },
+    {
+      "label": "migration: existing deployment",
+      "signature": "528T57Kz6F2BFw9rVZHiiD5E7YvnKPvgrBV55hn56UzRLDiXSf4vTpedy2uQ8QWXC14on46U6fqV2bdFAqboDPR4",
+      "explorer": "https://explorer.solana.com/tx/528T57Kz6F2BFw9rVZHiiD5E7YvnKPvgrBV55hn56UzRLDiXSf4vTpedy2uQ8QWXC14on46U6fqV2bdFAqboDPR4?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:56:41.122Z",
+      "confirmationStatus": "finalized",
+      "slot": 2467712,
+      "computeUnits": 2670,
+      "serializedBytes": 516,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 1,
+      "preBalances": [
+        10114432480,
+        0,
+        0,
+        562736880,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "postBalances": [
+        10113281040,
+        1141440,
+        562736880,
+        0,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "BCxLhPJLZkayrdeAxzPEB16QD8zFw7btKYAcpMv12H1G",
+        "7dFkR8LtSPNLM2o1GgUb97zJXrgKkxXiWKbCAYQeQvZf",
+        "B1yvVqxH1CK2ksJTQDbQJTR8cQj6rYzxhGoftJMnEYCx",
+        "11111111111111111111111111111111",
+        "BPFLoaderUpgradeab1e11111111111111111111111",
+        "SysvarC1ock11111111111111111111111111111111",
+        "SysvarRent111111111111111111111111111111111"
+      ],
+      "logs": null
+    },
+    {
+      "label": "recovery: existing deployment",
+      "signature": "B2fZzpyWV1iQjgU5aqyZnB9skv5XnpwCVsbfEtRz49FxbWMYF8JEv14LkHhzpP5XoBu4Po7WTHJbj5ZmoDjixhq",
+      "explorer": "https://explorer.solana.com/tx/B2fZzpyWV1iQjgU5aqyZnB9skv5XnpwCVsbfEtRz49FxbWMYF8JEv14LkHhzpP5XoBu4Po7WTHJbj5ZmoDjixhq?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:56:46.621Z",
+      "confirmationStatus": "finalized",
+      "slot": 2467783,
+      "computeUnits": 2670,
+      "serializedBytes": 516,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 1,
+      "preBalances": [
+        9399015000,
+        0,
+        713741040,
+        0,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "postBalances": [
+        9397863560,
+        1141440,
+        0,
+        713741040,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "B6AXdZed4knpqJpqmN4Usu7M7UmpCFYVSzFgDH2xwTvB",
+        "DSpj5v3VBBBo6fgUC5gAPdcoRQYkAQZtuSHjVGGBj3Eg",
+        "E73tU1inNPr9Cd2CYBH1Sd2B4JqQeY4gqq6Npz1amGez",
+        "11111111111111111111111111111111",
+        "BPFLoaderUpgradeab1e11111111111111111111111",
+        "SysvarC1ock11111111111111111111111111111111",
+        "SysvarRent111111111111111111111111111111111"
+      ],
+      "logs": null
+    },
+    {
+      "label": "multisig: existing deployment",
+      "signature": "kAosf9HqUCXfgUq4sRZZcn2Y2fQFKDapF8tyyZUUq8i3wULGA2jf7GMi6s1NMVuAMV9598h7N24m7ovA2JQz4XM",
+      "explorer": "https://explorer.solana.com/tx/kAosf9HqUCXfgUq4sRZZcn2Y2fQFKDapF8tyyZUUq8i3wULGA2jf7GMi6s1NMVuAMV9598h7N24m7ovA2JQz4XM?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:56:52.151Z",
+      "confirmationStatus": "finalized",
+      "slot": 2467850,
+      "computeUnits": 2670,
+      "serializedBytes": 516,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 1,
+      "preBalances": [
+        8641584800,
+        0,
+        0,
+        755723760,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "postBalances": [
+        8640433360,
+        1141440,
+        755723760,
+        0,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "G74HfTMZDYHUKLi1njCXqSwLLnSZHymhkL7wERX1f24r",
+        "8kwsdRRyjRbWNtFrYNx3h3KT3hRHBoXnwfKxKCy4oaDB",
+        "EBp66ayMbKzfn6XuXtFYgsDpZQ9Pa9y6UJ7rm7nzy2gD",
+        "11111111111111111111111111111111",
+        "BPFLoaderUpgradeab1e11111111111111111111111",
+        "SysvarC1ock11111111111111111111111111111111",
+        "SysvarRent111111111111111111111111111111111"
+      ],
+      "logs": null
+    },
+    {
+      "label": "amm: existing deployment",
+      "signature": "FBGo6z98j1GDvd6wbXX7XeSAXjyygcLg93QBdWe8GqutPwk8KJxjTw24e2hjAF4Nkt6ttqxUZ1QhcQkvoghKJcB",
+      "explorer": "https://explorer.solana.com/tx/FBGo6z98j1GDvd6wbXX7XeSAXjyygcLg93QBdWe8GqutPwk8KJxjTw24e2hjAF4Nkt6ttqxUZ1QhcQkvoghKJcB?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:56:57.751Z",
+      "confirmationStatus": "finalized",
+      "slot": 2467918,
+      "computeUnits": 2670,
+      "serializedBytes": 516,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 1,
+      "preBalances": [
+        7498963760,
+        0,
+        1140639600,
+        0,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "postBalances": [
+        7497812320,
+        1141440,
+        0,
+        1140639600,
+        1,
+        1,
+        1169280,
+        1009200
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "A23opkhhE9jjjk5aTD1c16gY4Bh7FQHNxivUF1rekb4k",
+        "387MsWxcq2QA2RM1yMgAmSuUN3hrboSALf2KVdpJ9CLe",
+        "HEiNgwTjBkST3K92KysZebBNKVdBoB2HwMBo31NVFKJr",
+        "11111111111111111111111111111111",
+        "BPFLoaderUpgradeab1e11111111111111111111111",
+        "SysvarC1ock11111111111111111111111111111111",
+        "SysvarRent111111111111111111111111111111111"
+      ],
+      "logs": null
+    },
+    {
+      "label": "fund isolated test actors",
+      "signature": "4DbB96XE2A7xLFiSPb6edabGuKLyS41oGCq21dUpDo2XD4d17ii69qNmuLhZw2q8NzKZYNJqo5qiirXqZGNfxfXF",
+      "explorer": "https://explorer.solana.com/tx/4DbB96XE2A7xLFiSPb6edabGuKLyS41oGCq21dUpDo2XD4d17ii69qNmuLhZw2q8NzKZYNJqo5qiirXqZGNfxfXF?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:57:01.740Z",
+      "confirmationStatus": "finalized",
+      "slot": 2471921,
+      "computeUnits": 600,
+      "serializedBytes": 362,
+      "feeLamports": 5000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6676957320,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "postBalances": [
+        6276952320,
+        100000000,
+        100000000,
+        100000000,
+        100000000,
+        1
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "28D9K5aWGN4acZ4f4ngkyGXSNH4sRGhmGYdqTRm79JqD",
+        "4gKpgXBWGSJ8hb8Pmg2ZWTotJYHAcw7ocodZG5E7vmKf",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "BSN44R3KFZUUzsmyKn7yKUG4oceH9BHKLwcMVtX9Qfm",
+        "11111111111111111111111111111111"
+      ],
+      "logs": null
+    },
+    {
+      "label": "counter initialize",
+      "signature": "5i72iEb3Besapzw6q5oR582w6QWzmEzsHDfUGV3CUQqXHCup9iXL4uCQSa47R2kncBhyMBH8iatEDMKSKsGZDEoE",
+      "explorer": "https://explorer.solana.com/tx/5i72iEb3Besapzw6q5oR582w6QWzmEzsHDfUGV3CUQqXHCup9iXL4uCQSa47R2kncBhyMBH8iatEDMKSKsGZDEoE?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:57:07.002Z",
+      "confirmationStatus": "finalized",
+      "slot": 2471944,
+      "computeUnits": 8184,
+      "serializedBytes": 408,
+      "feeLamports": 15000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276952320,
+        100000000,
+        0,
+        1,
+        1141440
+      ],
+      "postBalances": [
+        6276937320,
+        98775040,
+        1224960,
+        1,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "D3mF3qya5P4ppGdzDRH83h1GhbcysK4fLy5rbDHRrxJA",
+        "11111111111111111111111111111111",
+        "F4fr6eRsmn7jav5s9LTcKfn13HH9ZHTWPsmXiR5wsgTL"
+      ],
+      "logs": null
+    },
+    {
+      "label": "counter increment 1",
+      "signature": "tLfDwzcCp826FeoAR2NUiJL4KUGaTV9Uxt5Ae7Si1U2XmicRfJFhiZJ4jF7Nfvo1P5XWcGZ28bg1m22z6izvZUk",
+      "explorer": "https://explorer.solana.com/tx/tLfDwzcCp826FeoAR2NUiJL4KUGaTV9Uxt5Ae7Si1U2XmicRfJFhiZJ4jF7Nfvo1P5XWcGZ28bg1m22z6izvZUk?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:57:10.421Z",
+      "confirmationStatus": "finalized",
+      "slot": 2471968,
+      "computeUnits": 1627,
+      "serializedBytes": 311,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276937320,
+        98775040,
+        1224960,
+        1141440
+      ],
+      "postBalances": [
+        6276927320,
+        98775040,
+        1224960,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "D3mF3qya5P4ppGdzDRH83h1GhbcysK4fLy5rbDHRrxJA",
+        "F4fr6eRsmn7jav5s9LTcKfn13HH9ZHTWPsmXiR5wsgTL"
+      ],
+      "logs": null
+    },
+    {
+      "label": "counter increment 2",
+      "signature": "2aRZjXhhwUedFxQmNEUXb5cmUZ12afuDPAGSpgsx1oW1wtecmVxNsZ896QvHeSRtimW16DWApkqJEfhqvfGdoNw5",
+      "explorer": "https://explorer.solana.com/tx/2aRZjXhhwUedFxQmNEUXb5cmUZ12afuDPAGSpgsx1oW1wtecmVxNsZ896QvHeSRtimW16DWApkqJEfhqvfGdoNw5?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:57:13.911Z",
+      "confirmationStatus": "finalized",
+      "slot": 2471986,
+      "computeUnits": 1627,
+      "serializedBytes": 311,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276927320,
+        98775040,
+        1224960,
+        1141440
+      ],
+      "postBalances": [
+        6276917320,
+        98775040,
+        1224960,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "D3mF3qya5P4ppGdzDRH83h1GhbcysK4fLy5rbDHRrxJA",
+        "F4fr6eRsmn7jav5s9LTcKfn13HH9ZHTWPsmXiR5wsgTL"
+      ],
+      "logs": null
+    },
+    {
+      "label": "counter increment 3",
+      "signature": "wChVvQzgpT1ZZPH6toQ3kM5EiX47MX2eR22BQ14qL3C22S2hyYsjMvV3a8o5jeWq63gomE7TfCy71ZoUpqPtzic",
+      "explorer": "https://explorer.solana.com/tx/wChVvQzgpT1ZZPH6toQ3kM5EiX47MX2eR22BQ14qL3C22S2hyYsjMvV3a8o5jeWq63gomE7TfCy71ZoUpqPtzic?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:57:17.472Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472005,
+      "computeUnits": 1627,
+      "serializedBytes": 311,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276917320,
+        98775040,
+        1224960,
+        1141440
+      ],
+      "postBalances": [
+        6276907320,
+        98775040,
+        1224960,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "D3mF3qya5P4ppGdzDRH83h1GhbcysK4fLy5rbDHRrxJA",
+        "F4fr6eRsmn7jav5s9LTcKfn13HH9ZHTWPsmXiR5wsgTL"
+      ],
+      "logs": null
+    },
+    {
+      "label": "counter increment 4",
+      "signature": "2FWBe4tdPkzNpw76J6eXXpv9tF9uRBfnrBpK3oQaokJ7EHWTLXtHqbRZXbRQhTLkncN4kprtN2ZtjEKBpKmoZbSv",
+      "explorer": "https://explorer.solana.com/tx/2FWBe4tdPkzNpw76J6eXXpv9tF9uRBfnrBpK3oQaokJ7EHWTLXtHqbRZXbRQhTLkncN4kprtN2ZtjEKBpKmoZbSv?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:57:20.920Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472023,
+      "computeUnits": 1627,
+      "serializedBytes": 311,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276907320,
+        98775040,
+        1224960,
+        1141440
+      ],
+      "postBalances": [
+        6276897320,
+        98775040,
+        1224960,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "D3mF3qya5P4ppGdzDRH83h1GhbcysK4fLy5rbDHRrxJA",
+        "F4fr6eRsmn7jav5s9LTcKfn13HH9ZHTWPsmXiR5wsgTL"
+      ],
+      "logs": null
+    },
+    {
+      "label": "counter increment 5",
+      "signature": "3vCGUCy2cWGxbhgTeBx9UU27meeMJyRgithoqamcpPPmjtS7o9uTgX3bjHBNgiriBeGyGK2YpYz7NXDY9BfReijz",
+      "explorer": "https://explorer.solana.com/tx/3vCGUCy2cWGxbhgTeBx9UU27meeMJyRgithoqamcpPPmjtS7o9uTgX3bjHBNgiriBeGyGK2YpYz7NXDY9BfReijz?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:57:24.410Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472041,
+      "computeUnits": 1627,
+      "serializedBytes": 311,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276897320,
+        98775040,
+        1224960,
+        1141440
+      ],
+      "postBalances": [
+        6276887320,
+        98775040,
+        1224960,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "D3mF3qya5P4ppGdzDRH83h1GhbcysK4fLy5rbDHRrxJA",
+        "F4fr6eRsmn7jav5s9LTcKfn13HH9ZHTWPsmXiR5wsgTL"
+      ],
+      "logs": null
+    },
+    {
+      "label": "profile register",
+      "signature": "2xXA9k5qGf3Y9FtKLDRku8gkmBdfXSdSui28h5UTHKqeetVXSJmZbrRwcaUVTVakNjZ2KghEaQa6JMFMaLjGqQyh",
+      "explorer": "https://explorer.solana.com/tx/2xXA9k5qGf3Y9FtKLDRku8gkmBdfXSdSui28h5UTHKqeetVXSJmZbrRwcaUVTVakNjZ2KghEaQa6JMFMaLjGqQyh?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:57:28.420Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472062,
+      "computeUnits": 10911,
+      "serializedBytes": 370,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276887320,
+        98775040,
+        0,
+        1,
+        1141440
+      ],
+      "postBalances": [
+        6276877320,
+        97369120,
+        1405920,
+        1,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "3Wa4KFH8bVahygmyCzzkvP6hYVYWTaZ8i11j69YETQrP",
+        "11111111111111111111111111111111",
+        "Cef1EUTwqNzVMbRUn49wC2ZdJyjFLJedBCy9Tqjfj6Mq"
+      ],
+      "logs": null
+    },
+    {
+      "label": "profile update",
+      "signature": "4Qs2NB8orKDho2EERynutjXhRFGqsD4uBzK4UX3HTkksSvHMP6DSnzAEnez6EQ1g8p4oF3EaUwCPiXnHxh2j8Ms8",
+      "explorer": "https://explorer.solana.com/tx/4Qs2NB8orKDho2EERynutjXhRFGqsD4uBzK4UX3HTkksSvHMP6DSnzAEnez6EQ1g8p4oF3EaUwCPiXnHxh2j8Ms8?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:57:31.930Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472081,
+      "computeUnits": 4161,
+      "serializedBytes": 369,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276877320,
+        97369120,
+        1405920,
+        1141440
+      ],
+      "postBalances": [
+        6276867320,
+        97369120,
+        1405920,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "3Wa4KFH8bVahygmyCzzkvP6hYVYWTaZ8i11j69YETQrP",
+        "Cef1EUTwqNzVMbRUn49wC2ZdJyjFLJedBCy9Tqjfj6Mq"
+      ],
+      "logs": null
+    },
+    {
+      "label": "vault initialize",
+      "signature": "4FKv6KyhC7J6cEMmAqW5ZqrUfZpw5Ewk6kz4KABdDjCKUs6z3571kteBGTFqQPBhe9ziiHZdyR9Te3TzsSshHNjN",
+      "explorer": "https://explorer.solana.com/tx/4FKv6KyhC7J6cEMmAqW5ZqrUfZpw5Ewk6kz4KABdDjCKUs6z3571kteBGTFqQPBhe9ziiHZdyR9Te3TzsSshHNjN?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:57:35.921Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472102,
+      "computeUnits": 13296,
+      "serializedBytes": 337,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276867320,
+        97369120,
+        0,
+        1,
+        1141440
+      ],
+      "postBalances": [
+        6276857320,
+        96137200,
+        1231920,
+        1,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "2mvuK7hKvxDCYigx6ahRRG6Qi6r8NgA76vtYeGjVPVdG",
+        "11111111111111111111111111111111",
+        "6gjVG4JDCr6wQHSEKws5QEAmj1AAuU1ZuuNY7oToyVf5"
+      ],
+      "logs": null
+    },
+    {
+      "label": "vault deposit 0.01 SOL",
+      "signature": "5CnUPxKKgD4xRQFAZWnLW2CZnwmNYDRUQxvGeKYTBHDbrSKBiy3TurUK19TWtqBer3amRogw21x8TdTkkBBhZBNT",
+      "explorer": "https://explorer.solana.com/tx/5CnUPxKKgD4xRQFAZWnLW2CZnwmNYDRUQxvGeKYTBHDbrSKBiy3TurUK19TWtqBer3amRogw21x8TdTkkBBhZBNT?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:57:39.424Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472120,
+      "computeUnits": 8584,
+      "serializedBytes": 345,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276857320,
+        96137200,
+        1231920,
+        1,
+        1141440
+      ],
+      "postBalances": [
+        6276847320,
+        86137200,
+        11231920,
+        1,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "2mvuK7hKvxDCYigx6ahRRG6Qi6r8NgA76vtYeGjVPVdG",
+        "11111111111111111111111111111111",
+        "6gjVG4JDCr6wQHSEKws5QEAmj1AAuU1ZuuNY7oToyVf5"
+      ],
+      "logs": null
+    },
+    {
+      "label": "vault withdraw 0.004 SOL",
+      "signature": "57XZmABHKyWJpYuyJtkEpQEJebUoAMRPzeB4wGhgXAHtpR1f7nnq8d8v5E4mJJvvGmrikLtd5u5CDtd23dkzHdTd",
+      "explorer": "https://explorer.solana.com/tx/57XZmABHKyWJpYuyJtkEpQEJebUoAMRPzeB4wGhgXAHtpR1f7nnq8d8v5E4mJJvvGmrikLtd5u5CDtd23dkzHdTd?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:57:42.921Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472139,
+      "computeUnits": 7260,
+      "serializedBytes": 344,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276847320,
+        86137200,
+        11231920,
+        1141440
+      ],
+      "postBalances": [
+        6276837320,
+        90137200,
+        7231920,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "2mvuK7hKvxDCYigx6ahRRG6Qi6r8NgA76vtYeGjVPVdG",
+        "6gjVG4JDCr6wQHSEKws5QEAmj1AAuU1ZuuNY7oToyVf5"
+      ],
+      "logs": null
+    },
+    {
+      "label": "test mint creation",
+      "signature": "zYtWVgmCeGzPirr7A34BQRMfKvBsBfug8Fk7zMxKkUyE17Rhue7B9gygCqWJD4fiZFPdm4nTGP7UwruMvjNHMq6",
+      "explorer": "https://explorer.solana.com/tx/zYtWVgmCeGzPirr7A34BQRMfKvBsBfug8Fk7zMxKkUyE17Rhue7B9gygCqWJD4fiZFPdm4nTGP7UwruMvjNHMq6?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:57:49.155Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472163,
+      "computeUnits": 19165,
+      "serializedBytes": 515,
+      "feeLamports": 15000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276837320,
+        90137200,
+        0,
+        0,
+        1,
+        1141440,
+        1141440
+      ],
+      "postBalances": [
+        6276822320,
+        87109600,
+        1461600,
+        1566000,
+        1,
+        1141440,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "Ab76JZHQmBAN5JbwdzCK4Sx5dLu1ZnMAzpZtwqjrLx8Z",
+        "8LFiTaFZxstwY2DiBpuLbeaQNVrsMhvFS2pChmp2g2MU",
+        "11111111111111111111111111111111",
+        "2vgTgCJFeaeJ5GL7DCA9TddkDU4L7xvs43JQUXQTSXQG",
+        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      ],
+      "logs": null
+    },
+    {
+      "label": "create token ATA",
+      "signature": "5rQkjdKvyBtHSSTrjE9shhW4bDYU3ofzf8SkbAknQEdkgaxg1Tzww6vGnofcZebWrhsaY3cxpeCs1x6yurowXq1",
+      "explorer": "https://explorer.solana.com/tx/5rQkjdKvyBtHSSTrjE9shhW4bDYU3ofzf8SkbAknQEdkgaxg1Tzww6vGnofcZebWrhsaY3cxpeCs1x6yurowXq1?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:57:52.951Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472192,
+      "computeUnits": 21618,
+      "serializedBytes": 499,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276822320,
+        87109600,
+        0,
+        1,
+        1141440,
+        1461600,
+        744887040,
+        1141440
+      ],
+      "postBalances": [
+        6276812320,
+        85070320,
+        2039280,
+        1,
+        1141440,
+        1461600,
+        744887040,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "6DCEqcuGTZFKucvLHwyDGhY6M4zzL9vZ4ofwb2TUzpFc",
+        "11111111111111111111111111111111",
+        "2vgTgCJFeaeJ5GL7DCA9TddkDU4L7xvs43JQUXQTSXQG",
+        "Ab76JZHQmBAN5JbwdzCK4Sx5dLu1ZnMAzpZtwqjrLx8Z",
+        "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      ],
+      "logs": null
+    },
+    {
+      "label": "create token ATA",
+      "signature": "5rZa5S1KAjs1zZuxo3xa4wNkMak17dJY5FVgudGgYW1B6RfnWjoK3JXnb3V4JaipYSBFCetd4LMso31w5DSrzGdp",
+      "explorer": "https://explorer.solana.com/tx/5rZa5S1KAjs1zZuxo3xa4wNkMak17dJY5FVgudGgYW1B6RfnWjoK3JXnb3V4JaipYSBFCetd4LMso31w5DSrzGdp?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:57:56.460Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472212,
+      "computeUnits": 44109,
+      "serializedBytes": 499,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276812320,
+        100000000,
+        0,
+        1,
+        1141440,
+        1461600,
+        744887040,
+        1141440
+      ],
+      "postBalances": [
+        6276802320,
+        97960720,
+        2039280,
+        1,
+        1141440,
+        1461600,
+        744887040,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "28D9K5aWGN4acZ4f4ngkyGXSNH4sRGhmGYdqTRm79JqD",
+        "CZu3RUjLZtaDExpD5FwPJLrb7LshFYkHRP5Pzv1Cyv8V",
+        "11111111111111111111111111111111",
+        "2vgTgCJFeaeJ5GL7DCA9TddkDU4L7xvs43JQUXQTSXQG",
+        "Ab76JZHQmBAN5JbwdzCK4Sx5dLu1ZnMAzpZtwqjrLx8Z",
+        "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      ],
+      "logs": null
+    },
+    {
+      "label": "mint 1000 test tokens",
+      "signature": "2AyW9LEmdChZbgKD3nWaWTUeDiWx9oDbik7vdbHmc7mdYbAhawri2ZJThzaaisn2xo3aUcCH7ArsyzR9SV88iCyQ",
+      "explorer": "https://explorer.solana.com/tx/2AyW9LEmdChZbgKD3nWaWTUeDiWx9oDbik7vdbHmc7mdYbAhawri2ZJThzaaisn2xo3aUcCH7ArsyzR9SV88iCyQ?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:58:00.012Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472230,
+      "computeUnits": 22067,
+      "serializedBytes": 508,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276802320,
+        85070320,
+        0,
+        2039280,
+        1566000,
+        1461600,
+        1,
+        1141440,
+        1141440
+      ],
+      "postBalances": [
+        6276792320,
+        83845360,
+        1224960,
+        2039280,
+        1566000,
+        1461600,
+        1,
+        1141440,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "232vdBWUMVcH4TDkKNmerrXtRDRSUip2VQpCTLAp8sxz",
+        "6DCEqcuGTZFKucvLHwyDGhY6M4zzL9vZ4ofwb2TUzpFc",
+        "8LFiTaFZxstwY2DiBpuLbeaQNVrsMhvFS2pChmp2g2MU",
+        "Ab76JZHQmBAN5JbwdzCK4Sx5dLu1ZnMAzpZtwqjrLx8Z",
+        "11111111111111111111111111111111",
+        "2vgTgCJFeaeJ5GL7DCA9TddkDU4L7xvs43JQUXQTSXQG",
+        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      ],
+      "logs": null
+    },
+    {
+      "label": "transfer 100 test tokens",
+      "signature": "5pJC3wsAikNN6McvZjBvcHzA3NSfFSr7QbdVz1V9PavgAEkF5UjYpmUcKY6XEzRLgrNKng4mYwQwAQkqUeLcdFWK",
+      "explorer": "https://explorer.solana.com/tx/5pJC3wsAikNN6McvZjBvcHzA3NSfFSr7QbdVz1V9PavgAEkF5UjYpmUcKY6XEzRLgrNKng4mYwQwAQkqUeLcdFWK?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:58:03.461Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472248,
+      "computeUnits": 105,
+      "serializedBytes": 375,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276792320,
+        83845360,
+        2039280,
+        2039280,
+        1461600,
+        1141440
+      ],
+      "postBalances": [
+        6276782320,
+        83845360,
+        2039280,
+        2039280,
+        1461600,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "6DCEqcuGTZFKucvLHwyDGhY6M4zzL9vZ4ofwb2TUzpFc",
+        "CZu3RUjLZtaDExpD5FwPJLrb7LshFYkHRP5Pzv1Cyv8V",
+        "Ab76JZHQmBAN5JbwdzCK4Sx5dLu1ZnMAzpZtwqjrLx8Z",
+        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      ],
+      "logs": null
+    },
+    {
+      "label": "migration registry initialize",
+      "signature": "3guHoa7tsvi9c9eYo9T9QV9KRGQn8daSydmGQxGBufud59MN4HVeP5JJD14zoQMr7z9fAmKjsVZcp7rs244cdasa",
+      "explorer": "https://explorer.solana.com/tx/3guHoa7tsvi9c9eYo9T9QV9KRGQn8daSydmGQxGBufud59MN4HVeP5JJD14zoQMr7z9fAmKjsVZcp7rs244cdasa?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:58:08.044Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472272,
+      "computeUnits": 8222,
+      "serializedBytes": 400,
+      "feeLamports": 15000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276782320,
+        83845360,
+        0,
+        1,
+        1141440
+      ],
+      "postBalances": [
+        6276767320,
+        82564720,
+        1280640,
+        1,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "DnRQpaEw1asG8FbmWeEiucyNpj6idtxsDKaVzgpRD86P",
+        "11111111111111111111111111111111",
+        "BCxLhPJLZkayrdeAxzPEB16QD8zFw7btKYAcpMv12H1G"
+      ],
+      "logs": null
+    },
+    {
+      "label": "authority migration",
+      "signature": "4NMm6r86kLJPTgxrXbymyp9FPGf5C6vJYxHA2GnJ5ccS4MVYNstu7MJsFbw8jD2xQqutdcUmCJjerZfj5cDzgvao",
+      "explorer": "https://explorer.solana.com/tx/4NMm6r86kLJPTgxrXbymyp9FPGf5C6vJYxHA2GnJ5ccS4MVYNstu7MJsFbw8jD2xQqutdcUmCJjerZfj5cDzgvao?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:58:11.620Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472291,
+      "computeUnits": 2130,
+      "serializedBytes": 416,
+      "feeLamports": 15000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276767320,
+        97960720,
+        82564720,
+        1280640,
+        1141440
+      ],
+      "postBalances": [
+        6276752320,
+        97960720,
+        82564720,
+        1280640,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "28D9K5aWGN4acZ4f4ngkyGXSNH4sRGhmGYdqTRm79JqD",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "DnRQpaEw1asG8FbmWeEiucyNpj6idtxsDKaVzgpRD86P",
+        "BCxLhPJLZkayrdeAxzPEB16QD8zFw7btKYAcpMv12H1G"
+      ],
+      "logs": null
+    },
+    {
+      "label": "old authority rejection",
+      "signature": "51LDPjZR5EZBLUf7AyFkv3g5rsn1ZVHQGoX7ewB8UmQJ2WX7yssb4TXpDRu47kAwuE4tEk9xeyXfQcSnsZs1tD63",
+      "explorer": "https://explorer.solana.com/tx/51LDPjZR5EZBLUf7AyFkv3g5rsn1ZVHQGoX7ewB8UmQJ2WX7yssb4TXpDRu47kAwuE4tEk9xeyXfQcSnsZs1tD63?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:58:15.040Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472309,
+      "computeUnits": 1562,
+      "serializedBytes": 416,
+      "feeLamports": 15000,
+      "error": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 4
+          }
+        ]
+      },
+      "version": "legacy",
+      "preBalances": [
+        6276752320,
+        100000000,
+        82564720,
+        1280640,
+        1141440
+      ],
+      "postBalances": [
+        6276737320,
+        100000000,
+        82564720,
+        1280640,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "4gKpgXBWGSJ8hb8Pmg2ZWTotJYHAcw7ocodZG5E7vmKf",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "DnRQpaEw1asG8FbmWeEiucyNpj6idtxsDKaVzgpRD86P",
+        "BCxLhPJLZkayrdeAxzPEB16QD8zFw7btKYAcpMv12H1G"
+      ],
+      "logs": null
+    },
+    {
+      "label": "recovery initialize",
+      "signature": "3mC9JnxQ3YHc9NRVHuWEX1CMDKHrvNChoiupN9g6D6MktHkiWjkaxS7U2Vh29sLRVryAfLgF15BHe6sfbkB1LNhB",
+      "explorer": "https://explorer.solana.com/tx/3mC9JnxQ3YHc9NRVHuWEX1CMDKHrvNChoiupN9g6D6MktHkiWjkaxS7U2Vh29sLRVryAfLgF15BHe6sfbkB1LNhB?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:58:19.040Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472330,
+      "computeUnits": 11574,
+      "serializedBytes": 441,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276737320,
+        82564720,
+        0,
+        1,
+        1141440
+      ],
+      "postBalances": [
+        6276727320,
+        80267920,
+        2296800,
+        1,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "6r3rfHQWMqRKJvi6L7te4oD2HaEH2sUVuN7bAeUzXSA9",
+        "11111111111111111111111111111111",
+        "B6AXdZed4knpqJpqmN4Usu7M7UmpCFYVSzFgDH2xwTvB"
+      ],
+      "logs": null
+    },
+    {
+      "label": "insufficient recovery threshold",
+      "signature": "FYkN73E1FwaAidJrJ7EhxFf9MVC8kcopZVKupoCwT6epEvErt4vSWL42H2xXUphtDdxXxs2FscgfVicn3tM97NK",
+      "explorer": "https://explorer.solana.com/tx/FYkN73E1FwaAidJrJ7EhxFf9MVC8kcopZVKupoCwT6epEvErt4vSWL42H2xXUphtDdxXxs2FscgfVicn3tM97NK?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:58:22.554Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472349,
+      "computeUnits": 1790,
+      "serializedBytes": 408,
+      "feeLamports": 15000,
+      "error": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 1030
+          }
+        ]
+      },
+      "version": "legacy",
+      "preBalances": [
+        6276727320,
+        80267920,
+        100000000,
+        2296800,
+        1141440
+      ],
+      "postBalances": [
+        6276712320,
+        80267920,
+        100000000,
+        2296800,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "BSN44R3KFZUUzsmyKn7yKUG4oceH9BHKLwcMVtX9Qfm",
+        "6r3rfHQWMqRKJvi6L7te4oD2HaEH2sUVuN7bAeUzXSA9",
+        "B6AXdZed4knpqJpqmN4Usu7M7UmpCFYVSzFgDH2xwTvB"
+      ],
+      "logs": null
+    },
+    {
+      "label": "two guardian recovery proposal",
+      "signature": "5AMANCZTCK8tKKtAYoiNZC5KpC259uFS9c9rNaFPL7h3B2m4mcXZZHWMiMz15jsLagJxSUfG1u3M8FtDo5xM89UG",
+      "explorer": "https://explorer.solana.com/tx/5AMANCZTCK8tKKtAYoiNZC5KpC259uFS9c9rNaFPL7h3B2m4mcXZZHWMiMz15jsLagJxSUfG1u3M8FtDo5xM89UG?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:58:26.041Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472367,
+      "computeUnits": 2378,
+      "serializedBytes": 505,
+      "feeLamports": 20000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276712320,
+        97960720,
+        80267920,
+        100000000,
+        2296800,
+        1141440
+      ],
+      "postBalances": [
+        6276692320,
+        97960720,
+        80267920,
+        100000000,
+        2296800,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "28D9K5aWGN4acZ4f4ngkyGXSNH4sRGhmGYdqTRm79JqD",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "BSN44R3KFZUUzsmyKn7yKUG4oceH9BHKLwcMVtX9Qfm",
+        "6r3rfHQWMqRKJvi6L7te4oD2HaEH2sUVuN7bAeUzXSA9",
+        "B6AXdZed4knpqJpqmN4Usu7M7UmpCFYVSzFgDH2xwTvB"
+      ],
+      "logs": null
+    },
+    {
+      "label": "early recovery rejection",
+      "signature": "4j4Pjc635V5FrYwCUVo5JGpnvrzS2ii1qYJva6QuwdybfrEHEtk7oiBBeaQ1rR3ASW49oMvzw4382pZ16bK9W4wJ",
+      "explorer": "https://explorer.solana.com/tx/4j4Pjc635V5FrYwCUVo5JGpnvrzS2ii1qYJva6QuwdybfrEHEtk7oiBBeaQ1rR3ASW49oMvzw4382pZ16bK9W4wJ?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:58:30.134Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472388,
+      "computeUnits": 1785,
+      "serializedBytes": 319,
+      "feeLamports": 10000,
+      "error": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 1033
+          }
+        ]
+      },
+      "version": "legacy",
+      "preBalances": [
+        6276692320,
+        100000000,
+        2296800,
+        1141440
+      ],
+      "postBalances": [
+        6276682320,
+        100000000,
+        2296800,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "BSN44R3KFZUUzsmyKn7yKUG4oceH9BHKLwcMVtX9Qfm",
+        "6r3rfHQWMqRKJvi6L7te4oD2HaEH2sUVuN7bAeUzXSA9",
+        "B6AXdZed4knpqJpqmN4Usu7M7UmpCFYVSzFgDH2xwTvB"
+      ],
+      "logs": null
+    },
+    {
+      "label": "recovery after timelock",
+      "signature": "3NcNHz7x8iqHrCjctr6omvwet6cXCJD6uxPB3mr5K5BUkdpjWS7oBB9mMe6ML5rMKai24WKwQ3AcJFTWYyAfCo2W",
+      "explorer": "https://explorer.solana.com/tx/3NcNHz7x8iqHrCjctr6omvwet6cXCJD6uxPB3mr5K5BUkdpjWS7oBB9mMe6ML5rMKai24WKwQ3AcJFTWYyAfCo2W?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:58:49.394Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472491,
+      "computeUnits": 1878,
+      "serializedBytes": 319,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276682320,
+        100000000,
+        2296800,
+        1141440
+      ],
+      "postBalances": [
+        6276672320,
+        100000000,
+        2296800,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "BSN44R3KFZUUzsmyKn7yKUG4oceH9BHKLwcMVtX9Qfm",
+        "6r3rfHQWMqRKJvi6L7te4oD2HaEH2sUVuN7bAeUzXSA9",
+        "B6AXdZed4knpqJpqmN4Usu7M7UmpCFYVSzFgDH2xwTvB"
+      ],
+      "logs": null
+    },
+    {
+      "label": "multisig initialize",
+      "signature": "2n7RSKQvncqd6qTSUmMqD5REsDyvdQD4ap7zLyXseTwBWoUrNkcT6wiMJMGHi7SK4kZhVpohsrzXeEkjEqmeqgyA",
+      "explorer": "https://explorer.solana.com/tx/2n7RSKQvncqd6qTSUmMqD5REsDyvdQD4ap7zLyXseTwBWoUrNkcT6wiMJMGHi7SK4kZhVpohsrzXeEkjEqmeqgyA?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:58:53.310Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472512,
+      "computeUnits": 11001,
+      "serializedBytes": 433,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276672320,
+        80267920,
+        0,
+        1,
+        1141440
+      ],
+      "postBalances": [
+        6276662320,
+        78534880,
+        1733040,
+        1,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "9trio3v8DRS9SXWqcayVu5jtYpzscQ4r8CKQrrdGScXN",
+        "11111111111111111111111111111111",
+        "G74HfTMZDYHUKLi1njCXqSwLLnSZHymhkL7wERX1f24r"
+      ],
+      "logs": null
+    },
+    {
+      "label": "multisig deposit",
+      "signature": "2J8qMM794CMuh2WvVZo6b84qTvQ8G7Va4JqPbisMv2gJgKUaNRR6UAfS4NXcUuyPXHZZTXBrfQQ94F8DNhpiXN57",
+      "explorer": "https://explorer.solana.com/tx/2J8qMM794CMuh2WvVZo6b84qTvQ8G7Va4JqPbisMv2gJgKUaNRR6UAfS4NXcUuyPXHZZTXBrfQQ94F8DNhpiXN57?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:58:56.800Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472530,
+      "computeUnits": 3518,
+      "serializedBytes": 344,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276662320,
+        78534880,
+        1733040,
+        1,
+        1141440
+      ],
+      "postBalances": [
+        6276652320,
+        68534880,
+        11733040,
+        1,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "9trio3v8DRS9SXWqcayVu5jtYpzscQ4r8CKQrrdGScXN",
+        "11111111111111111111111111111111",
+        "G74HfTMZDYHUKLi1njCXqSwLLnSZHymhkL7wERX1f24r"
+      ],
+      "logs": null
+    },
+    {
+      "label": "multisig propose",
+      "signature": "3LRZEZBWTUnxcD376HdJzc7CwQVmxGMXMgcgoPUcZVC6u3E6JuKpHS47o8f5Aikms5wy5CBM3ev6kNPwVabBpbN5",
+      "explorer": "https://explorer.solana.com/tx/3LRZEZBWTUnxcD376HdJzc7CwQVmxGMXMgcgoPUcZVC6u3E6JuKpHS47o8f5Aikms5wy5CBM3ev6kNPwVabBpbN5?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:59:00.306Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472548,
+      "computeUnits": 13609,
+      "serializedBytes": 417,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276652320,
+        68534880,
+        0,
+        11733040,
+        1,
+        1141440
+      ],
+      "postBalances": [
+        6276642320,
+        66725280,
+        1809600,
+        11733040,
+        1,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "687AQLXhW74dgasb2z1ufPwqHGizhaGL77okDtAF3fBC",
+        "9trio3v8DRS9SXWqcayVu5jtYpzscQ4r8CKQrrdGScXN",
+        "11111111111111111111111111111111",
+        "G74HfTMZDYHUKLi1njCXqSwLLnSZHymhkL7wERX1f24r"
+      ],
+      "logs": null
+    },
+    {
+      "label": "below threshold rejected",
+      "signature": "3AptUiPDreQ3qMgmYr1M4Q4wBzRc6U4iLY46GfjRCYUPdWdgNdsTe52mfPRcuGkbwD3BwZnZFbbJiTfg5PKpnM37",
+      "explorer": "https://explorer.solana.com/tx/3AptUiPDreQ3qMgmYr1M4Q4wBzRc6U4iLY46GfjRCYUPdWdgNdsTe52mfPRcuGkbwD3BwZnZFbbJiTfg5PKpnM37?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:59:03.809Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472567,
+      "computeUnits": 6306,
+      "serializedBytes": 377,
+      "feeLamports": 10000,
+      "error": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 1028
+          }
+        ]
+      },
+      "version": "legacy",
+      "preBalances": [
+        6276642320,
+        100000000,
+        1809600,
+        11733040,
+        100000000,
+        1141440
+      ],
+      "postBalances": [
+        6276632320,
+        100000000,
+        1809600,
+        11733040,
+        100000000,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "4gKpgXBWGSJ8hb8Pmg2ZWTotJYHAcw7ocodZG5E7vmKf",
+        "687AQLXhW74dgasb2z1ufPwqHGizhaGL77okDtAF3fBC",
+        "9trio3v8DRS9SXWqcayVu5jtYpzscQ4r8CKQrrdGScXN",
+        "BSN44R3KFZUUzsmyKn7yKUG4oceH9BHKLwcMVtX9Qfm",
+        "G74HfTMZDYHUKLi1njCXqSwLLnSZHymhkL7wERX1f24r"
+      ],
+      "logs": null
+    },
+    {
+      "label": "duplicate approval rejected",
+      "signature": "3a3Uq6GjVrPYRnHsparXCyoJYxeKB9rFuun2nzpJmx8h8N7hHCHoPk6VvQQiVdoTKQfJXyWZQGYe82Ck9atxzSPL",
+      "explorer": "https://explorer.solana.com/tx/3a3Uq6GjVrPYRnHsparXCyoJYxeKB9rFuun2nzpJmx8h8N7hHCHoPk6VvQQiVdoTKQfJXyWZQGYe82Ck9atxzSPL?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:59:07.285Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472585,
+      "computeUnits": 6083,
+      "serializedBytes": 344,
+      "feeLamports": 10000,
+      "error": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 1026
+          }
+        ]
+      },
+      "version": "legacy",
+      "preBalances": [
+        6276632320,
+        66725280,
+        1809600,
+        11733040,
+        1141440
+      ],
+      "postBalances": [
+        6276622320,
+        66725280,
+        1809600,
+        11733040,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "687AQLXhW74dgasb2z1ufPwqHGizhaGL77okDtAF3fBC",
+        "9trio3v8DRS9SXWqcayVu5jtYpzscQ4r8CKQrrdGScXN",
+        "G74HfTMZDYHUKLi1njCXqSwLLnSZHymhkL7wERX1f24r"
+      ],
+      "logs": null
+    },
+    {
+      "label": "second member approval",
+      "signature": "55uP5MSZeaeULEvP9ghLRQqvnTeDxyWujWepVxjEeJaybeUtVbeumnp3BnfeEY9tuq2cXPygmdskYh9PWniKH4xk",
+      "explorer": "https://explorer.solana.com/tx/55uP5MSZeaeULEvP9ghLRQqvnTeDxyWujWepVxjEeJaybeUtVbeumnp3BnfeEY9tuq2cXPygmdskYh9PWniKH4xk?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:59:10.800Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472603,
+      "computeUnits": 6150,
+      "serializedBytes": 344,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276622320,
+        97960720,
+        1809600,
+        11733040,
+        1141440
+      ],
+      "postBalances": [
+        6276612320,
+        97960720,
+        1809600,
+        11733040,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "28D9K5aWGN4acZ4f4ngkyGXSNH4sRGhmGYdqTRm79JqD",
+        "687AQLXhW74dgasb2z1ufPwqHGizhaGL77okDtAF3fBC",
+        "9trio3v8DRS9SXWqcayVu5jtYpzscQ4r8CKQrrdGScXN",
+        "G74HfTMZDYHUKLi1njCXqSwLLnSZHymhkL7wERX1f24r"
+      ],
+      "logs": null
+    },
+    {
+      "label": "multisig execute",
+      "signature": "2JznBF3tgdrSpxSCX1LZGUrCdLdYRL2TfyDi6mFRsXYQ6gWuy9advXhe7UDHMoe6YyByfVSZ8aEB9x4RngzdBw4S",
+      "explorer": "https://explorer.solana.com/tx/2JznBF3tgdrSpxSCX1LZGUrCdLdYRL2TfyDi6mFRsXYQ6gWuy9advXhe7UDHMoe6YyByfVSZ8aEB9x4RngzdBw4S?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:59:14.790Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472625,
+      "computeUnits": 6935,
+      "serializedBytes": 377,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276612320,
+        100000000,
+        1809600,
+        11733040,
+        100000000,
+        1141440
+      ],
+      "postBalances": [
+        6276602320,
+        100000000,
+        1809600,
+        10733040,
+        101000000,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "4gKpgXBWGSJ8hb8Pmg2ZWTotJYHAcw7ocodZG5E7vmKf",
+        "687AQLXhW74dgasb2z1ufPwqHGizhaGL77okDtAF3fBC",
+        "9trio3v8DRS9SXWqcayVu5jtYpzscQ4r8CKQrrdGScXN",
+        "BSN44R3KFZUUzsmyKn7yKUG4oceH9BHKLwcMVtX9Qfm",
+        "G74HfTMZDYHUKLi1njCXqSwLLnSZHymhkL7wERX1f24r"
+      ],
+      "logs": null
+    },
+    {
+      "label": "AMM second mint",
+      "signature": "5KU4xJZ7NKTiYcudDSiq2VvPi8Xnd2HaEz3t5Bikz3s4uTUAagsZ6kEjL3VJN4pQv8v1NpoXeDm3UXbgjBWHqZiQ",
+      "explorer": "https://explorer.solana.com/tx/5KU4xJZ7NKTiYcudDSiq2VvPi8Xnd2HaEz3t5Bikz3s4uTUAagsZ6kEjL3VJN4pQv8v1NpoXeDm3UXbgjBWHqZiQ?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:59:18.801Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472646,
+      "computeUnits": 25165,
+      "serializedBytes": 515,
+      "feeLamports": 15000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276602320,
+        66725280,
+        0,
+        0,
+        1,
+        1141440,
+        1141440
+      ],
+      "postBalances": [
+        6276587320,
+        63697680,
+        1461600,
+        1566000,
+        1,
+        1141440,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "wLFgqhQU4RbYuVyHCXx9fdjptDUd2UpfktwHyz2t4uU",
+        "FDFz8fTugcfCswhxciJ6aWYo7n5AcZkRFB1bxLyL6svf",
+        "11111111111111111111111111111111",
+        "2vgTgCJFeaeJ5GL7DCA9TddkDU4L7xvs43JQUXQTSXQG",
+        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      ],
+      "logs": null
+    },
+    {
+      "label": "create token ATA",
+      "signature": "3q1M7uwPvbt2jVeKVSiUGgtHaDdZYjmU3VwFtG32xmB5gZoMKvg1v9q9XStNqqxHP5Bm9VYLn4fN4yitVV4SBsm1",
+      "explorer": "https://explorer.solana.com/tx/3q1M7uwPvbt2jVeKVSiUGgtHaDdZYjmU3VwFtG32xmB5gZoMKvg1v9q9XStNqqxHP5Bm9VYLn4fN4yitVV4SBsm1?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:59:22.310Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472664,
+      "computeUnits": 21609,
+      "serializedBytes": 499,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276587320,
+        63697680,
+        0,
+        1,
+        1141440,
+        744887040,
+        1141440,
+        1461600
+      ],
+      "postBalances": [
+        6276577320,
+        61658400,
+        2039280,
+        1,
+        1141440,
+        744887040,
+        1141440,
+        1461600
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "BjZwb6LnoEWtVeMRQ2mtEfAdQMWBpTRxoAFDZmXq8HmZ",
+        "11111111111111111111111111111111",
+        "2vgTgCJFeaeJ5GL7DCA9TddkDU4L7xvs43JQUXQTSXQG",
+        "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "wLFgqhQU4RbYuVyHCXx9fdjptDUd2UpfktwHyz2t4uU"
+      ],
+      "logs": null
+    },
+    {
+      "label": "AMM test token funding",
+      "signature": "z3q8ZuPQoiH6t7pk98xkHKrECrrXeAJuxM5xpxcpYB6kMB63ktZk2JyJDybRehMGrtDjME9JZwxxTbKsadLwGsr",
+      "explorer": "https://explorer.solana.com/tx/z3q8ZuPQoiH6t7pk98xkHKrECrrXeAJuxM5xpxcpYB6kMB63ktZk2JyJDybRehMGrtDjME9JZwxxTbKsadLwGsr?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:59:25.810Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472682,
+      "computeUnits": 23567,
+      "serializedBytes": 508,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276577320,
+        61658400,
+        2039280,
+        0,
+        1566000,
+        1461600,
+        1,
+        1141440,
+        1141440
+      ],
+      "postBalances": [
+        6276567320,
+        60433440,
+        2039280,
+        1224960,
+        1566000,
+        1461600,
+        1,
+        1141440,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "BjZwb6LnoEWtVeMRQ2mtEfAdQMWBpTRxoAFDZmXq8HmZ",
+        "BTqrhSJJbrd3inbbiD5fA9ud42e28VYZFwwgykm1BFmj",
+        "FDFz8fTugcfCswhxciJ6aWYo7n5AcZkRFB1bxLyL6svf",
+        "wLFgqhQU4RbYuVyHCXx9fdjptDUd2UpfktwHyz2t4uU",
+        "11111111111111111111111111111111",
+        "2vgTgCJFeaeJ5GL7DCA9TddkDU4L7xvs43JQUXQTSXQG",
+        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      ],
+      "logs": null
+    },
+    {
+      "label": "AMM initialize",
+      "signature": "5rg6fhUPCW9PTQbBxwgBHFwsa47ScGBAs7A7G8iBzvbSTh9sEpVzUQPEXzEjoWh2QNm9LVxjkKnMMzQD2hrEEqde",
+      "explorer": "https://explorer.solana.com/tx/5rg6fhUPCW9PTQbBxwgBHFwsa47ScGBAs7A7G8iBzvbSTh9sEpVzUQPEXzEjoWh2QNm9LVxjkKnMMzQD2hrEEqde?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:59:29.307Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472701,
+      "computeUnits": 37780,
+      "serializedBytes": 758,
+      "feeLamports": 25000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276567320,
+        0,
+        60433440,
+        0,
+        0,
+        0,
+        1,
+        1141440,
+        1461600,
+        1141440,
+        1461600
+      ],
+      "postBalances": [
+        6276542320,
+        2039280,
+        52819200,
+        1461600,
+        2039280,
+        2074080,
+        1,
+        1141440,
+        1461600,
+        1141440,
+        1461600
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "3MMoCfcFZLFxpus6iuZNKXW2yuXJNUjKwVE1Agi7xSww",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "AGQtkwFYHsdZyVyLCBS4jLoavUHYnDLCBKgrjJWCd4Vp",
+        "BwExkHyhSa7gxD5F7FavDRwsWs1EStUp8ncpX5EEQzDb",
+        "6Wj4YW2TbZBN5ti5R71P35ZRL6zT6Cgsm4rSvC4XSirK",
+        "11111111111111111111111111111111",
+        "A23opkhhE9jjjk5aTD1c16gY4Bh7FQHNxivUF1rekb4k",
+        "Ab76JZHQmBAN5JbwdzCK4Sx5dLu1ZnMAzpZtwqjrLx8Z",
+        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "wLFgqhQU4RbYuVyHCXx9fdjptDUd2UpfktwHyz2t4uU"
+      ],
+      "logs": null
+    },
+    {
+      "label": "create token ATA",
+      "signature": "btQ8hUGtWCySUX6jBYJ4TahNvBMZvJvGRcaM9wEkoPB47dU49u8mwmu6NMNduPTGLTAHmCMTUKbjWLDkxGaDUam",
+      "explorer": "https://explorer.solana.com/tx/btQ8hUGtWCySUX6jBYJ4TahNvBMZvJvGRcaM9wEkoPB47dU49u8mwmu6NMNduPTGLTAHmCMTUKbjWLDkxGaDUam?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:59:32.800Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472719,
+      "computeUnits": 26109,
+      "serializedBytes": 499,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276542320,
+        52819200,
+        0,
+        1,
+        1141440,
+        1461600,
+        744887040,
+        1141440
+      ],
+      "postBalances": [
+        6276532320,
+        50779920,
+        2039280,
+        1,
+        1141440,
+        1461600,
+        744887040,
+        1141440
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "H84xkczvwmWZfuyKeFFwCfP8B9uHwZyypxZT723rQoSn",
+        "11111111111111111111111111111111",
+        "2vgTgCJFeaeJ5GL7DCA9TddkDU4L7xvs43JQUXQTSXQG",
+        "AGQtkwFYHsdZyVyLCBS4jLoavUHYnDLCBKgrjJWCd4Vp",
+        "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      ],
+      "logs": null
+    },
+    {
+      "label": "AMM liquidity deposit",
+      "signature": "3b8JMH6wTkZXFMfSmS8PrkxgVFde6govqVXanaRw4rxdpPug9TxcZPvkAZ13JPprSxXkMzjFDxS4SFAPP5TYneW5",
+      "explorer": "https://explorer.solana.com/tx/3b8JMH6wTkZXFMfSmS8PrkxgVFde6govqVXanaRw4rxdpPug9TxcZPvkAZ13JPprSxXkMzjFDxS4SFAPP5TYneW5?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:59:36.301Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472738,
+      "computeUnits": 23548,
+      "serializedBytes": 656,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276532320,
+        50779920,
+        2039280,
+        2039280,
+        1461600,
+        2039280,
+        2039280,
+        2039280,
+        2074080,
+        1141440,
+        1461600,
+        1141440,
+        1461600
+      ],
+      "postBalances": [
+        6276522320,
+        50779920,
+        2039280,
+        2039280,
+        1461600,
+        2039280,
+        2039280,
+        2039280,
+        2074080,
+        1141440,
+        1461600,
+        1141440,
+        1461600
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "3MMoCfcFZLFxpus6iuZNKXW2yuXJNUjKwVE1Agi7xSww",
+        "6DCEqcuGTZFKucvLHwyDGhY6M4zzL9vZ4ofwb2TUzpFc",
+        "AGQtkwFYHsdZyVyLCBS4jLoavUHYnDLCBKgrjJWCd4Vp",
+        "BjZwb6LnoEWtVeMRQ2mtEfAdQMWBpTRxoAFDZmXq8HmZ",
+        "BwExkHyhSa7gxD5F7FavDRwsWs1EStUp8ncpX5EEQzDb",
+        "H84xkczvwmWZfuyKeFFwCfP8B9uHwZyypxZT723rQoSn",
+        "6Wj4YW2TbZBN5ti5R71P35ZRL6zT6Cgsm4rSvC4XSirK",
+        "A23opkhhE9jjjk5aTD1c16gY4Bh7FQHNxivUF1rekb4k",
+        "Ab76JZHQmBAN5JbwdzCK4Sx5dLu1ZnMAzpZtwqjrLx8Z",
+        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "wLFgqhQU4RbYuVyHCXx9fdjptDUd2UpfktwHyz2t4uU"
+      ],
+      "logs": null
+    },
+    {
+      "label": "AMM swap",
+      "signature": "5zUoNVuvnz94d5sQ4u9VNfNQj7pwnQW3v1Z7jAYDhuBY2BVyNf5mCGvqrMTJWCj4Do3TEykCzuVhSHoZUoNN11W2",
+      "explorer": "https://explorer.solana.com/tx/5zUoNVuvnz94d5sQ4u9VNfNQj7pwnQW3v1Z7jAYDhuBY2BVyNf5mCGvqrMTJWCj4Do3TEykCzuVhSHoZUoNN11W2?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:59:40.800Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472761,
+      "computeUnits": 14063,
+      "serializedBytes": 582,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276522320,
+        50779920,
+        2039280,
+        2039280,
+        2039280,
+        2039280,
+        2074080,
+        1141440,
+        1461600,
+        1141440,
+        1461600
+      ],
+      "postBalances": [
+        6276512320,
+        50779920,
+        2039280,
+        2039280,
+        2039280,
+        2039280,
+        2074080,
+        1141440,
+        1461600,
+        1141440,
+        1461600
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "6DEZyByXhdXsb7LKvamzo2MBVgBRKaraHAme8An6Wzvb",
+        "3MMoCfcFZLFxpus6iuZNKXW2yuXJNUjKwVE1Agi7xSww",
+        "6DCEqcuGTZFKucvLHwyDGhY6M4zzL9vZ4ofwb2TUzpFc",
+        "BjZwb6LnoEWtVeMRQ2mtEfAdQMWBpTRxoAFDZmXq8HmZ",
+        "BwExkHyhSa7gxD5F7FavDRwsWs1EStUp8ncpX5EEQzDb",
+        "6Wj4YW2TbZBN5ti5R71P35ZRL6zT6Cgsm4rSvC4XSirK",
+        "A23opkhhE9jjjk5aTD1c16gY4Bh7FQHNxivUF1rekb4k",
+        "Ab76JZHQmBAN5JbwdzCK4Sx5dLu1ZnMAzpZtwqjrLx8Z",
+        "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+        "wLFgqhQU4RbYuVyHCXx9fdjptDUd2UpfktwHyz2t4uU"
+      ],
+      "logs": null
+    },
+    {
+      "label": "fund disposable PQ address",
+      "signature": "5dsCd8Yq68T182NBuEw8tgqiQBkiyDqAZwEfHZghKPrzDecjVyFJRcAyQVraJRUxQzYWbV7VjJGc3BBDKLtLCrac",
+      "explorer": "https://explorer.solana.com/tx/5dsCd8Yq68T182NBuEw8tgqiQBkiyDqAZwEfHZghKPrzDecjVyFJRcAyQVraJRUxQzYWbV7VjJGc3BBDKLtLCrac?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:59:48.307Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472801,
+      "computeUnits": 150,
+      "serializedBytes": 215,
+      "feeLamports": 5000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6276512320,
+        27714040,
+        1
+      ],
+      "postBalances": [
+        6274221360,
+        30000000,
+        1
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+        "11111111111111111111111111111111"
+      ],
+      "logs": null
+    },
+    {
+      "label": "native v2 PQ transfer",
+      "signature": "bddd3f0ad2047de1b1eb7b4ef8883742228c989603425e4ac4910734080182fd",
+      "explorer": "https://explorer.solana.com/tx/bddd3f0ad2047de1b1eb7b4ef8883742228c989603425e4ac4910734080182fd?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:59:54.821Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472835,
+      "computeUnits": 150,
+      "serializedBytes": 3898,
+      "feeLamports": 5000,
+      "error": null,
+      "version": 2,
+      "preBalances": [
+        30000000,
+        6274221360,
+        1
+      ],
+      "postBalances": [
+        28995000,
+        6275221360,
+        1
+      ],
+      "accountKeys": [
+        "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "11111111111111111111111111111111"
+      ],
+      "logs": null
+    },
+    {
+      "label": "PQ fee payer transaction",
+      "signature": "8bc56cb916804d4e598fa6710370c7183d3da63a0760b06803c9a61bec158633",
+      "explorer": "https://explorer.solana.com/tx/8bc56cb916804d4e598fa6710370c7183d3da63a0760b06803c9a61bec158633?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T06:00:01.854Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472873,
+      "computeUnits": 150,
+      "serializedBytes": 3898,
+      "feeLamports": 5000,
+      "error": null,
+      "version": 2,
+      "preBalances": [
+        28995000,
+        6275221360,
+        1
+      ],
+      "postBalances": [
+        28989000,
+        6275222360,
+        1
+      ],
+      "accountKeys": [
+        "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "11111111111111111111111111111111"
+      ],
+      "logs": null
+    },
+    {
+      "label": "PQ counter initialize",
+      "signature": "924b982139ae71759a6c8448d74c763340ac1dbfeb5465cc00450e651ac511c7",
+      "explorer": "https://explorer.solana.com/tx/924b982139ae71759a6c8448d74c763340ac1dbfeb5465cc00450e651ac511c7?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T06:00:08.745Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472909,
+      "computeUnits": 8184,
+      "serializedBytes": 3996,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 2,
+      "preBalances": [
+        28989000,
+        0,
+        1,
+        1141440
+      ],
+      "postBalances": [
+        27754040,
+        1224960,
+        1,
+        1141440
+      ],
+      "accountKeys": [
+        "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+        "FCXWytWATVCGkqe473ufbQeSb99fVVxjbHk4j2cRYz6w",
+        "11111111111111111111111111111111",
+        "F4fr6eRsmn7jav5s9LTcKfn13HH9ZHTWPsmXiR5wsgTL"
+      ],
+      "logs": null
+    },
+    {
+      "label": "PQ counter increment",
+      "signature": "783e6187dbb2e2bac07ba3ec65f29de32cf0913c5be50b1be6e0b6407d1ced2a",
+      "explorer": "https://explorer.solana.com/tx/783e6187dbb2e2bac07ba3ec65f29de32cf0913c5be50b1be6e0b6407d1ced2a?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T06:00:14.709Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472941,
+      "computeUnits": 1625,
+      "serializedBytes": 3898,
+      "feeLamports": 5000,
+      "error": null,
+      "version": 2,
+      "preBalances": [
+        27754040,
+        1224960,
+        1141440
+      ],
+      "postBalances": [
+        27749040,
+        1224960,
+        1141440
+      ],
+      "accountKeys": [
+        "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+        "FCXWytWATVCGkqe473ufbQeSb99fVVxjbHk4j2cRYz6w",
+        "F4fr6eRsmn7jav5s9LTcKfn13HH9ZHTWPsmXiR5wsgTL"
+      ],
+      "logs": null
+    },
+    {
+      "label": "fund isolated old authority",
+      "signature": "3xqot3bCpbNrPK61FHrSVbU2Mik3aboW4fECCke5vRrqScH53CrEUqaNP1rwydgp6SvYr1fDYJASr7qfFHBEtXDF",
+      "explorer": "https://explorer.solana.com/tx/3xqot3bCpbNrPK61FHrSVbU2Mik3aboW4fECCke5vRrqScH53CrEUqaNP1rwydgp6SvYr1fDYJASr7qfFHBEtXDF?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T06:00:18.691Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472962,
+      "computeUnits": 150,
+      "serializedBytes": 215,
+      "feeLamports": 5000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        6275222360,
+        0,
+        1
+      ],
+      "postBalances": [
+        6255217360,
+        20000000,
+        1
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "5NAYW6pmkRdXKki79gF7WFuKiHwY4S85Cba4uBXeMwfp",
+        "11111111111111111111111111111111"
+      ],
+      "logs": null
+    },
+    {
+      "label": "PQ migration registry initialize",
+      "signature": "1212447d973f2bf32da75c416dbd8f49489e171c5c56b57ad8a2a6daea76c719",
+      "explorer": "https://explorer.solana.com/tx/1212447d973f2bf32da75c416dbd8f49489e171c5c56b57ad8a2a6daea76c719?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T06:00:24.737Z",
+      "confirmationStatus": "finalized",
+      "slot": 2472993,
+      "computeUnits": 8222,
+      "serializedBytes": 4085,
+      "feeLamports": 15000,
+      "error": null,
+      "version": 2,
+      "preBalances": [
+        27749040,
+        20000000,
+        0,
+        1,
+        1141440
+      ],
+      "postBalances": [
+        27734040,
+        18719360,
+        1280640,
+        1,
+        1141440
+      ],
+      "accountKeys": [
+        "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+        "5NAYW6pmkRdXKki79gF7WFuKiHwY4S85Cba4uBXeMwfp",
+        "9apFE8zr2Mm8AAgsDjvcRGv6LnSSinW2dLi3ccDq9UHu",
+        "11111111111111111111111111111111",
+        "BCxLhPJLZkayrdeAxzPEB16QD8zFw7btKYAcpMv12H1G"
+      ],
+      "logs": null
+    },
+    {
+      "label": "authority migration to PQ",
+      "signature": "66e79de4734541f67b665280e1ebd9cef0556fe8f1bcc04a015420654b48f275",
+      "explorer": "https://explorer.solana.com/tx/66e79de4734541f67b665280e1ebd9cef0556fe8f1bcc04a015420654b48f275?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T06:00:30.811Z",
+      "confirmationStatus": "finalized",
+      "slot": 2473025,
+      "computeUnits": 2128,
+      "serializedBytes": 4004,
+      "feeLamports": 10000,
+      "error": null,
+      "version": 2,
+      "preBalances": [
+        27734040,
+        18719360,
+        1280640,
+        1141440
+      ],
+      "postBalances": [
+        27724040,
+        18719360,
+        1280640,
+        1141440
+      ],
+      "accountKeys": [
+        "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+        "5NAYW6pmkRdXKki79gF7WFuKiHwY4S85Cba4uBXeMwfp",
+        "9apFE8zr2Mm8AAgsDjvcRGv6LnSSinW2dLi3ccDq9UHu",
+        "BCxLhPJLZkayrdeAxzPEB16QD8zFw7btKYAcpMv12H1G"
+      ],
+      "logs": null
+    },
+    {
+      "label": "old authority rejected after PQ migration",
+      "signature": "c0b865127e38b16542dd42d68409625c0307857fd9c8b26421da48f283f665df",
+      "explorer": "https://explorer.solana.com/tx/c0b865127e38b16542dd42d68409625c0307857fd9c8b26421da48f283f665df?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T06:00:36.747Z",
+      "confirmationStatus": "finalized",
+      "slot": 2473056,
+      "computeUnits": 1560,
+      "serializedBytes": 4004,
+      "feeLamports": 10000,
+      "error": {
+        "InstructionError": [
+          0,
+          {
+            "Custom": 4
+          }
+        ]
+      },
+      "version": 2,
+      "preBalances": [
+        27724040,
+        18719360,
+        1280640,
+        1141440
+      ],
+      "postBalances": [
+        27714040,
+        18719360,
+        1280640,
+        1141440
+      ],
+      "accountKeys": [
+        "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+        "5NAYW6pmkRdXKki79gF7WFuKiHwY4S85Cba4uBXeMwfp",
+        "9apFE8zr2Mm8AAgsDjvcRGv6LnSSinW2dLi3ccDq9UHu",
+        "BCxLhPJLZkayrdeAxzPEB16QD8zFw7btKYAcpMv12H1G"
+      ],
+      "logs": null
+    }
+  ],
+  "limitations": [
+    "The recorded Edgenet RPC returned no program logMessages for 57 confirmed receipts. Signatures, slots, compute units, sizes and balances were available; missing logs were not simulated."
+  ],
+  "status": "PASSED",
+  "capabilities": {
+    "endpoint": "https://edgenet.solana.com",
+    "checkedAt": "2026-12-23T05:55:59.996Z",
+    "researchDate": "2026-12-22",
+    "genesisHash": "wnK3YuJPu95kQmNkCsSNZVphQBANPDxqXVrwBQndFWk",
+    "nodeVersion": "5.0.0-alpha.2",
+    "nativeMlDsa44": {
+      "status": "SUPPORTED",
+      "reason": "published Edgenet genesis and finalized v1/v2/8192-byte feature accounts match; native execution is separately tested",
+      "experimental": true
+    },
+    "versions": {
+      "0": {
+        "status": "SUPPORTED",
+        "reason": "established Solana v0 format",
+        "experimental": false
+      },
+      "1": {
+        "status": "SUPPORTED",
+        "reason": "active feature account reported by finalized RPC",
+        "experimental": false
+      },
+      "2": {
+        "status": "SUPPORTED",
+        "reason": "published Edgenet genesis and finalized v1/v2/8192-byte feature accounts match; native execution is separately tested",
+        "experimental": true
+      },
+      "legacy": {
+        "status": "SUPPORTED",
+        "reason": "established Solana legacy format",
+        "experimental": false
+      }
+    },
+    "maxSerializedBytes": {
+      "0": 1232,
+      "1": 8192,
+      "2": 8192,
+      "legacy": 1232
+    },
+    "runtimeAlgorithmIntrospection": {
+      "status": "UNSUPPORTED",
+      "reason": "the supported program ABI exposes is_signer, not authenticated signature-scheme metadata",
+      "experimental": false
+    },
+    "features": [
+      {
+        "address": "txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL",
+        "active": true,
+        "activationSlot": "0",
+        "contextSlot": 2471604,
+        "reason": "active feature account reported by finalized RPC"
+      },
+      {
+        "address": "8KTXNkRZFexjDHadwxurDbhuchNWptwkzPxVTgVDCMy9",
+        "active": true,
+        "activationSlot": "0",
+        "contextSlot": 2471606,
+        "reason": "active feature account reported by finalized RPC"
+      },
+      {
+        "address": "TxV2Dev111111111111111111111111111111111111",
+        "active": true,
+        "activationSlot": "0",
+        "contextSlot": 2471609,
+        "reason": "active feature account reported by finalized RPC"
+      }
+    ],
+    "evidence": "rpc-reported",
+    "nativeVerification": "NOT_RUN"
+  },
+  "updatedAt": "2026-12-23T06:00:37.700Z",
+  "deploymentTool": "solana-cli 4.5.0 (src:889c59a6; feat:426a0837, client:Agave)",
+  "nativeSdk": {
+    "experimental": true,
+    "networkVerified": false,
+    "schemes": [
+      "ed25519",
+      "ml-dsa-44"
+    ],
+    "sdkRevision": "68650ae75301f169e060698457594c9339b1bb4f",
+    "versions": [
+      "legacy",
+      "0",
+      "1",
+      "2"
+    ]
+  },
+  "finishedAt": "2026-12-23T06:00:37.700Z"
+}

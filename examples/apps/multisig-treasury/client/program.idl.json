@@ -1,0 +1,710 @@
+{
+  "compiler": "qora",
+  "constants": [
+    {
+      "name": "QoraModule_multisig",
+      "type": "u8",
+      "value": "1"
+    },
+    {
+      "name": "QoraModule_system",
+      "type": "u8",
+      "value": "1"
+    },
+    {
+      "name": "QoraModule_accounts",
+      "type": "u8",
+      "value": "1"
+    }
+  ],
+  "encoding": "fixed-width-little-endian",
+  "enums": [
+    {
+      "error": true,
+      "errorBase": 1024,
+      "name": "MultisigError",
+      "variants": [
+        "InvalidPolicy",
+        "NotMember",
+        "Duplicate",
+        "Stale",
+        "Threshold"
+      ]
+    },
+    {
+      "error": true,
+      "errorBase": 1029,
+      "name": "TreasuryError",
+      "variants": [
+        "InvalidPolicy",
+        "Replay",
+        "Executed",
+        "Recipient",
+        "Amount"
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "discriminator": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "name": "initialize",
+      "opcode": 0,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": true,
+          "name": "creator",
+          "type": "Mut<Signer>"
+        },
+        {
+          "constraints": {
+            "canonicalBump": true,
+            "initialize": true,
+            "owner": {
+              "kind": "programId"
+            },
+            "payer": "creator",
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "treasury"
+              },
+              {
+                "account": "creator",
+                "kind": "key"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "treasury",
+          "type": "Init<PDA<Treasury>>"
+        },
+        {
+          "constraints": {
+            "systemProgram": true
+          },
+          "executable": true,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "system",
+          "type": "SystemProgram"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "members",
+          "type": "Array<Address,3>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "threshold",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "name": "deposit",
+      "opcode": 1,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": true,
+          "name": "user",
+          "type": "Mut<Signer>"
+        },
+        {
+          "constraints": {
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "treasury",
+          "type": "Mut<Account<Treasury>>"
+        },
+        {
+          "constraints": {
+            "systemProgram": true
+          },
+          "executable": true,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "system",
+          "type": "SystemProgram"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "name": "propose",
+      "opcode": 2,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": true,
+          "name": "proposer",
+          "type": "Mut<Signer>"
+        },
+        {
+          "constraints": {
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "treasury",
+          "type": "Mut<Account<Treasury>>"
+        },
+        {
+          "constraints": {
+            "canonicalBump": true,
+            "initialize": true,
+            "owner": {
+              "kind": "programId"
+            },
+            "payer": "proposer",
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "proposal"
+              },
+              {
+                "account": "treasury",
+                "kind": "key"
+              },
+              {
+                "kind": "argument",
+                "name": "nonce"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "proposal",
+          "type": "Init<PDA<Proposal>>"
+        },
+        {
+          "constraints": {
+            "systemProgram": true
+          },
+          "executable": true,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "system",
+          "type": "SystemProgram"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "recipient",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "name": "approve",
+      "opcode": 3,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": false,
+          "name": "voter",
+          "type": "Signer"
+        },
+        {
+          "constraints": {
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "treasury",
+          "type": "Account<Treasury>"
+        },
+        {
+          "constraints": {
+            "canonicalBump": true,
+            "hasOne": [
+              {
+                "account": "treasury",
+                "field": "treasury"
+              }
+            ],
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "proposal"
+              },
+              {
+                "account": "treasury",
+                "kind": "key"
+              },
+              {
+                "kind": "argument",
+                "name": "nonce"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "proposal",
+          "type": "Mut<PDA<Proposal>>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "nonce",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "name": "execute",
+      "opcode": 4,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": false,
+          "name": "caller",
+          "type": "Signer"
+        },
+        {
+          "constraints": {
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "treasury",
+          "type": "Mut<Account<Treasury>>"
+        },
+        {
+          "constraints": {
+            "canonicalBump": true,
+            "hasOne": [
+              {
+                "account": "treasury",
+                "field": "treasury"
+              }
+            ],
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "proposal"
+              },
+              {
+                "account": "treasury",
+                "kind": "key"
+              },
+              {
+                "kind": "argument",
+                "name": "nonce"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "proposal",
+          "type": "Mut<PDA<Proposal>>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "recipient",
+          "type": "Mut<Recipient>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "nonce",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "name": "close",
+      "opcode": 5,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "proposer",
+          "type": "Mut<Recipient>"
+        },
+        {
+          "constraints": {
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "treasury",
+          "type": "Account<Treasury>"
+        },
+        {
+          "constraints": {
+            "canonicalBump": true,
+            "hasOne": [
+              {
+                "account": "treasury",
+                "field": "treasury"
+              },
+              {
+                "account": "proposer",
+                "field": "proposer"
+              }
+            ],
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "proposal"
+              },
+              {
+                "account": "treasury",
+                "kind": "key"
+              },
+              {
+                "kind": "argument",
+                "name": "nonce"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "proposal",
+          "type": "Mut<PDA<Proposal>>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "nonce",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "program": "MultisigTreasury",
+  "records": [
+    {
+      "discriminator": [
+        209,
+        20,
+        97,
+        202,
+        225,
+        152,
+        242,
+        76
+      ],
+      "fields": [
+        {
+          "name": "members",
+          "type": "Array<Address,3>"
+        },
+        {
+          "name": "threshold",
+          "type": "u8"
+        },
+        {
+          "name": "epoch",
+          "type": "u64"
+        }
+      ],
+      "kind": "struct",
+      "name": "MultisigPolicy",
+      "size": 105,
+      "space": 113,
+      "tag": "5544662186776925393"
+    },
+    {
+      "discriminator": [
+        96,
+        25,
+        180,
+        158,
+        1,
+        216,
+        205,
+        72
+      ],
+      "fields": [
+        {
+          "name": "first",
+          "type": "bool"
+        },
+        {
+          "name": "second",
+          "type": "bool"
+        },
+        {
+          "name": "third",
+          "type": "bool"
+        },
+        {
+          "name": "epoch",
+          "type": "u64"
+        }
+      ],
+      "kind": "struct",
+      "name": "MultisigApprovals",
+      "size": 11,
+      "space": 19,
+      "tag": "5246086642425665888"
+    },
+    {
+      "discriminator": [
+        194,
+        97,
+        156,
+        159,
+        55,
+        205,
+        189,
+        206
+      ],
+      "fields": [
+        {
+          "name": "policy",
+          "type": "MultisigPolicy"
+        },
+        {
+          "name": "nonce",
+          "type": "u64"
+        }
+      ],
+      "kind": "account",
+      "name": "Treasury",
+      "size": 113,
+      "space": 121,
+      "tag": "14897288781196190146"
+    },
+    {
+      "discriminator": [
+        33,
+        0,
+        80,
+        184,
+        157,
+        252,
+        26,
+        4
+      ],
+      "fields": [
+        {
+          "name": "treasury",
+          "type": "Address"
+        },
+        {
+          "name": "proposer",
+          "type": "Address"
+        },
+        {
+          "name": "recipient",
+          "type": "Address"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "nonce",
+          "type": "u64"
+        },
+        {
+          "name": "approvals",
+          "type": "MultisigApprovals"
+        },
+        {
+          "name": "executed",
+          "type": "bool"
+        }
+      ],
+      "kind": "account",
+      "name": "Proposal",
+      "size": 124,
+      "space": 132,
+      "tag": "295826479878504481"
+    }
+  ],
+  "runtimeErrors": [
+    {
+      "code": 1,
+      "name": "Arithmetic"
+    },
+    {
+      "code": 2,
+      "name": "IndexBounds"
+    },
+    {
+      "code": 3,
+      "name": "InvalidAccount"
+    },
+    {
+      "code": 4,
+      "name": "Constraint"
+    }
+  ],
+  "version": 2
+}

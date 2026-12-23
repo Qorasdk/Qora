@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 1,
+  "network": "edgenet",
+  "scope": "live-network",
+  "startedAt": "2026-12-23T05:28:58.659Z",
+  "endpoint": "https://edgenet.solana.com",
+  "wallet": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+  "identity": {
+    "genesisHash": "wnK3YuJPu95kQmNkCsSNZVphQBANPDxqXVrwBQndFWk",
+    "nodeVersion": {
+      "feature-set": 1495167912,
+      "solana-core": "5.0.0-alpha.2"
+    },
+    "checkedAt": "2026-12-23T05:29:27.358Z",
+    "evidence": "trusted RPC genesis comparison"
+  },
+  "funding": {
+    "airdrop": {
+      "network": "edgenet",
+      "address": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+      "timestamp": "2026-12-23T04:56:31.000Z",
+      "requestedLamports": 20000000000,
+      "result": {
+        "http": 200,
+        "retryAfter": null,
+        "body": {
+          "jsonrpc": "2.0",
+          "result": "5AXsA9u4ySmTinYDXcqgAVZBMbWxLJZK5WgqxaKFjPJxxDyhjnd5cXiqscB1rk344c2GvzS3cnnjXGFPhDxbobW4",
+          "id": 1
+        }
+      }
+    },
+    "balanceLamports": 13582491960,
+    "estimate": {
+      "kind": "conservative rent quotes plus estimated fee/test reserve; not a fee guarantee",
+      "programs": [
+        {
+          "name": "counter",
+          "artifactBytes": 88872,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 619753200,
+          "temporaryBufferRentLamports": 619697520,
+          "estimatedFeeAllowanceLamports": 1050000
+        }
+      ],
+      "testReserveLamports": 600000000,
+      "requiredLamports": 1841642160,
+      "additionalLamports": 0
+    },
+    "finalBalanceLamports": 13582491960
+  },
+  "deployments": [
+    {
+      "name": "counter",
+      "status": "FAILED",
+      "programId": null,
+      "requestedProgramId": "F4fr6eRsmn7jav5s9LTcKfn13HH9ZHTWPsmXiR5wsgTL",
+      "bufferAddress": "5CLFxbFGTMCmYwUKAqe9gzSEGdHQnKJHe8PDwvX9Gvk8",
+      "artifactSha256": "572938b27475c1611a11624bade064647ba5cc43f111c41d80d103ffa45446e3",
+      "reason": "Deployment tool exited 1: Error: ELF error: ELF error: Offset or value is out of bounds"
+    }
+  ],
+  "tests": [],
+  "transactions": [
+    {
+      "label": "isolated test-wallet airdrop",
+      "signature": "5AXsA9u4ySmTinYDXcqgAVZBMbWxLJZK5WgqxaKFjPJxxDyhjnd5cXiqscB1rk344c2GvzS3cnnjXGFPhDxbobW4",
+      "explorer": "https://explorer.solana.com/tx/5AXsA9u4ySmTinYDXcqgAVZBMbWxLJZK5WgqxaKFjPJxxDyhjnd5cXiqscB1rk344c2GvzS3cnnjXGFPhDxbobW4?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:29:23.869Z",
+      "confirmationStatus": "finalized",
+      "slot": 2452704,
+      "computeUnits": 150,
+      "serializedBytes": 215,
+      "feeLamports": 5000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        499856626558963600,
+        0,
+        1
+      ],
+      "postBalances": [
+        499856606558958600,
+        20000000000,
+        1
+      ],
+      "accountKeys": [
+        "HFTBk75qQYRsFN9c4mfjCsVPDHsa3ZWP9oRWi696aiJq",
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "11111111111111111111111111111111"
+      ],
+      "logs": null
+    }
+  ],
+  "limitations": [],
+  "status": "FAILED",
+  "capabilities": {
+    "endpoint": "https://edgenet.solana.com",
+    "checkedAt": "2026-12-23T05:29:20.677Z",
+    "researchDate": "2026-12-22",
+    "genesisHash": "wnK3YuJPu95kQmNkCsSNZVphQBANPDxqXVrwBQndFWk",
+    "nodeVersion": "5.0.0-alpha.2",
+    "nativeMlDsa44": {
+      "status": "SUPPORTED",
+      "reason": "published Edgenet genesis and finalized v1/v2/8192-byte feature accounts match; native execution is separately tested",
+      "experimental": true
+    },
+    "versions": {
+      "0": {
+        "status": "SUPPORTED",
+        "reason": "established Solana v0 format",
+        "experimental": false
+      },
+      "1": {
+        "status": "SUPPORTED",
+        "reason": "active feature account reported by finalized RPC",
+        "experimental": false
+      },
+      "2": {
+        "status": "SUPPORTED",
+        "reason": "published Edgenet genesis and finalized v1/v2/8192-byte feature accounts match; native execution is separately tested",
+        "experimental": true
+      },
+      "legacy": {
+        "status": "SUPPORTED",
+        "reason": "established Solana legacy format",
+        "experimental": false
+      }
+    },
+    "maxSerializedBytes": {
+      "0": 1232,
+      "1": 8192,
+      "2": 8192,
+      "legacy": 1232
+    },
+    "runtimeAlgorithmIntrospection": {
+      "status": "UNSUPPORTED",
+      "reason": "the supported program ABI exposes is_signer, not authenticated signature-scheme metadata",
+      "experimental": false
+    },
+    "features": [
+      {
+        "address": "txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL",
+        "active": true,
+        "activationSlot": "0",
+        "contextSlot": 2463125,
+        "reason": "active feature account reported by finalized RPC"
+      },
+      {
+        "address": "8KTXNkRZFexjDHadwxurDbhuchNWptwkzPxVTgVDCMy9",
+        "active": true,
+        "activationSlot": "0",
+        "contextSlot": 2463128,
+        "reason": "active feature account reported by finalized RPC"
+      },
+      {
+        "address": "TxV2Dev111111111111111111111111111111111111",
+        "active": true,
+        "activationSlot": "0",
+        "contextSlot": 2463130,
+        "reason": "active feature account reported by finalized RPC"
+      }
+    ],
+    "evidence": "rpc-reported",
+    "nativeVerification": "NOT_RUN"
+  },
+  "updatedAt": "2026-12-23T05:29:30.017Z",
+  "finishedAt": "2026-12-23T05:29:30.017Z"
+}

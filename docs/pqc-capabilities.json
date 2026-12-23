@@ -1,0 +1,290 @@
+{
+  "researchDate": "2026-12-22",
+  "scope": "read-only-rpc-observations",
+  "reports": [
+    {
+      "cluster": "mainnet",
+      "endpoint": "https://api.mainnet-beta.solana.com",
+      "checkedAt": "2026-12-22T18:39:21.249Z",
+      "researchDate": "2026-12-22",
+      "genesisHash": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+      "nodeVersion": "4.5.1",
+      "nativeMlDsa44": {
+        "status": "UNSUPPORTED",
+        "reason": "no production v2 feature identity/activation supported by the pinned SDK; experimental v2 is restricted to the researched Edgenet genesis",
+        "experimental": true
+      },
+      "versions": {
+        "0": {
+          "status": "SUPPORTED",
+          "reason": "established Solana v0 format",
+          "experimental": false
+        },
+        "1": {
+          "status": "SUPPORTED",
+          "reason": "active feature account reported by finalized RPC",
+          "experimental": false
+        },
+        "2": {
+          "status": "UNSUPPORTED",
+          "reason": "no production v2 feature identity/activation supported by the pinned SDK; experimental v2 is restricted to the researched Edgenet genesis",
+          "experimental": true
+        },
+        "legacy": {
+          "status": "SUPPORTED",
+          "reason": "established Solana legacy format",
+          "experimental": false
+        }
+      },
+      "maxSerializedBytes": {
+        "0": 1232,
+        "1": 4096,
+        "2": null,
+        "legacy": 1232
+      },
+      "runtimeAlgorithmIntrospection": {
+        "status": "UNSUPPORTED",
+        "reason": "the supported program ABI exposes is_signer, not authenticated signature-scheme metadata",
+        "experimental": false
+      },
+      "features": [
+        {
+          "address": "txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL",
+          "active": true,
+          "activationSlot": "447120000",
+          "contextSlot": 484702505,
+          "reason": "active feature account reported by finalized RPC"
+        },
+        {
+          "address": "8KTXNkRZFexjDHadwxurDbhuchNWptwkzPxVTgVDCMy9",
+          "active": false,
+          "activationSlot": null,
+          "contextSlot": 484702503,
+          "reason": "unexpected feature account owner or encoding"
+        },
+        {
+          "address": "TxV2Dev111111111111111111111111111111111111",
+          "active": false,
+          "activationSlot": null,
+          "contextSlot": 484702508,
+          "reason": "unexpected feature account owner or encoding"
+        }
+      ],
+      "evidence": "rpc-reported",
+      "nativeVerification": "NOT_RUN"
+    },
+    {
+      "cluster": "devnet",
+      "endpoint": "https://api.devnet.solana.com",
+      "checkedAt": "2026-12-22T18:39:21.380Z",
+      "researchDate": "2026-12-22",
+      "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+      "nodeVersion": "4.5.0",
+      "nativeMlDsa44": {
+        "status": "UNSUPPORTED",
+        "reason": "no production v2 feature identity/activation supported by the pinned SDK; experimental v2 is restricted to the researched Edgenet genesis",
+        "experimental": true
+      },
+      "versions": {
+        "0": {
+          "status": "SUPPORTED",
+          "reason": "established Solana v0 format",
+          "experimental": false
+        },
+        "1": {
+          "status": "SUPPORTED",
+          "reason": "active feature account reported by finalized RPC",
+          "experimental": false
+        },
+        "2": {
+          "status": "UNSUPPORTED",
+          "reason": "no production v2 feature identity/activation supported by the pinned SDK; experimental v2 is restricted to the researched Edgenet genesis",
+          "experimental": true
+        },
+        "legacy": {
+          "status": "SUPPORTED",
+          "reason": "established Solana legacy format",
+          "experimental": false
+        }
+      },
+      "maxSerializedBytes": {
+        "0": 1232,
+        "1": 4096,
+        "2": null,
+        "legacy": 1232
+      },
+      "runtimeAlgorithmIntrospection": {
+        "status": "UNSUPPORTED",
+        "reason": "the supported program ABI exposes is_signer, not authenticated signature-scheme metadata",
+        "experimental": false
+      },
+      "features": [
+        {
+          "address": "txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL",
+          "active": true,
+          "activationSlot": "492480000",
+          "contextSlot": 535956615,
+          "reason": "active feature account reported by finalized RPC"
+        },
+        {
+          "address": "8KTXNkRZFexjDHadwxurDbhuchNWptwkzPxVTgVDCMy9",
+          "active": false,
+          "activationSlot": null,
+          "contextSlot": 535956615,
+          "reason": "feature account absent"
+        },
+        {
+          "address": "TxV2Dev111111111111111111111111111111111111",
+          "active": false,
+          "activationSlot": null,
+          "contextSlot": 535956616,
+          "reason": "feature account absent"
+        }
+      ],
+      "evidence": "rpc-reported",
+      "nativeVerification": "NOT_RUN"
+    },
+    {
+      "cluster": "testnet",
+      "endpoint": "https://api.testnet.solana.com",
+      "checkedAt": "2026-12-22T18:39:21.384Z",
+      "researchDate": "2026-12-22",
+      "genesisHash": "4uhcVJyU9pJkvQyS88uRDiswHXSCkY3zQawwpjk2NsNY",
+      "nodeVersion": "4.5.0",
+      "nativeMlDsa44": {
+        "status": "UNSUPPORTED",
+        "reason": "no production v2 feature identity/activation supported by the pinned SDK; experimental v2 is restricted to the researched Edgenet genesis",
+        "experimental": true
+      },
+      "versions": {
+        "0": {
+          "status": "SUPPORTED",
+          "reason": "established Solana v0 format",
+          "experimental": false
+        },
+        "1": {
+          "status": "SUPPORTED",
+          "reason": "active feature account reported by finalized RPC",
+          "experimental": false
+        },
+        "2": {
+          "status": "UNSUPPORTED",
+          "reason": "no production v2 feature identity/activation supported by the pinned SDK; experimental v2 is restricted to the researched Edgenet genesis",
+          "experimental": true
+        },
+        "legacy": {
+          "status": "SUPPORTED",
+          "reason": "established Solana legacy format",
+          "experimental": false
+        }
+      },
+      "maxSerializedBytes": {
+        "0": 1232,
+        "1": 4096,
+        "2": null,
+        "legacy": 1232
+      },
+      "runtimeAlgorithmIntrospection": {
+        "status": "UNSUPPORTED",
+        "reason": "the supported program ABI exposes is_signer, not authenticated signature-scheme metadata",
+        "experimental": false
+      },
+      "features": [
+        {
+          "address": "txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL",
+          "active": true,
+          "activationSlot": "437276256",
+          "contextSlot": 479492526,
+          "reason": "active feature account reported by finalized RPC"
+        },
+        {
+          "address": "8KTXNkRZFexjDHadwxurDbhuchNWptwkzPxVTgVDCMy9",
+          "active": false,
+          "activationSlot": null,
+          "contextSlot": 479492526,
+          "reason": "feature account absent"
+        },
+        {
+          "address": "TxV2Dev111111111111111111111111111111111111",
+          "active": false,
+          "activationSlot": null,
+          "contextSlot": 479492527,
+          "reason": "feature account absent"
+        }
+      ],
+      "evidence": "rpc-reported",
+      "nativeVerification": "NOT_RUN"
+    },
+    {
+      "cluster": "edgenet",
+      "endpoint": "https://edgenet.solana.com",
+      "checkedAt": "2026-12-22T18:39:21.389Z",
+      "researchDate": "2026-12-22",
+      "genesisHash": "wnK3YuJPu95kQmNkCsSNZVphQBANPDxqXVrwBQndFWk",
+      "nodeVersion": "5.0.0-alpha.2",
+      "nativeMlDsa44": {
+        "status": "SUPPORTED",
+        "reason": "published Edgenet genesis and finalized v1/v2/8192-byte feature accounts match; native execution is separately tested",
+        "experimental": true
+      },
+      "versions": {
+        "0": {
+          "status": "SUPPORTED",
+          "reason": "established Solana v0 format",
+          "experimental": false
+        },
+        "1": {
+          "status": "SUPPORTED",
+          "reason": "active feature account reported by finalized RPC",
+          "experimental": false
+        },
+        "2": {
+          "status": "SUPPORTED",
+          "reason": "published Edgenet genesis and finalized v1/v2/8192-byte feature accounts match; native execution is separately tested",
+          "experimental": true
+        },
+        "legacy": {
+          "status": "SUPPORTED",
+          "reason": "established Solana legacy format",
+          "experimental": false
+        }
+      },
+      "maxSerializedBytes": {
+        "0": 1232,
+        "1": 8192,
+        "2": 8192,
+        "legacy": 1232
+      },
+      "runtimeAlgorithmIntrospection": {
+        "status": "UNSUPPORTED",
+        "reason": "the supported program ABI exposes is_signer, not authenticated signature-scheme metadata",
+        "experimental": false
+      },
+      "features": [
+        {
+          "address": "txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL",
+          "active": true,
+          "activationSlot": "0",
+          "contextSlot": 2256676,
+          "reason": "active feature account reported by finalized RPC"
+        },
+        {
+          "address": "8KTXNkRZFexjDHadwxurDbhuchNWptwkzPxVTgVDCMy9",
+          "active": true,
+          "activationSlot": "0",
+          "contextSlot": 2256678,
+          "reason": "active feature account reported by finalized RPC"
+        },
+        {
+          "address": "TxV2Dev111111111111111111111111111111111111",
+          "active": true,
+          "activationSlot": "0",
+          "contextSlot": 2256678,
+          "reason": "active feature account reported by finalized RPC"
+        }
+      ],
+      "evidence": "rpc-reported",
+      "nativeVerification": "NOT_RUN"
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "name": "qora-vscode",
+  "displayName": "Qora",
+  "description": "Qora language support: compiler diagnostics, navigation, formatting and local build/test commands.",
+  "version": "0.1.0",
+  "publisher": "qorasdk",
+  "license": "Apache-2.0",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Qorasdk/Qora.git",
+    "directory": "packages/vscode"
+  },
+  "engines": {
+    "vscode": "^1.106.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:qora"
+  ],
+  "main": "./dist/extension.cjs",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Syntax highlighting is available; compiler processes and build/test tasks require Workspace Trust."
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "qora",
+        "aliases": [
+          "Qora",
+          "qora"
+        ],
+        "extensions": [
+          ".qora"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "qora",
+        "scopeName": "source.qora",
+        "path": "./syntaxes/qora.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Qora",
+      "properties": {
+        "qora.compilerPath": {
+          "type": "string",
+          "default": "qora",
+          "scope": "machine",
+          "description": "Path to the Qora compiler executable. In WSL, install this extension on the WSL side."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "qora.build",
+        "title": "Qora: Build SBF Program"
+      },
+      {
+        "command": "qora.test",
+        "title": "Qora: Run Host Tests"
+      },
+      {
+        "command": "qora.check",
+        "title": "Qora: Check Document"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "qora.check",
+          "when": "resourceLangId == qora",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.cjs",
+    "check": "tsc --noEmit",
+    "package": "vsce package --no-dependencies --out ../../release/qora-vscode-0.1.0.vsix",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "@qora/editor-support": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "24.10.1",
+    "@types/vscode": "1.106.1",
+    "esbuild": "0.25.12",
+    "@vscode/vsce": "4.1.1",
+    "@vscode/test-electron": "4.0.0"
+  },
+  "type": "module"
+}

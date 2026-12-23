@@ -1,0 +1,2 @@
+// expect: invalid mutation
+program Invalid { instruction f(s: Signer) { s.key = s.key; } }

@@ -1,0 +1,12 @@
+{
+  "name": "@qora/svm-tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node test/programs.mjs" },
+  "dependencies": {
+    "@qora/client": "workspace:*",
+    "@solana/web3.js": "1.98.4",
+    "litesvm": "1.6.5"
+  }
+}

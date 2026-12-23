@@ -1,0 +1,2 @@
+// expect: recursive
+program Invalid { struct S { next: Option<S> } }

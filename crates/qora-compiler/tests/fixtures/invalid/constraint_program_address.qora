@@ -1,0 +1,2 @@
+// expect: Program requires an explicit address
+program Invalid { instruction f(a: Program) {} }

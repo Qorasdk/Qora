@@ -1,0 +1,2 @@
+// expect: transfer_lamports requires a writable program-owned
+program Invalid { instruction f(a: Mut<Signer>, b: Mut<Recipient>) { transfer_lamports(a,b,1); } }

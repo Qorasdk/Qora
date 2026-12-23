@@ -1,0 +1,2 @@
+// expect: out of bounds
+program Invalid { function f(a: Array<u64,2>) -> u64 { return a[2]; } }

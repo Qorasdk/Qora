@@ -1,0 +1,2 @@
+// expect: CPI signer must appear
+program Invalid { account State { n: u64 } instruction f(p: SystemProgram, a: PDA<State>) { cpi_signed(p, a, [0]); } }

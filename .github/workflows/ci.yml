@@ -1,0 +1,108 @@
+name: Qora
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  rust:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.100.1
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Install Z3 on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y z3
+          z3 --version
+      - name: Install official Z3 on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'z3-4.13.3-x64-win.zip'
+          $destination = Join-Path $env:RUNNER_TEMP 'qora-z3'
+          Invoke-WebRequest 'https://github.com/Z3Prover/z3/releases/download/z3-4.13.3/z3-4.13.3-x64-win.zip' -OutFile $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath $destination
+          $binaryDirectory = Join-Path $destination 'z3-4.13.3-x64-win/bin'
+          $binaryDirectory | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & (Join-Path $binaryDirectory 'z3.exe') --version
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+      - run: cargo run -p qora-cli -- fmt examples/counter.qora --check
+  client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm apps:build
+      - run: pnpm test:network:host
+  pq-host:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.100.1
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: cargo test -p qora-pq --all-features --locked
+      - run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - run: cargo build -p qora-cli --features experimental-pq --locked
+      - run: pnpm test:pq
+        env:
+          QORA_BINARY: ${{ github.workspace }}/target/debug/qora
+      - run: node scripts/test-profiler-sdk.mjs
+        env:
+          QORA_BINARY: ${{ github.workspace }}/target/debug/qora
+  developer-tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.100.1
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: cargo build -p qora-cli --locked
+      - run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+      - run: bash scripts/build-wasm.sh
+      - run: pnpm editor:build && pnpm editor:check
+      - run: pnpm --filter @qora/editor-support test
+      - run: xvfb-run -a pnpm --filter qora-vscode test
+        env:
+          QORA_BINARY: ${{ github.workspace }}/target/debug/qora
+      - run: pnpm playground:build
+      - run: pnpm --filter @qora/playground exec playwright install --with-deps chromium
+      - run: pnpm playground:test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: developer-tools-results
+          path: reports/release/

@@ -1,0 +1,2 @@
+// expect: constraints are only allowed
+program Invalid { account State { n: u64 [rent_exempt] } }

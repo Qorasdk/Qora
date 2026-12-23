@@ -1,0 +1,87 @@
+program TestTokenAmm {
+    import "qora.token";
+    import "qora.math";
+    account Pool {
+        mint_a: Address,
+        mint_b: Address,
+        vault_a: Address,
+        vault_b: Address,
+        lp_mint: Address,
+        decimals_a: u8,
+        decimals_b: u8
+    }
+    error AmmError {
+        Amount,
+        Owner,
+        Slippage,
+        Liquidity
+    }
+    instruction initialize(creator: Mut<Signer>, mint_a: Recipient, mint_b: Recipient, vault_a: Mut<Signer>, vault_b: Mut<Signer>, lp_mint: Mut<Signer>, pool: Init<PDA<Pool>>[payer: creator, seeds:["pool", mint_a.key, mint_b.key]], token: Program[address: token_id], system: SystemProgram, token_id: Address) {
+        let da: u8 = token::decimals(mint_a, token);
+        let db: u8 = token::decimals(mint_b, token);
+        token::create_account(creator, vault_a, mint_a, pool.key, token, system);
+        token::create_account(creator, vault_b, mint_b, pool.key, token, system);
+        token::create_mint(creator, lp_mint, pool.key, 9, token, system);
+        pool.mint_a = mint_a.key;
+        pool.mint_b = mint_b.key;
+        pool.vault_a = vault_a.key;
+        pool.vault_b = vault_b.key;
+        pool.lp_mint = lp_mint.key;
+        pool.decimals_a = da;
+        pool.decimals_b = db;
+    }
+    instruction add_liquidity(user: Signer, source_a: Mut<Recipient>, source_b: Mut<Recipient>, destination_lp: Mut<Recipient>, mint_a: Recipient, mint_b: Recipient, vault_a: Mut<Recipient>, vault_b: Mut<Recipient>, lp_mint: Mut<Recipient>, pool: PDA<Pool>[seeds:["pool", mint_a.key, mint_b.key], has_one: mint_a, has_one: mint_b, has_one: vault_a, has_one: vault_b, has_one: lp_mint], token: Program[address: token_id], token_id: Address, max_a: u64, max_b: u64, min_shares: u64) {
+        require(max_a > 0 && max_b > 0, AmmError::Amount);
+        require(token::owner(source_a, token) == user.key && token::owner(source_b, token) == user.key && token::owner(destination_lp, token) == user.key, AmmError::Owner);
+        let reserve_a: u64 = token::amount(vault_a, token);
+        let reserve_b: u64 = token::amount(vault_b, token);
+        let supply: u64 = token::supply(lp_mint, token);
+        let mut shares: u64 = 0;
+        let mut amount_a: u64 = max_a;
+        let mut amount_b: u64 = max_b;
+        if (supply == 0) {
+            shares = math::sqrt_product(reserve_a + max_a, reserve_b + max_b);
+        } else {
+            require(reserve_a > 0 && reserve_b > 0, AmmError::Liquidity);
+            shares = min(math::mul_div(max_a, supply, reserve_a), math::mul_div(max_b, supply, reserve_b));
+            amount_a = math::mul_div_ceil(shares, reserve_a, supply);
+            amount_b = math::mul_div_ceil(shares, reserve_b, supply);
+        }
+        require(shares > 0 && shares >= min_shares && amount_a <= max_a && amount_b <= max_b, AmmError::Slippage);
+        token::transfer(source_a, mint_a, vault_a, user, token, amount_a, pool.decimals_a);
+        token::transfer(source_b, mint_b, vault_b, user, token, amount_b, pool.decimals_b);
+        token::mint_to(lp_mint, destination_lp, pool, token, shares, 9);
+    }
+    instruction remove_liquidity(user: Signer, source_lp: Mut<Recipient>, destination_a: Mut<Recipient>, destination_b: Mut<Recipient>, mint_a: Recipient, mint_b: Recipient, vault_a: Mut<Recipient>, vault_b: Mut<Recipient>, lp_mint: Mut<Recipient>, pool: PDA<Pool>[seeds:["pool", mint_a.key, mint_b.key], has_one: mint_a, has_one: mint_b, has_one: vault_a, has_one: vault_b, has_one: lp_mint], token: Program[address: token_id], token_id: Address, shares: u64, min_a: u64, min_b: u64) {
+        require(shares > 0, AmmError::Amount);
+        require(token::owner(source_lp, token) == user.key && token::owner(destination_a, token) == user.key && token::owner(destination_b, token) == user.key, AmmError::Owner);
+        let supply: u64 = token::supply(lp_mint, token);
+        require(shares <= supply, AmmError::Liquidity);
+        let amount_a: u64 = math::mul_div(token::amount(vault_a, token), shares, supply);
+        let amount_b: u64 = math::mul_div(token::amount(vault_b, token), shares, supply);
+        require(amount_a > 0 && amount_b > 0 && amount_a >= min_a && amount_b >= min_b, AmmError::Slippage);
+        token::burn(source_lp, lp_mint, user, token, shares, 9);
+        token::transfer(vault_a, mint_a, destination_a, pool, token, amount_a, pool.decimals_a);
+        token::transfer(vault_b, mint_b, destination_b, pool, token, amount_b, pool.decimals_b);
+    }
+    instruction swap_a_for_b(user: Signer, source: Mut<Recipient>, destination: Mut<Recipient>, mint_a: Recipient, mint_b: Recipient, vault_a: Mut<Recipient>, vault_b: Mut<Recipient>, pool: PDA<Pool>[seeds:["pool", mint_a.key, mint_b.key], has_one: mint_a, has_one: mint_b, has_one: vault_a, has_one: vault_b], token: Program[address: token_id], token_id: Address, amount: u64, minimum_out: u64) {
+        require(token::owner(source, token) == user.key && token::owner(destination, token) == user.key, AmmError::Owner);
+        let reserve_in: u64 = token::amount(vault_a, token);
+        let reserve_out: u64 = token::amount(vault_b, token);
+        let effective: u64 = math::mul_div(amount, 9970, 10000);
+        let out: u64 = math::mul_div(reserve_out, effective, reserve_in + effective);
+        require(amount > 0 && out > 0 && out >= minimum_out && out < reserve_out, AmmError::Slippage);
+        token::transfer(source, mint_a, vault_a, user, token, amount, pool.decimals_a);
+        token::transfer(vault_b, mint_b, destination, pool, token, out, pool.decimals_b);
+    }
+    instruction swap_b_for_a(user: Signer, source: Mut<Recipient>, destination: Mut<Recipient>, mint_a: Recipient, mint_b: Recipient, vault_a: Mut<Recipient>, vault_b: Mut<Recipient>, pool: PDA<Pool>[seeds:["pool", mint_a.key, mint_b.key], has_one: mint_a, has_one: mint_b, has_one: vault_a, has_one: vault_b], token: Program[address: token_id], token_id: Address, amount: u64, minimum_out: u64) {
+        require(token::owner(source, token) == user.key && token::owner(destination, token) == user.key, AmmError::Owner);
+        let reserve_in: u64 = token::amount(vault_b, token);
+        let reserve_out: u64 = token::amount(vault_a, token);
+        let effective: u64 = math::mul_div(amount, 9970, 10000);
+        let out: u64 = math::mul_div(reserve_out, effective, reserve_in + effective);
+        require(amount > 0 && out > 0 && out >= minimum_out && out < reserve_out, AmmError::Slippage);
+        token::transfer(source, mint_b, vault_b, user, token, amount, pool.decimals_b);
+        token::transfer(vault_a, mint_a, destination, pool, token, out, pool.decimals_a);
+    }
+}

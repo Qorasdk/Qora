@@ -1,0 +1,814 @@
+{
+  "backendAndRuntimeVerified": false,
+  "compiledBytecodeVerified": false,
+  "compilerVersion": "0.2.0",
+  "elapsedMs": 668,
+  "functionsInModule": 10,
+  "functionsSelected": 10,
+  "limits": {
+    "executionSteps": 16384,
+    "liveSymbolicPaths": 128,
+    "loopIterations": 64
+  },
+  "mode": "smt-proof",
+  "requestedCases": null,
+  "results": [
+    {
+      "checked": 5,
+      "detail": "Source contracts and checked arithmetic only; no bytecode proof.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {},
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 23,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 5,
+            "offset": 259,
+            "sourceLine": "        requires a <= MAX_U64 - b"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 16,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 9,
+            "offset": 352,
+            "sourceLine": "        return a + b;"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 6,
+            "offset": 287,
+            "sourceLine": "        ensures result >= a"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 7,
+            "offset": 315,
+            "sourceLine": "        ensures result - a == b"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 7,
+            "offset": 315,
+            "sourceLine": "        ensures result - a == b"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        }
+      ],
+      "function": "add",
+      "status": "PROVED_SUBSET"
+    },
+    {
+      "checked": 6,
+      "detail": "Source contracts and checked arithmetic only; no bytecode proof.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {},
+          "kind": "assert",
+          "location": {
+            "column": 16,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 18,
+            "offset": 649,
+            "sourceLine": "        assert approved;"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 16,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 19,
+            "offset": 674,
+            "sourceLine": "        return balance - amount;"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 15,
+            "offset": 559,
+            "sourceLine": "        ensures result + amount == balance"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 15,
+            "offset": 559,
+            "sourceLine": "        ensures result + amount == balance"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 16,
+            "offset": 602,
+            "sourceLine": "        ensures balance - result <= limit"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 16,
+            "offset": 602,
+            "sourceLine": "        ensures balance - result <= limit"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        }
+      ],
+      "function": "withdraw",
+      "status": "PROVED_SUBSET"
+    },
+    {
+      "checked": 5,
+      "detail": "Source contracts and checked arithmetic only; no bytecode proof.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {},
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 28,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 22,
+            "offset": 783,
+            "sourceLine": "        requires minted <= MAX_U64 - supply"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 16,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 26,
+            "offset": 896,
+            "sourceLine": "        return supply + minted;"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 23,
+            "offset": 816,
+            "sourceLine": "        ensures result >= supply"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 24,
+            "offset": 849,
+            "sourceLine": "        ensures result - supply == minted"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 24,
+            "offset": 849,
+            "sourceLine": "        ensures result - supply == minted"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        }
+      ],
+      "function": "mint_supply",
+      "status": "PROVED_SUBSET"
+    },
+    {
+      "checked": 2,
+      "detail": "Source contracts and checked arithmetic only; no bytecode proof.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 29,
+            "offset": 1000,
+            "sourceLine": "        ensures result == (caller == owner)"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 29,
+            "offset": 1000,
+            "sourceLine": "        ensures result == (caller == owner)"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        }
+      ],
+      "function": "authorized",
+      "status": "PROVED_SUBSET"
+    },
+    {
+      "checked": 2,
+      "detail": "Source contracts and checked arithmetic only; no bytecode proof.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 37,
+            "offset": 1211,
+            "sourceLine": "        ensures result == (threshold > 0 && approvals >= threshold)"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 37,
+            "offset": 1211,
+            "sourceLine": "        ensures result == (threshold > 0 && approvals >= threshold)"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        }
+      ],
+      "function": "threshold_met",
+      "status": "PROVED_SUBSET"
+    },
+    {
+      "checked": 3,
+      "detail": "Source contracts and checked arithmetic only; no bytecode proof.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 45,
+            "offset": 1451,
+            "sourceLine": "        ensures result == ((current == 0 && next == 1) ||(current == 1 && next == 2))"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 45,
+            "offset": 1451,
+            "sourceLine": "        ensures result == ((current == 0 && next == 1) ||(current == 1 && next == 2))"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 45,
+            "offset": 1451,
+            "sourceLine": "        ensures result == ((current == 0 && next == 1) ||(current == 1 && next == 2))"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        }
+      ],
+      "function": "transition",
+      "status": "PROVED_SUBSET"
+    },
+    {
+      "checked": 18,
+      "detail": "Source contracts and checked arithmetic only; no bytecode proof.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {},
+          "kind": "invariant entry",
+          "location": {
+            "column": 23,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 60,
+            "offset": 1839,
+            "sourceLine": "            invariant total == i"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "invariant entry",
+          "location": {
+            "column": 23,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 61,
+            "offset": 1872,
+            "sourceLine": "            invariant total <= 5"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 21,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 63,
+            "offset": 1913,
+            "sourceLine": "            total = total + 1;"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "invariant preservation",
+          "location": {
+            "column": 23,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 60,
+            "offset": 1839,
+            "sourceLine": "            invariant total == i"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "invariant preservation",
+          "location": {
+            "column": 23,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 61,
+            "offset": 1872,
+            "sourceLine": "            invariant total <= 5"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 21,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 63,
+            "offset": 1913,
+            "sourceLine": "            total = total + 1;"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "invariant preservation",
+          "location": {
+            "column": 23,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 60,
+            "offset": 1839,
+            "sourceLine": "            invariant total == i"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "invariant preservation",
+          "location": {
+            "column": 23,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 61,
+            "offset": 1872,
+            "sourceLine": "            invariant total <= 5"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 21,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 63,
+            "offset": 1913,
+            "sourceLine": "            total = total + 1;"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "invariant preservation",
+          "location": {
+            "column": 23,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 60,
+            "offset": 1839,
+            "sourceLine": "            invariant total == i"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "invariant preservation",
+          "location": {
+            "column": 23,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 61,
+            "offset": 1872,
+            "sourceLine": "            invariant total <= 5"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 21,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 63,
+            "offset": 1913,
+            "sourceLine": "            total = total + 1;"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "invariant preservation",
+          "location": {
+            "column": 23,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 60,
+            "offset": 1839,
+            "sourceLine": "            invariant total == i"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "invariant preservation",
+          "location": {
+            "column": 23,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 61,
+            "offset": 1872,
+            "sourceLine": "            invariant total <= 5"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 21,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 63,
+            "offset": 1913,
+            "sourceLine": "            total = total + 1;"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "invariant preservation",
+          "location": {
+            "column": 23,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 60,
+            "offset": 1839,
+            "sourceLine": "            invariant total == i"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "invariant preservation",
+          "location": {
+            "column": 23,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 61,
+            "offset": 1872,
+            "sourceLine": "            invariant total <= 5"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 56,
+            "offset": 1745,
+            "sourceLine": "        ensures result == 5"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        }
+      ],
+      "function": "bounded_counter",
+      "status": "PROVED_SUBSET"
+    },
+    {
+      "checked": 3,
+      "detail": "Source contracts and checked arithmetic only; no bytecode proof.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {},
+          "kind": "division by zero",
+          "location": {
+            "column": 26,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 70,
+            "offset": 2067,
+            "sourceLine": "        return b == 0 || a / b <= a;"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 26,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 70,
+            "offset": 2067,
+            "sourceLine": "        return b == 0 || a / b <= a;"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 68,
+            "offset": 2029,
+            "sourceLine": "        ensures result"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        }
+      ],
+      "function": "safe_division",
+      "status": "PROVED_SUBSET"
+    },
+    {
+      "checked": 7,
+      "detail": "Source contracts and checked arithmetic only; no bytecode proof.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {},
+          "kind": "division by zero",
+          "location": {
+            "column": 16,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 77,
+            "offset": 2251,
+            "sourceLine": "        return a / b;"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "signed division overflow",
+          "location": {
+            "column": 16,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 77,
+            "offset": 2251,
+            "sourceLine": "        return a / b;"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 16,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 77,
+            "offset": 2251,
+            "sourceLine": "        return a / b;"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "division by zero",
+          "location": {
+            "column": 27,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 75,
+            "offset": 2224,
+            "sourceLine": "        ensures result == a / b"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "signed division overflow",
+          "location": {
+            "column": 27,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 75,
+            "offset": 2224,
+            "sourceLine": "        ensures result == a / b"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "arithmetic bounds",
+          "location": {
+            "column": 27,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 75,
+            "offset": 2224,
+            "sourceLine": "        ensures result == a / b"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 75,
+            "offset": 2214,
+            "sourceLine": "        ensures result == a / b"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        }
+      ],
+      "function": "signed_division",
+      "status": "PROVED_SUBSET"
+    },
+    {
+      "checked": 2,
+      "detail": "Source contracts and checked arithmetic only; no bytecode proof.",
+      "discarded": 0,
+      "findings": [
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 80,
+            "offset": 2324,
+            "sourceLine": "        ensures result >= a && result >= b"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        },
+        {
+          "counterexample": {},
+          "kind": "ensures",
+          "location": {
+            "column": 17,
+            "file": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+            "line": 80,
+            "offset": 2324,
+            "sourceLine": "        ensures result >= a && result >= b"
+          },
+          "message": "No counterexample under the declared requires clauses and checked execution semantics.",
+          "status": "PROVED"
+        }
+      ],
+      "function": "maximum",
+      "status": "PROVED_SUBSET"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "source-level pure-function subset",
+  "seed": null,
+  "selection": null,
+  "solver": {
+    "timeoutMs": 5000,
+    "version": "Z3 version 4.13.3 - 64 bit"
+  },
+  "sources": [
+    {
+      "path": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+      "sha256": "6e569b9649e6d7331d52477f7aeddc88d0e1da8c51b2d8b039a9edc1e1151804"
+    }
+  ],
+  "status": "PASSED_SUBSET",
+  "timestampUnixMs": 1798021973364,
+  "unselectedFunctions": [],
+  "wholeProgramVerified": false
+}

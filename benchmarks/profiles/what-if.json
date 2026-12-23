@@ -1,0 +1,7 @@
+{
+  "name": "User-defined 16 KiB capacity study; not a network feature",
+  "version": "2",
+  "status": "proposed",
+  "maxSerializedBytes": 16384,
+  "source": "Local hypothetical capacity assumption, not an accepted specification"
+}

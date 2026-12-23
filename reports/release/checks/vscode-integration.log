@@ -1,0 +1,17 @@
+Exit code:   SIGTRAP
+/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/node_modules/.pnpm/@vscode+test-electron@4.0.0/node_modules/@vscode/test-electron/out/runTest.js:125
+                reject(new TestRunFailedError(code ?? undefined, signal ?? undefined));
+                       ^
+
+TestRunFailedError: Test run terminated with signal SIGTRAP
+    at ChildProcess.onProcessClosed (/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/node_modules/.pnpm/@vscode+test-electron@4.0.0/node_modules/@vscode/test-electron/out/runTest.js:125:24)
+    at ChildProcess.emit (node:events:509:28)
+    at ChildProcess._handle.onexit (node:internal/child_process:295:12) {
+  code: undefined,
+  signal: 'SIGTRAP'
+}
+
+Node.js v24.16.0
+undefined
+/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/packages/vscode:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: xvfb-run -a node test/run.mjs

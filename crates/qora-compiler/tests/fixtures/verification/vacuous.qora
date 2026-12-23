@@ -1,0 +1,9 @@
+program VacuousProperties {
+    function inconsistent(a: u64) -> u64
+        requires a > 0
+        requires a == 0
+        ensures result > a
+    {
+        return a;
+    }
+}

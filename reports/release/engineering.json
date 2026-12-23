@@ -1,0 +1,274 @@
+{
+  "version": "0.1.0",
+  "status": "EXPERIMENTAL_WITH_VALIDATION_GAPS",
+  "generatedAt": "2026-12-23T12:11:24.395Z",
+  "researchDate": "2026-12-23",
+  "checks": [
+    {
+      "name": "app-ui",
+      "command": [
+        "node",
+        "C:/Users/User/AppData/Roaming/npm/node_modules/pnpm/bin/pnpm.cjs",
+        "apps:build"
+      ],
+      "status": "PASSED",
+      "exitCode": 0,
+      "signal": null,
+      "startedAt": "2026-12-23T12:09:59.988Z",
+      "finishedAt": "2026-12-23T12:10:16.498Z",
+      "elapsedMs": 16510,
+      "platform": "win32",
+      "log": "checks/app-ui.log"
+    },
+    {
+      "name": "network-host",
+      "command": [
+        "pnpm",
+        "test:network:host"
+      ],
+      "status": "PASSED",
+      "exitCode": 0,
+      "signal": null,
+      "startedAt": "2026-12-23T12:05:59.947Z",
+      "finishedAt": "2026-12-23T12:07:03.415Z",
+      "elapsedMs": 63468,
+      "platform": "linux",
+      "log": "checks/network-host.log"
+    },
+    {
+      "name": "pq-host",
+      "command": [
+        "pnpm",
+        "test:pq"
+      ],
+      "status": "PASSED",
+      "exitCode": 0,
+      "signal": null,
+      "startedAt": "2026-12-23T11:51:51.942Z",
+      "finishedAt": "2026-12-23T11:52:08.906Z",
+      "elapsedMs": 16964,
+      "platform": "linux",
+      "log": "checks/pq-host.log"
+    },
+    {
+      "name": "profiler-sdk",
+      "command": [
+        "node",
+        "scripts/test-profiler-sdk.mjs"
+      ],
+      "status": "FAILED",
+      "exitCode": 1,
+      "signal": null,
+      "startedAt": "2026-12-23T12:07:03.701Z",
+      "finishedAt": "2026-12-23T12:07:12.891Z",
+      "elapsedMs": 9190,
+      "platform": "linux",
+      "log": "checks/profiler-sdk.log"
+    },
+    {
+      "name": "reproducible-cli",
+      "command": [
+        "bash",
+        "scripts/release-build.sh"
+      ],
+      "status": "PASSED",
+      "exitCode": 0,
+      "signal": null,
+      "startedAt": "2026-12-23T11:46:13.124Z",
+      "finishedAt": "2026-12-23T11:46:23.057Z",
+      "elapsedMs": 9934,
+      "platform": "linux",
+      "log": "checks/reproducible-cli.log"
+    },
+    {
+      "name": "rust-clippy",
+      "command": [
+        "cargo",
+        "clippy",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--locked",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "status": "PASSED",
+      "exitCode": 0,
+      "signal": null,
+      "startedAt": "2026-12-23T11:29:35.489Z",
+      "finishedAt": "2026-12-23T11:30:17.760Z",
+      "elapsedMs": 42272,
+      "platform": "linux",
+      "log": "checks/rust-clippy.log"
+    },
+    {
+      "name": "rust-format",
+      "command": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "status": "PASSED",
+      "exitCode": 0,
+      "signal": null,
+      "startedAt": "2026-12-23T11:29:28.495Z",
+      "finishedAt": "2026-12-23T11:29:35.227Z",
+      "elapsedMs": 6733,
+      "platform": "linux",
+      "log": "checks/rust-format.log"
+    },
+    {
+      "name": "rust-workspace",
+      "command": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "status": "PASSED",
+      "exitCode": 0,
+      "signal": null,
+      "startedAt": "2026-12-23T11:30:18.338Z",
+      "finishedAt": "2026-12-23T11:33:29.016Z",
+      "elapsedMs": 190688,
+      "platform": "linux",
+      "log": "checks/rust-workspace.log"
+    },
+    {
+      "name": "sbf-core-build",
+      "command": [
+        "bash",
+        "scripts/build-programs.sh"
+      ],
+      "status": "FAILED",
+      "exitCode": 1,
+      "signal": null,
+      "startedAt": "2026-12-23T12:06:40.512Z",
+      "finishedAt": "2026-12-23T12:07:41.715Z",
+      "elapsedMs": 61203,
+      "platform": "linux",
+      "log": "checks/sbf-core-build.log"
+    },
+    {
+      "name": "sdk-build",
+      "command": [
+        "pnpm",
+        "build"
+      ],
+      "status": "PASSED",
+      "exitCode": 0,
+      "signal": null,
+      "startedAt": "2026-12-23T11:42:01.649Z",
+      "finishedAt": "2026-12-23T11:45:01.595Z",
+      "elapsedMs": 179948,
+      "platform": "linux",
+      "log": "checks/sdk-build.log"
+    },
+    {
+      "name": "sdk-tests",
+      "command": [
+        "pnpm",
+        "test"
+      ],
+      "status": "PASSED",
+      "exitCode": 0,
+      "signal": null,
+      "startedAt": "2026-12-23T11:51:02.597Z",
+      "finishedAt": "2026-12-23T11:51:51.855Z",
+      "elapsedMs": 49258,
+      "platform": "linux",
+      "log": "checks/sdk-tests.log"
+    },
+    {
+      "name": "sdk-types",
+      "command": [
+        "pnpm",
+        "check"
+      ],
+      "status": "PASSED",
+      "exitCode": 0,
+      "signal": null,
+      "startedAt": "2026-12-23T11:45:02.678Z",
+      "finishedAt": "2026-12-23T11:51:02.430Z",
+      "elapsedMs": 359753,
+      "platform": "linux",
+      "log": "checks/sdk-types.log"
+    },
+    {
+      "name": "vscode-integration",
+      "command": [
+        "pnpm",
+        "--filter",
+        "qora-vscode",
+        "exec",
+        "xvfb-run",
+        "-a",
+        "node",
+        "test/run.mjs"
+      ],
+      "status": "FAILED",
+      "exitCode": 1,
+      "signal": null,
+      "startedAt": "2026-12-23T12:07:33.062Z",
+      "finishedAt": "2026-12-23T12:07:49.396Z",
+      "elapsedMs": 16334,
+      "platform": "linux",
+      "log": "checks/vscode-integration.log"
+    }
+  ],
+  "rustTests": 50,
+  "browserTests": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 51519.861
+  },
+  "sdkTests": 15,
+  "pqHostTests": 21,
+  "networkHostTests": 6,
+  "artifacts": [
+    {
+      "path": "release/qora-0.1.0-linux-x86_64.tar.gz",
+      "bytes": 905005,
+      "sha256": "69e37bf5e0e8666f7112fa0a3bbbca1ab534ddaf090c83991a5cffe1082a5d5e",
+      "published": false
+    },
+    {
+      "path": "release/qora-vscode-0.1.0.vsix",
+      "bytes": 12299,
+      "sha256": "5fe36012a6168a24245302b5186cd3283b45627d37b6abf72cf530fac283f97d",
+      "published": false
+    },
+    {
+      "path": "packages/playground/public/compiler/qora_wasm_bg.wasm",
+      "bytes": 603996,
+      "sha256": "12b89ae9ec930ff9d2a087b8633b2c469079ad70ee5fb778a2c5f24fd8eee55e",
+      "published": false
+    }
+  ],
+  "reproducibility": {
+    "version": "0.1.0",
+    "scope": "native Linux x86_64 CLI, two independent target directories",
+    "reproducible": true,
+    "binarySha256": "4ca8d64766e0377a2c275c114e555a0ba4ebf837cf09ba5774a1ed2c83a9effc",
+    "archiveSha256": "69e37bf5e0e8666f7112fa0a3bbbca1ab534ddaf090c83991a5cffe1082a5d5e",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "cargoLockSha256": "cdf4a9fcd25902e18e31a0b82d374d62726a7cf49b3cedcda3ebc267635ac70d",
+    "timestamp": "2026-12-23T11:46:23.004762+00:00",
+    "published": false
+  },
+  "limitations": [
+    "The complete suite was attempted, but it is not all green. WSL timed out and its SBF cache filesystem subsequently became read-only. Four core examples built before voting failed. Remaining fresh VM/policy/application/optimizer suites did not run to completion.",
+    "VS Code integration initially reached formatting and exposed a test assumption about minimal editor edits. The test was corrected; the rerun terminated with SIGTRAP during the WSL filesystem failure. Full editor integration is not claimed as passed.",
+    "Profiler SDK rerun used the core CLI without experimental-pq and correctly returned UNSUPPORTED. A rerun with the feature-enabled compiler remains required; the WSL filesystem failure blocked rebuilding it.",
+    "Native Windows compilation downloaded dependencies but failed because the MSVC linker link.exe is not installed. Install Visual Studio C++ Build Tools and the Windows SDK, or use a working WSL environment.",
+    "The Next.js static export and three actual Chromium/WASM browser tests passed. Browser tests are bounded source interpretation, not SBF or Z3 verification. Transaction sizes are labeled estimates.",
+    "GitHub Actions workflows are configured but their hosted results are not claimed here. No package, Marketplace extension, GitHub release or website was published.",
+    "Historical Devnet, Edgenet, benchmark and correctness reports retain their actual earlier internal compiler versions. They are not fresh 0.1.0 network evidence.",
+    "Content scanning is a pattern-based review, not an exhaustive security audit. Public NIST known-answer vectors are conformance data; operational wallet keys and credentials remain excluded."
+  ]
+}

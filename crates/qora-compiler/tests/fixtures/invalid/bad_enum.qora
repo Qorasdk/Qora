@@ -1,0 +1,2 @@
+// expect: unknown enum variant
+program Invalid { enum E { A } function f() -> E { return E::B; } }

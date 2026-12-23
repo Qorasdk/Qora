@@ -1,0 +1,672 @@
+{
+  "compiler": "qora",
+  "constants": [
+    {
+      "name": "QoraModule_token",
+      "type": "u8",
+      "value": "1"
+    },
+    {
+      "name": "QoraModule_events",
+      "type": "u8",
+      "value": "1"
+    }
+  ],
+  "encoding": "fixed-width-little-endian",
+  "enums": [
+    {
+      "error": true,
+      "errorBase": 1024,
+      "name": "FaucetError",
+      "variants": [
+        "InvalidAmount",
+        "Cap",
+        "WrongOwner",
+        "SameAuthority"
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "discriminator": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "name": "initialize",
+      "opcode": 0,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": true,
+          "name": "authority",
+          "type": "Mut<Signer>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": true,
+          "name": "mint",
+          "type": "Mut<Signer>"
+        },
+        {
+          "constraints": {
+            "canonicalBump": true,
+            "initialize": true,
+            "owner": {
+              "kind": "programId"
+            },
+            "payer": "authority",
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "faucet"
+              },
+              {
+                "account": "mint",
+                "kind": "key"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "faucet",
+          "type": "Init<PDA<Faucet>>"
+        },
+        {
+          "constraints": {
+            "address": {
+              "kind": "argument",
+              "name": "token_id"
+            }
+          },
+          "executable": true,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "token",
+          "type": "Program"
+        },
+        {
+          "constraints": {
+            "systemProgram": true
+          },
+          "executable": true,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "system",
+          "type": "SystemProgram"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "token_id",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "decimals",
+          "type": "u8"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "cap",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "allowance",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "name": "claim",
+      "opcode": 1,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": true,
+          "name": "user",
+          "type": "Mut<Signer>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "mint",
+          "type": "Mut<Recipient>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "destination",
+          "type": "Mut<Recipient>"
+        },
+        {
+          "constraints": {
+            "canonicalBump": true,
+            "hasOne": [
+              {
+                "account": "mint",
+                "field": "mint"
+              }
+            ],
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "faucet"
+              },
+              {
+                "account": "mint",
+                "kind": "key"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "faucet",
+          "type": "Mut<PDA<Faucet>>"
+        },
+        {
+          "constraints": {
+            "canonicalBump": true,
+            "initialize": true,
+            "owner": {
+              "kind": "programId"
+            },
+            "payer": "user",
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "claim"
+              },
+              {
+                "account": "faucet",
+                "kind": "key"
+              },
+              {
+                "account": "user",
+                "kind": "key"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "receipt",
+          "type": "Init<PDA<Receipt>>"
+        },
+        {
+          "constraints": {
+            "address": {
+              "kind": "argument",
+              "name": "token_id"
+            }
+          },
+          "executable": true,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "token",
+          "type": "Program"
+        },
+        {
+          "constraints": {
+            "systemProgram": true
+          },
+          "executable": true,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "system",
+          "type": "SystemProgram"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "token_id",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "name": "rotate",
+      "opcode": 2,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": false,
+          "name": "authority",
+          "type": "Signer"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": false,
+          "name": "next",
+          "type": "Signer"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "mint",
+          "type": "Recipient"
+        },
+        {
+          "constraints": {
+            "canonicalBump": true,
+            "hasOne": [
+              {
+                "account": "authority",
+                "field": "authority"
+              },
+              {
+                "account": "mint",
+                "field": "mint"
+              }
+            ],
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true,
+            "seeds": [
+              {
+                "kind": "literal",
+                "type": "string",
+                "value": "faucet"
+              },
+              {
+                "account": "mint",
+                "kind": "key"
+              }
+            ]
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "faucet",
+          "type": "Mut<PDA<Faucet>>"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        3,
+        0,
+        0,
+        0
+      ],
+      "name": "create_destination",
+      "opcode": 3,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": true,
+          "name": "user",
+          "type": "Mut<Signer>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "mint",
+          "type": "Recipient"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "destination",
+          "type": "Mut<Recipient>"
+        },
+        {
+          "constraints": {
+            "address": {
+              "kind": "argument",
+              "name": "token_id"
+            }
+          },
+          "executable": true,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "token",
+          "type": "Program"
+        },
+        {
+          "constraints": {
+            "address": {
+              "kind": "argument",
+              "name": "associated_id"
+            }
+          },
+          "executable": true,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "associated",
+          "type": "Program"
+        },
+        {
+          "constraints": {
+            "systemProgram": true
+          },
+          "executable": true,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "system",
+          "type": "SystemProgram"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "token_id",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "associated_id",
+          "type": "Address"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        4,
+        0,
+        0,
+        0
+      ],
+      "name": "burn",
+      "opcode": 4,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": false,
+          "name": "user",
+          "type": "Signer"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "source",
+          "type": "Mut<Recipient>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "mint",
+          "type": "Mut<Recipient>"
+        },
+        {
+          "constraints": {
+            "address": {
+              "kind": "argument",
+              "name": "token_id"
+            }
+          },
+          "executable": true,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "token",
+          "type": "Program"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "token_id",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "decimals",
+          "type": "u8"
+        }
+      ]
+    }
+  ],
+  "program": "TokenFaucet",
+  "records": [
+    {
+      "discriminator": [
+        238,
+        10,
+        8,
+        190,
+        202,
+        36,
+        56,
+        22
+      ],
+      "fields": [
+        {
+          "name": "from",
+          "type": "Address"
+        },
+        {
+          "name": "to",
+          "type": "Address"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ],
+      "kind": "event",
+      "name": "TokenMovement",
+      "size": 72,
+      "space": 80,
+      "tag": "1601070120720403182"
+    },
+    {
+      "discriminator": [
+        221,
+        36,
+        2,
+        11,
+        116,
+        215,
+        66,
+        228
+      ],
+      "fields": [
+        {
+          "name": "authority",
+          "type": "Address"
+        },
+        {
+          "name": "mint",
+          "type": "Address"
+        },
+        {
+          "name": "issued",
+          "type": "u64"
+        },
+        {
+          "name": "cap",
+          "type": "u64"
+        },
+        {
+          "name": "allowance",
+          "type": "u64"
+        },
+        {
+          "name": "decimals",
+          "type": "u8"
+        }
+      ],
+      "kind": "account",
+      "name": "Faucet",
+      "size": 89,
+      "space": 97,
+      "tag": "16447945682511340765"
+    },
+    {
+      "discriminator": [
+        13,
+        111,
+        0,
+        74,
+        116,
+        99,
+        73,
+        19
+      ],
+      "fields": [
+        {
+          "name": "user",
+          "type": "Address"
+        },
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ],
+      "kind": "account",
+      "name": "Receipt",
+      "size": 40,
+      "space": 48,
+      "tag": "1389751311129407245"
+    }
+  ],
+  "runtimeErrors": [
+    {
+      "code": 1,
+      "name": "Arithmetic"
+    },
+    {
+      "code": 2,
+      "name": "IndexBounds"
+    },
+    {
+      "code": 3,
+      "name": "InvalidAccount"
+    },
+    {
+      "code": 4,
+      "name": "Constraint"
+    }
+  ],
+  "version": 2
+}

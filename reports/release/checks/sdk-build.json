@@ -1,0 +1,15 @@
+{
+  "name": "sdk-build",
+  "command": [
+    "pnpm",
+    "build"
+  ],
+  "status": "PASSED",
+  "exitCode": 0,
+  "signal": null,
+  "startedAt": "2026-12-23T11:42:01.649Z",
+  "finishedAt": "2026-12-23T11:45:01.595Z",
+  "elapsedMs": 179948,
+  "platform": "linux",
+  "log": "checks/sdk-build.log"
+}

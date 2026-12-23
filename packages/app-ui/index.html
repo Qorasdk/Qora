@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Qora example applications</title>
+<style>body{max-width:1000px;margin:32px auto;padding:20px;font:16px system-ui;background:#f6f8fc;color:#19233d}h1{font-size:28px}label{display:block;margin:12px 0}input,select,textarea,button{font:inherit;padding:8px;border:1px solid #aab5cd;border-radius:5px}input,textarea{box-sizing:border-box;width:100%}textarea{font-family:monospace;min-height:160px}button{cursor:pointer;margin:6px;background:#e0ebff}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:white;padding:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:650px){.grid{display:block}}details{padding:10px;background:white}</style>
+<h1>Qora example applications</h1><p>Build, derive, simulate and submit through generated typed clients. Use test tokens and a development cluster. Integers in JSON must be decimal strings. Wallets retain their signing keys.</p>
+<label>Application <select id="app"></select></label><p id="flow"></p>
+<div class="grid"><label>RPC endpoint<input id="rpc" value="http://localhost:8899"></label><label>Wallet chain<select id="chain"><option>solana:devnet</option><option>solana:testnet</option><option>solana:localnet</option></select></label></div>
+<label>Deployed program address<input id="program" placeholder="Program ID printed by solana program deploy"></label>
+<button id="connect">Discover and connect wallet</button><select id="wallets"></select><button id="use-wallet">Connect selected wallet</button><span id="connected"></span>
+<p>Connect additional authority wallets before operations requiring joint consent. The most recently connected wallet pays fees. Choose a chain matching your RPC.</p>
+<button id="new-account">Generate temporary new-account signer</button>
+<label>Instruction <select id="instruction"></select></label>
+<div class="grid"><label>Arguments (JSON)<textarea id="args"></textarea></label><label>Accounts (JSON addresses)<textarea id="accounts"></textarea></label></div>
+<button id="derive">Derive constrained accounts</button><button id="simulate">Build, request signatures and simulate</button><button id="submit">Submit simulated transaction</button>
+<details><summary>Associated token address</summary><label>Owner<input id="ata-owner"></label><label>Mint<input id="ata-mint"></label><label>Token program<input id="ata-program" value="TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"></label><button id="ata">Derive ATA</button></details>
+<details><summary>Read program state (nonce, epoch, balance, policy)</summary><label>Account type<select id="record"></select></label><label>Account address<input id="state-address"></label><button id="fetch">Fetch and decode state</button></details>
+<pre id="output" aria-live="polite"></pre><script type="module" src="/app.js"></script></html>

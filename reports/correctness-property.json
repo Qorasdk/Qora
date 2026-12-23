@@ -1,0 +1,112 @@
+{
+  "backendAndRuntimeVerified": false,
+  "compiledBytecodeVerified": false,
+  "compilerVersion": "0.2.0",
+  "elapsedMs": 23,
+  "functionsInModule": 10,
+  "functionsSelected": 10,
+  "limits": {
+    "executionSteps": 16384,
+    "liveSymbolicPaths": 128,
+    "loopIterations": 64
+  },
+  "mode": "property",
+  "requestedCases": 256,
+  "results": [
+    {
+      "checked": 137,
+      "detail": "Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.",
+      "discarded": 119,
+      "findings": [],
+      "function": "add",
+      "status": "TESTED_SUBSET"
+    },
+    {
+      "checked": 44,
+      "detail": "Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.",
+      "discarded": 212,
+      "findings": [],
+      "function": "withdraw",
+      "status": "TESTED_SUBSET"
+    },
+    {
+      "checked": 137,
+      "detail": "Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.",
+      "discarded": 119,
+      "findings": [],
+      "function": "mint_supply",
+      "status": "TESTED_SUBSET"
+    },
+    {
+      "checked": 256,
+      "detail": "Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.",
+      "discarded": 0,
+      "findings": [],
+      "function": "authorized",
+      "status": "TESTED_SUBSET"
+    },
+    {
+      "checked": 256,
+      "detail": "Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.",
+      "discarded": 0,
+      "findings": [],
+      "function": "threshold_met",
+      "status": "TESTED_SUBSET"
+    },
+    {
+      "checked": 256,
+      "detail": "Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.",
+      "discarded": 0,
+      "findings": [],
+      "function": "transition",
+      "status": "TESTED_SUBSET"
+    },
+    {
+      "checked": 256,
+      "detail": "Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.",
+      "discarded": 0,
+      "findings": [],
+      "function": "bounded_counter",
+      "status": "TESTED_SUBSET"
+    },
+    {
+      "checked": 256,
+      "detail": "Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.",
+      "discarded": 0,
+      "findings": [],
+      "function": "safe_division",
+      "status": "TESTED_SUBSET"
+    },
+    {
+      "checked": 243,
+      "detail": "Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.",
+      "discarded": 13,
+      "findings": [],
+      "function": "signed_division",
+      "status": "TESTED_SUBSET"
+    },
+    {
+      "checked": 256,
+      "detail": "Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.",
+      "discarded": 0,
+      "findings": [],
+      "function": "maximum",
+      "status": "TESTED_SUBSET"
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "source-level pure-function subset",
+  "seed": 42,
+  "selection": null,
+  "solver": null,
+  "sources": [
+    {
+      "path": "/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/examples/correctness/application-properties.qora",
+      "sha256": "6e569b9649e6d7331d52477f7aeddc88d0e1da8c51b2d8b039a9edc1e1151804"
+    }
+  ],
+  "status": "PASSED_SUBSET",
+  "timestampUnixMs": 1798021973438,
+  "unselectedFunctions": [],
+  "wholeProgramVerified": false
+}

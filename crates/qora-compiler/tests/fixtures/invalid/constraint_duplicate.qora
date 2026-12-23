@@ -1,0 +1,2 @@
+// expect: duplicate account constraint
+program Invalid { instruction f(a: Signer [rent_exempt, rent_exempt]) {} }

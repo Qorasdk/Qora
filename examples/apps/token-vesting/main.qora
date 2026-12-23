@@ -1,0 +1,62 @@
+program TokenVesting {
+    import "qora.token";
+    import "qora.clock";
+    import "qora.math";
+    import "qora.accounts";
+    account Schedule {
+        creator: Address,
+        beneficiary: Address,
+        mint: Address,
+        vault: Address,
+        total: u64,
+        claimed: u64,
+        start: u64,
+        cliff: u64,
+        end: u64,
+        nonce: u64,
+        decimals: u8
+    }
+    error VestingError {
+        Schedule,
+        Cliff,
+        Nothing,
+        Owner,
+        Incomplete
+    }
+    instruction initialize(creator: Mut<Signer>, source: Mut<Recipient>, mint: Recipient, vault: Mut<Signer>, schedule: Init<PDA<Schedule>>[payer: creator, seeds:["vesting", creator.key, nonce]], token: Program[address: token_id], system: SystemProgram, token_id: Address, beneficiary: Address, nonce: u64, total: u64, start: u64, cliff: u64, end: u64) {
+        require(total > 0 && end > start && cliff >= start && cliff <= end, VestingError::Schedule);
+        require(token::owner(source, token) == creator.key, VestingError::Owner);
+        let decimals: u8 = token::decimals(mint, token);
+        token::create_account(creator, vault, mint, schedule.key, token, system);
+        token::transfer(source, mint, vault, creator, token, total, decimals);
+        schedule.creator = creator.key;
+        schedule.beneficiary = beneficiary;
+        schedule.mint = mint.key;
+        schedule.vault = vault.key;
+        schedule.total = total;
+        schedule.claimed = 0;
+        schedule.start = start;
+        schedule.cliff = cliff;
+        schedule.end = end;
+        schedule.nonce = nonce;
+        schedule.decimals = decimals;
+    }
+    instruction claim(beneficiary: Signer, destination: Mut<Recipient>, mint: Recipient, vault: Mut<Recipient>, schedule: Mut<PDA<Schedule>>[seeds:["vesting", creator, nonce], has_one: beneficiary, has_one: mint, has_one: vault], token: Program[address: token_id], token_id: Address, creator: Address, nonce: u64) {
+        require(token::owner(destination, token) == beneficiary.key, VestingError::Owner);
+        let now: u64 = clock::slot();
+        require(now >= schedule.cliff, VestingError::Cliff);
+        let vested: u64 = math::mul_div(schedule.total, min(now, schedule.end) - schedule.start, schedule.end - schedule.start);
+        let amount: u64 = vested - schedule.claimed;
+        require(amount > 0, VestingError::Nothing);
+        schedule.claimed = vested;
+        token::transfer(vault, mint, destination, schedule, token, amount, schedule.decimals);
+    }
+    instruction close(creator: Mut<Signer>, destination: Mut<Recipient>, mint: Recipient, vault: Mut<Recipient>, schedule: Mut<PDA<Schedule>>[seeds:["vesting", creator.key, nonce], has_one: creator, has_one: mint, has_one: vault], token: Program[address: token_id], token_id: Address, nonce: u64) {
+        require(schedule.claimed == schedule.total, VestingError::Incomplete);
+        require(token::owner(destination, token) == creator.key, VestingError::Owner);
+        let remainder: u64 = token::amount(vault, token);
+        token::transfer(vault, mint, destination, schedule, token, remainder, schedule.decimals);
+        token::close(vault, creator, schedule, token);
+        accounts::close(schedule, creator);
+    }
+}

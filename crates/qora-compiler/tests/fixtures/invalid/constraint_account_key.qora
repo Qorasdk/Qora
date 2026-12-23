@@ -1,0 +1,2 @@
+// expect: account field `key` is reserved
+program Invalid { account State { key: Address } }

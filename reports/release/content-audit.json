@@ -1,0 +1,7 @@
+{
+  "status": "PASSED",
+  "scanned": 483,
+  "issues": [],
+  "scope": "git-visible source/evidence files; ignored wallets/caches are excluded",
+  "limitations": "Pattern/content checks, not an exhaustive secret detector. Official NIST test vectors are public conformance data; no operational wallet keys are allowed."
+}

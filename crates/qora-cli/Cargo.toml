@@ -1,0 +1,22 @@
+[package]
+name = "qora-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "qora"
+path = "src/main.rs"
+
+[dependencies]
+qora-pq = { path = "../qora-pq" }
+qora-compiler = { path = "../qora-compiler" }
+sha2 = "0.10.9"
+serde_json = "1.0"
+
+[features]
+experimental-pq = ["qora-pq/experimental-pq"]
+
+[lints]
+workspace = true

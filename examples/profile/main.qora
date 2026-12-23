@@ -1,0 +1,26 @@
+program UserProfileRegistry {
+    account UserProfile {
+        authority: Address,
+        display_name: Bytes<32>,
+        age: u8,
+        bump: u8
+    }
+    event ProfileUpdated {
+        authority: Address,
+        age: u8
+    }
+    instruction register(authority: Mut<Signer>, profile: Init<PDA<UserProfile>>[payer: authority, seeds:["profile", authority.key], bump: bump], system: SystemProgram, name: Bytes<32>, age: u8, bump: u8) {
+        profile.authority = authority.key;
+        profile.display_name = name;
+        profile.age = age;
+        profile.bump = pda_bump(profile);
+    }
+    instruction update(authority: Signer, profile: Mut<PDA<UserProfile>>[seeds:["profile", owner], bump: bump, has_one: authority], owner: Address, name: Bytes<32>, age: u8, bump: u8) {
+        profile.display_name = name;
+        profile.age = age;
+        emit ProfileUpdated {
+            authority: authority.key,
+            age: age
+        };
+    }
+}

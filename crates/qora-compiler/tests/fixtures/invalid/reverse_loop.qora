@@ -1,0 +1,2 @@
+// expect: loop end
+program Invalid { function f() { for i in 2..1 {} } }

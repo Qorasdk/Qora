@@ -1,0 +1,2 @@
+// expect: unknown type
+program Invalid { struct S { x: Nope } }

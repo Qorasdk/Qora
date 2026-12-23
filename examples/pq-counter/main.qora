@@ -1,0 +1,27 @@
+program PqCompatibleCounter {
+    import "std/pq.qora";
+    account Counter {
+        authority: Address,
+        value: u64,
+        nonce: u64
+    }
+    event Incremented {
+        value: u64,
+        nonce: u64
+    }
+    instruction initialize(authority: Mut<Signer>, counter: Init<Counter>[payer: authority], system: SystemProgram) {
+        counter.authority = authority.key;
+        counter.value = 0;
+        counter.nonce = 0;
+    }
+    // Signer is algorithm-neutral. A supported v2 transaction can supply it.
+    instruction increment(authority: Signer, counter: Mut<Account<Counter>>[has_one: authority], amount: u64, expected_nonce: u64) {
+        require(counter.nonce == expected_nonce, AuthorityError::Replay);
+        counter.value = counter.value + amount;
+        counter.nonce = counter.nonce + 1;
+        emit Incremented {
+            value: counter.value,
+            nonce: counter.nonce
+        };
+    }
+}

@@ -1,0 +1,2 @@
+// expect: duplicate declaration
+program Invalid { function f(x: u64, x: u64) {} }

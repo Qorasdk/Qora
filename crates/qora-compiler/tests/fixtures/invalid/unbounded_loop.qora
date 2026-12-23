@@ -1,0 +1,2 @@
+// expect: expected
+program Invalid { function f() { while (true) {} } }

@@ -1,0 +1,2 @@
+// expect: undefined variable
+program Invalid { function f() -> u64 { if (true) { let x: u64 = 1; } return x; } }

@@ -1,0 +1,2 @@
+// expect: arguments
+program P { instruction f() { let s: u64 = slot(1); } }

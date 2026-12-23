@@ -1,0 +1,10 @@
+{
+  "name": "Experimental Edgenet v2; requires a fresh RPC probe",
+  "version": "2",
+  "status": "experimental",
+  "experimental": true,
+  "maxSerializedBytes": 8192,
+  "requestedScheme": "ml-dsa-44",
+  "expectedGenesis": "wnK3YuJPu95kQmNkCsSNZVphQBANPDxqXVrwBQndFWk",
+  "source": "https://edgenet.solana.com/info.json"
+}

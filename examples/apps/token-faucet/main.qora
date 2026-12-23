@@ -1,0 +1,56 @@
+program TokenFaucet {
+    import "qora.token";
+    import "qora.events";
+    account Faucet {
+        authority: Address,
+        mint: Address,
+        issued: u64,
+        cap: u64,
+        allowance: u64,
+        decimals: u8
+    }
+    account Receipt {
+        user: Address,
+        amount: u64
+    }
+    error FaucetError {
+        InvalidAmount,
+        Cap,
+        WrongOwner,
+        SameAuthority
+    }
+    instruction initialize(authority: Mut<Signer>, mint: Mut<Signer>, faucet: Init<PDA<Faucet>>[payer: authority, seeds:["faucet", mint.key]], token: Program[address: token_id], system: SystemProgram, token_id: Address, decimals: u8, cap: u64, allowance: u64) {
+        require(cap > 0 && allowance > 0 && allowance <= cap, FaucetError::InvalidAmount);
+        token::create_mint(authority, mint, faucet.key, decimals, token, system);
+        faucet.authority = authority.key;
+        faucet.mint = mint.key;
+        faucet.issued = 0;
+        faucet.cap = cap;
+        faucet.allowance = allowance;
+        faucet.decimals = decimals;
+    }
+    instruction claim(user: Mut<Signer>, mint: Mut<Recipient>, destination: Mut<Recipient>, faucet: Mut<PDA<Faucet>>[seeds:["faucet", mint.key], has_one: mint], receipt: Init<PDA<Receipt>>[payer: user, seeds:["claim", faucet.key, user.key]], token: Program[address: token_id], system: SystemProgram, token_id: Address, amount: u64) {
+        require(amount > 0 && amount <= faucet.allowance, FaucetError::InvalidAmount);
+        require(faucet.issued + amount <= faucet.cap, FaucetError::Cap);
+        require(token::owner(destination, token) == user.key, FaucetError::WrongOwner);
+        token::mint_to(mint, destination, faucet, token, amount, faucet.decimals);
+        faucet.issued = faucet.issued + amount;
+        receipt.user = user.key;
+        receipt.amount = amount;
+        emit TokenMovement {
+            from: faucet.key,
+            to: destination.key,
+            amount: amount
+        };
+    }
+    instruction rotate(authority: Signer, next: Signer, mint: Recipient, faucet: Mut<PDA<Faucet>>[seeds:["faucet", mint.key], has_one: authority, has_one: mint]) {
+        require(authority.key != next.key, FaucetError::SameAuthority);
+        faucet.authority = next.key;
+    }
+    instruction create_destination(user: Mut<Signer>, mint: Recipient, destination: Mut<Recipient>, token: Program[address: token_id], associated: Program[address: associated_id], system: SystemProgram, token_id: Address, associated_id: Address) {
+        token::create_ata(user, destination, user, mint, token, associated, system);
+    }
+    instruction burn(user: Signer, source: Mut<Recipient>, mint: Mut<Recipient>, token: Program[address: token_id], token_id: Address, amount: u64, decimals: u8) {
+        token::burn(source, mint, user, token, amount, decimals);
+    }
+}

@@ -1,0 +1,18 @@
+
+> qora-workspace@0.1.0 test:network:host /mnt/c/Users/User/Downloads/Telegram Desktop/Qora
+> node --test scripts/network/network.test.mjs scripts/network/rpc-proxy.test.mjs scripts/network/upload.test.mjs
+
+✔ identity gate refuses mainnet and unexpected genesis before transaction methods (1077.275659ms)
+✔ wallets are fresh, isolated, persistent and cannot adopt an existing wallet (285.190489ms)
+✔ RPC transport rejects insecure remote endpoints (3.3589ms)
+✔ verify checks the actual loader owner, programdata bytes and executable flag (10.1977ms)
+✔ pacing forwards unchanged signed requests and responses in order (500.9441ms)
+✔ resumable upload refuses a wrong owner, authority or buffer allocation (350.808486ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60451.811335

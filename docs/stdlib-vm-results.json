@@ -1,0 +1,821 @@
+{
+  "researchDate": "2026-12-22",
+  "runtime": "LiteSVM 1.6.5",
+  "transactions": "Solana Kit 8.7.0 v0; native Ed25519 signatures",
+  "nativePqVerification": "UNSUPPORTED: LiteSVM binding does not accept native ML-DSA typed transactions",
+  "passed": 76,
+  "valid": 41,
+  "rejected": 35,
+  "artifacts": {
+    "token-faucet": {
+      "bytes": 143280,
+      "file": "program.so",
+      "sha256": "c0665af85a9f49cec1ea3457a527d15bf9555b3989017321d61a4bd20193a0f5",
+      "buildTimeMs": 7401,
+      "sourceSha256": "33a11211aa32ac9e8460885a84f1851db79ce3a98edb770a6db6fab238094cda",
+      "idlSha256": "6066ba62f12a915892294d54659f2827f3e2ccb79db12d1bd65e823ab6b731a0"
+    },
+    "token-escrow": {
+      "bytes": 141544,
+      "file": "program.so",
+      "sha256": "5c80a4ca81529f85af6435cd280920135c041199303adcec6349e95ea929029a",
+      "buildTimeMs": 4239,
+      "sourceSha256": "cf1efb89457e5d3d073e284b2819920e5559ffd2eab7149ff2970b95d8d901d7",
+      "idlSha256": "a22b78820d72422052e20c37f94c17891847eb7015e44e6ffa9fe19c894ee307"
+    },
+    "multisig-treasury": {
+      "bytes": 108408,
+      "file": "program.so",
+      "sha256": "4b67e86ac0d133aa8c491e11c03605585269286f113a243643bdbf13345bf19a",
+      "buildTimeMs": 6282,
+      "sourceSha256": "abda3cf86cab27083f8e2f0add83584d0118cede7b7b14768ece46946a2c5483",
+      "idlSha256": "bb89d78904e042eaed49505639c647d30117acfdab6054fcb165f084c315bd0e"
+    },
+    "token-vesting": {
+      "bytes": 145992,
+      "file": "program.so",
+      "sha256": "1e5f64ed7f2f1a9fc55db4bba88d8de75da1618702d402d99822829521a4dcfe",
+      "buildTimeMs": 3489,
+      "sourceSha256": "1fa9b587dab9837dd15779801c79b1a7755153d3eb0da22b7ef6bf22374c2bd4",
+      "idlSha256": "5e477d202bc380c166c84dcef95d64939acbade9815b247c2847f0e95ce9b688"
+    },
+    "test-amm": {
+      "bytes": 163712,
+      "file": "program.so",
+      "sha256": "33158b50e7b86a606d7740cf5ff76d2396ef43da5207104d67fb36f6246b28a6",
+      "buildTimeMs": 7644,
+      "sourceSha256": "1b38a45a7d23ef8ce70a6285929270c1c739a83324e70814eb9214f9563acd46",
+      "idlSha256": "03f954e3cff97a4d9d3cf8333307e17f465c590c4e2f863db3c0cd10284820d1"
+    },
+    "pq-launchpad": {
+      "bytes": 154464,
+      "file": "program.so",
+      "sha256": "dd71e5556c8ca4052f4770ecaa917981e769e2d495f3eb3e220b81bd7b55baaf",
+      "buildTimeMs": 4577,
+      "sourceSha256": "722b007540f3fc5ddab24674f9ab7ddd6dd5d3241623d4f023617726699968f5",
+      "idlSha256": "6e759c96de5d91880f4f555062dd72c64dcddb1677b83260a23e811944c6bdc5"
+    }
+  },
+  "cases": [
+    {
+      "project": "token-faucet",
+      "label": "initialize",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 19164,
+      "transactionBytes": 517,
+      "elapsedMs": 13.493700999999419,
+      "error": null
+    },
+    {
+      "project": "token-faucet",
+      "label": "duplicate initialization",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 3662,
+      "transactionBytes": 517,
+      "elapsedMs": 0.8165999999982887,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, AccountAlreadyInitialized), meta: TransactionMetadata { signature: 2aH3oRpj7iAi3kgdiscLS8LRRz7xNKapGNxhnUMD5DVWhkpqWExfUppdGjtcEN3gLCnFRAABRgnbLQKfda7hAnNG, logs: [\"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc invoke [1]\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc consumed 3662 of 200000 compute units\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc failed: instruction requires an uninitialized account\"], inner_instructions: [[]], compute_units_consumed: 3662, return_data: TransactionReturnData { program_id: 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc, data: [] }, fee: 15000, loaded_accounts_data_size: 244530 } })"
+    },
+    {
+      "project": "token-faucet",
+      "label": "create ATA",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 25924,
+      "transactionBytes": 501,
+      "elapsedMs": 1.524600000004284,
+      "error": null
+    },
+    {
+      "project": "token-faucet",
+      "label": "claim",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 17575,
+      "transactionBytes": 510,
+      "elapsedMs": 0.9733999999953085,
+      "error": null
+    },
+    {
+      "project": "token-faucet",
+      "label": "create ATA",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 21424,
+      "transactionBytes": 501,
+      "elapsedMs": 1.1344000000026426,
+      "error": null
+    },
+    {
+      "project": "token-faucet",
+      "label": "claim",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 22075,
+      "transactionBytes": 510,
+      "elapsedMs": 2.053299999999581,
+      "error": null
+    },
+    {
+      "project": "token-faucet",
+      "label": "duplicate claim",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 6837,
+      "transactionBytes": 510,
+      "elapsedMs": 0.6035999999949127,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, AccountAlreadyInitialized), meta: TransactionMetadata { signature: 58NwKfcrqrbf4Z5QvnuYX5skFZbEEtzv2qXDPLxqDJRJkUC9BusNnRH2W1HDWuUA4HH3VtXAihzbcdEyegAXQg1n, logs: [\"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc invoke [1]\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc consumed 6837 of 200000 compute units\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc failed: instruction requires an uninitialized account\"], inner_instructions: [[]], compute_units_consumed: 6837, return_data: TransactionReturnData { program_id: 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc, data: [] }, fee: 10000, loaded_accounts_data_size: 244871 } })"
+    },
+    {
+      "project": "token-faucet",
+      "label": "initialize",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 22164,
+      "transactionBytes": 517,
+      "elapsedMs": 1.17779999999766,
+      "error": null
+    },
+    {
+      "project": "token-faucet",
+      "label": "duplicate initialization",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 6662,
+      "transactionBytes": 517,
+      "elapsedMs": 0.9723000000012689,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, AccountAlreadyInitialized), meta: TransactionMetadata { signature: 49EZgieUrUcytUVGYasDf3E2S3Aek8sMLFYgLBZgHxWwu1sh2YdFB8DCcEPoP9TNGKPwnkmumDCYx4iU9fTJT3kf, logs: [\"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc invoke [1]\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc consumed 6662 of 200000 compute units\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc failed: instruction requires an uninitialized account\"], inner_instructions: [[]], compute_units_consumed: 6662, return_data: TransactionReturnData { program_id: 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc, data: [] }, fee: 15000, loaded_accounts_data_size: 244530 } })"
+    },
+    {
+      "project": "token-faucet",
+      "label": "create ATA",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 21424,
+      "transactionBytes": 501,
+      "elapsedMs": 1.403599999997823,
+      "error": null
+    },
+    {
+      "project": "token-faucet",
+      "label": "claim",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 20575,
+      "transactionBytes": 510,
+      "elapsedMs": 1.0731999999989057,
+      "error": null
+    },
+    {
+      "project": "token-faucet",
+      "label": "create ATA",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 30424,
+      "transactionBytes": 501,
+      "elapsedMs": 1.1985999999960768,
+      "error": null
+    },
+    {
+      "project": "token-faucet",
+      "label": "claim",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 23575,
+      "transactionBytes": 510,
+      "elapsedMs": 1.0129999999990105,
+      "error": null
+    },
+    {
+      "project": "token-faucet",
+      "label": "duplicate claim",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 9837,
+      "transactionBytes": 510,
+      "elapsedMs": 0.643499999998312,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, AccountAlreadyInitialized), meta: TransactionMetadata { signature: 5GxRgKWmCyVn5kHxScNiWg7CfwcFHdM6H21bTXmgqU5mRNQGfFSE8fdQGSSZfRJYMyEV79evM6THUhTjY74dJ8QM, logs: [\"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc invoke [1]\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc consumed 9837 of 200000 compute units\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc failed: instruction requires an uninitialized account\"], inner_instructions: [[]], compute_units_consumed: 9837, return_data: TransactionReturnData { program_id: 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc, data: [] }, fee: 10000, loaded_accounts_data_size: 244871 } })"
+    },
+    {
+      "project": "token-faucet",
+      "label": "missing signer",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 1175,
+      "transactionBytes": 371,
+      "elapsedMs": 0.4029000000009546,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, MissingRequiredSignature), meta: TransactionMetadata { signature: 5uNVMng73or7SLo9NQENdE8u65yRkE9Zb55whpPJhsU5wKB3emfdXtyzAdmmabrCR4Ty3p1KyHWUV2UVyrjUfYjA, logs: [\"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc invoke [1]\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc consumed 1175 of 200000 compute units\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc failed: missing required signature for instruction\"], inner_instructions: [[]], compute_units_consumed: 1175, return_data: TransactionReturnData { program_id: 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc, data: [] }, fee: 10000, loaded_accounts_data_size: 143988 } })"
+    },
+    {
+      "project": "token-faucet",
+      "label": "wrong authority",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 3789,
+      "transactionBytes": 435,
+      "elapsedMs": 1.0250000000014552,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(4)), meta: TransactionMetadata { signature: 3nyP4EvAwLG4F4oK9UAEfh7XdLpEZAa4QnD2ibH5ALaEBzS48ywJvFXxgKaKVp6K7FqWzgDQRFbsCbbV3EzFJ1ou, logs: [\"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc invoke [1]\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc consumed 3789 of 200000 compute units\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc failed: custom program error: 0x4\"], inner_instructions: [[]], compute_units_consumed: 3789, return_data: TransactionReturnData { program_id: 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc, data: [] }, fee: 15000, loaded_accounts_data_size: 143988 } })"
+    },
+    {
+      "project": "token-faucet",
+      "label": "readonly state",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 1209,
+      "transactionBytes": 435,
+      "elapsedMs": 0.8715999999985797,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, InvalidAccountData), meta: TransactionMetadata { signature: vqfTekq8Mf6pqqJcU5SkkQ4BG7ZwTrvZxU733cvLhv1hu6JRGFGnkfBkr5dF6CT7D5tcVMpF5kTiH6NHkHsfkYf, logs: [\"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc invoke [1]\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc consumed 1209 of 200000 compute units\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc failed: invalid account data for instruction\"], inner_instructions: [[]], compute_units_consumed: 1209, return_data: TransactionReturnData { program_id: 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc, data: [] }, fee: 15000, loaded_accounts_data_size: 143988 } })"
+    },
+    {
+      "project": "token-faucet",
+      "label": "incorrect PDA",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 2989,
+      "transactionBytes": 435,
+      "elapsedMs": 0.7033000000010361,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, InvalidSeeds), meta: TransactionMetadata { signature: 65PAB4GafJb9cvZuDa3vZ3RzgHyFKgLrqJ1n8pBjeZ38DsnQJVd3yGCY8mB9hXFXh2o4MFHZJ3QGee7dudkeqdZA, logs: [\"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc invoke [1]\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc consumed 2989 of 200000 compute units\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc failed: Provided seeds do not result in a valid address\"], inner_instructions: [[]], compute_units_consumed: 2989, return_data: TransactionReturnData { program_id: 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc, data: [] }, fee: 15000, loaded_accounts_data_size: 143891 } })"
+    },
+    {
+      "project": "token-faucet",
+      "label": "invalid state owner",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 3256,
+      "transactionBytes": 435,
+      "elapsedMs": 0.6834000000017113,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, IncorrectProgramId), meta: TransactionMetadata { signature: 3WgS3TEuWTrPcnzBA2X4cSmtD5rb4zeTkEYzZxMjBCRJvnmt33juF3iBUDLYRgSBUPTe4CZmtWmtRWsR9vdFrnii, logs: [\"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc invoke [1]\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc consumed 3256 of 200000 compute units\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc failed: incorrect program id for instruction\"], inner_instructions: [[]], compute_units_consumed: 3256, return_data: TransactionReturnData { program_id: 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc, data: [] }, fee: 15000, loaded_accounts_data_size: 143988 } })"
+    },
+    {
+      "project": "token-faucet",
+      "label": "rotate with consent",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 3885,
+      "transactionBytes": 435,
+      "elapsedMs": 10.701900000000023,
+      "error": null
+    },
+    {
+      "project": "token-faucet",
+      "label": "burn",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 4063,
+      "transactionBytes": 412,
+      "elapsedMs": 0.7347999999983585,
+      "error": null
+    },
+    {
+      "project": "token-faucet",
+      "label": "burn wrong authority",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 3928,
+      "transactionBytes": 412,
+      "elapsedMs": 0.7618000000002212,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(4)), meta: TransactionMetadata { signature: 3RJpc2sgt3fSGGa5CemSVX2SgyaNXmbipvh9S8nd7MjhyKZXUCrgFLd39VioF2kxEp22rfFB1m4ehnW3TUz7SkL2, logs: [\"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc invoke [1]\", \"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]\", \"Program log: Error: owner does not match\", \"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 250 of 196322 compute units\", \"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA failed: custom program error: 0x4\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc consumed 3928 of 200000 compute units\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc failed: custom program error: 0x4\"], inner_instructions: [[InnerInstruction { instruction: CompiledInstruction { program_id_index: 5, accounts: [3, 2, 1], data: [15, 1, 0, 0, 0, 0, 0, 0, 0, 6] }, stack_height: 2 }]], compute_units_consumed: 3928, return_data: TransactionReturnData { program_id: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA, data: [] }, fee: 10000, loaded_accounts_data_size: 244513 } })"
+    },
+    {
+      "project": "token-faucet",
+      "label": "invalid token owner",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 1659,
+      "transactionBytes": 412,
+      "elapsedMs": 0.6018999999942025,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, IllegalOwner), meta: TransactionMetadata { signature: 4EVUd82HG9tsa9zmS3yvWtgZ6VX84GJ6Z2aaxKaq4f5YjB6fRbWW3pvxyEFAgthqJcFWAbM4jpRMYaEg5FTfYmym, logs: [\"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc invoke [1]\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc consumed 1659 of 200000 compute units\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc failed: Provided owner is not allowed\"], inner_instructions: [[]], compute_units_consumed: 1659, return_data: TransactionReturnData { program_id: 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc, data: [] }, fee: 10000, loaded_accounts_data_size: 244513 } })"
+    },
+    {
+      "project": "token-faucet",
+      "label": "wrong token program",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 1349,
+      "transactionBytes": 412,
+      "elapsedMs": 0.5573000000003958,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(4)), meta: TransactionMetadata { signature: 2nU5UWA4GJakPYSgQKkPk9NHxWoqjh7UhtGfaA9ACm93EbdiZ13kSc88j8okXWFnBM2Z8twenEzv2MrRujiotscP, logs: [\"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc invoke [1]\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc consumed 1349 of 200000 compute units\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc failed: custom program error: 0x4\"], inner_instructions: [[]], compute_units_consumed: 1349, return_data: TransactionReturnData { program_id: 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc, data: [] }, fee: 10000, loaded_accounts_data_size: 760137 } })"
+    },
+    {
+      "project": "token-faucet",
+      "label": "wrong decimals",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 3914,
+      "transactionBytes": 412,
+      "elapsedMs": 0.8250999999945634,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(18)), meta: TransactionMetadata { signature: 4Y9LJxkShu2pamyvKJv9w5GFmyfkPGPAd4BBFynZgDUkDypq4d3dNYTwQeJcqpXPNH6YkhCKbxxgsx93ZdTMLtia, logs: [\"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc invoke [1]\", \"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA invoke [2]\", \"Program log: Error: decimals different from the Mint decimals\", \"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA consumed 236 of 196322 compute units\", \"Program TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA failed: custom program error: 0x12\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc consumed 3914 of 200000 compute units\", \"Program 8hRK2aM53uyw1f4FwV14q35oxdfJwhDCNb17zPjV3fVc failed: custom program error: 0x12\"], inner_instructions: [[InnerInstruction { instruction: CompiledInstruction { program_id_index: 5, accounts: [3, 2, 1], data: [15, 1, 0, 0, 0, 0, 0, 0, 0, 9] }, stack_height: 2 }]], compute_units_consumed: 3914, return_data: TransactionReturnData { program_id: TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA, data: [] }, fee: 10000, loaded_accounts_data_size: 244513 } })"
+    },
+    {
+      "project": "token-faucet",
+      "label": "create ATA",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 16838,
+      "transactionBytes": 501,
+      "elapsedMs": 0.6076000000030035,
+      "error": null
+    },
+    {
+      "project": "token-escrow",
+      "label": "offer",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 25030,
+      "transactionBytes": 623,
+      "elapsedMs": 1.4997000000003027,
+      "error": null
+    },
+    {
+      "project": "token-escrow",
+      "label": "stale quote",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 5700,
+      "transactionBytes": 625,
+      "elapsedMs": 0.6177999999999884,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1026)), meta: TransactionMetadata { signature: 2h4uReV83zbpsMaLc9MucWgJ3tEFj7o7NC4TB7oJHzhDCLbzFFFD3eDFP8TqNcgHiFTZGp8HQ9GgxTLAp7ohhwc2, logs: [\"Program GUXrTErtnRKcEQxVV2DNhKZHSqFTVtcX5XQaKgJeiS61 invoke [1]\", \"Program GUXrTErtnRKcEQxVV2DNhKZHSqFTVtcX5XQaKgJeiS61 consumed 5700 of 200000 compute units\", \"Program GUXrTErtnRKcEQxVV2DNhKZHSqFTVtcX5XQaKgJeiS61 failed: custom program error: 0x402\"], inner_instructions: [[]], compute_units_consumed: 5700, return_data: TransactionReturnData { program_id: GUXrTErtnRKcEQxVV2DNhKZHSqFTVtcX5XQaKgJeiS61, data: [] }, fee: 10000, loaded_accounts_data_size: 243900 } })"
+    },
+    {
+      "project": "token-escrow",
+      "label": "wrong destination owner",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 8051,
+      "transactionBytes": 625,
+      "elapsedMs": 0.7165999999997439,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(4)), meta: TransactionMetadata { signature: 2ZGi4uWPSZKQ3pg91W3D8WnMGGSFZFHMeZ7Sxu4VDw2dzi8n7D3E5iBcTPxH7bAKpLBWEUXHCenUGHj1rGx5bqYH, logs: [\"Program GUXrTErtnRKcEQxVV2DNhKZHSqFTVtcX5XQaKgJeiS61 invoke [1]\", \"Program GUXrTErtnRKcEQxVV2DNhKZHSqFTVtcX5XQaKgJeiS61 consumed 8051 of 200000 compute units\", \"Program GUXrTErtnRKcEQxVV2DNhKZHSqFTVtcX5XQaKgJeiS61 failed: custom program error: 0x4\"], inner_instructions: [[]], compute_units_consumed: 8051, return_data: TransactionReturnData { program_id: GUXrTErtnRKcEQxVV2DNhKZHSqFTVtcX5XQaKgJeiS61, data: [] }, fee: 10000, loaded_accounts_data_size: 243900 } })"
+    },
+    {
+      "project": "token-escrow",
+      "label": "take",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 16694,
+      "transactionBytes": 625,
+      "elapsedMs": 1.2183999999979278,
+      "error": null
+    },
+    {
+      "project": "token-escrow",
+      "label": "second offer",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 31030,
+      "transactionBytes": 623,
+      "elapsedMs": 4.5044009999983246,
+      "error": null
+    },
+    {
+      "project": "token-escrow",
+      "label": "cancel",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 17478,
+      "transactionBytes": 477,
+      "elapsedMs": 0.7210000000050059,
+      "error": null
+    },
+    {
+      "project": "multisig-treasury",
+      "label": "initialize",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 11001,
+      "transactionBytes": 435,
+      "elapsedMs": 0.924299999998766,
+      "error": null
+    },
+    {
+      "project": "multisig-treasury",
+      "label": "deposit",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 3518,
+      "transactionBytes": 346,
+      "elapsedMs": 0.5002999999996973,
+      "error": null
+    },
+    {
+      "project": "multisig-treasury",
+      "label": "propose",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 16609,
+      "transactionBytes": 419,
+      "elapsedMs": 0.799299999998766,
+      "error": null
+    },
+    {
+      "project": "multisig-treasury",
+      "label": "below threshold",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 9306,
+      "transactionBytes": 379,
+      "elapsedMs": 0.5328000000008615,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1028)), meta: TransactionMetadata { signature: 4P19gCZ1pA51RfE5RGDa2Uvz8PqJbfSbSBj4bGbUbnBug9D3B9Bxi13BChGHxYevaw32nJvXiiDsVpxiw9b5JhUZ, logs: [\"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH invoke [1]\", \"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH consumed 9306 of 200000 compute units\", \"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH failed: custom program error: 0x404\"], inner_instructions: [[]], compute_units_consumed: 9306, return_data: TransactionReturnData { program_id: 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH, data: [] }, fee: 10000, loaded_accounts_data_size: 109190 } })"
+    },
+    {
+      "project": "multisig-treasury",
+      "label": "duplicate approval",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 9083,
+      "transactionBytes": 346,
+      "elapsedMs": 1.0283999999955995,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1026)), meta: TransactionMetadata { signature: 5oVbhVqa4BX5ss66wdWvAKMBu37kk9VtPqF6BMsDNCCR7tD7cMELKjVH31TnHm17u1henHPdSkb1r1vLfnhwnXAZ, logs: [\"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH invoke [1]\", \"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH consumed 9083 of 200000 compute units\", \"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH failed: custom program error: 0x402\"], inner_instructions: [[]], compute_units_consumed: 9083, return_data: TransactionReturnData { program_id: 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH, data: [] }, fee: 10000, loaded_accounts_data_size: 109126 } })"
+    },
+    {
+      "project": "multisig-treasury",
+      "label": "nonmember",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 9078,
+      "transactionBytes": 346,
+      "elapsedMs": 0.5774999999994179,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1025)), meta: TransactionMetadata { signature: 3oM3WS4r7SLLriGfHEYPrSqve5FJLWJ6xhEZdVvRzaCNy1RmKGddUbBV6UAC3uCJVdbGLKFu8Wx1aa3vgii6XYnL, logs: [\"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH invoke [1]\", \"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH consumed 9078 of 200000 compute units\", \"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH failed: custom program error: 0x401\"], inner_instructions: [[]], compute_units_consumed: 9078, return_data: TransactionReturnData { program_id: 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH, data: [] }, fee: 10000, loaded_accounts_data_size: 109126 } })"
+    },
+    {
+      "project": "multisig-treasury",
+      "label": "approve",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 9150,
+      "transactionBytes": 346,
+      "elapsedMs": 0.6675999999933993,
+      "error": null
+    },
+    {
+      "project": "multisig-treasury",
+      "label": "wrong recipient",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 9321,
+      "transactionBytes": 379,
+      "elapsedMs": 1.4156000000002678,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1032)), meta: TransactionMetadata { signature: 3hYxDMBKQ9SK3vY9ZRMdaQCZapCBxf8qvd6nd85u8GeUWuyyb9xP6LZfaQxvmDsLDwbdAHHVHbCcZcVE3ATdxmVa, logs: [\"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH invoke [1]\", \"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH consumed 9321 of 200000 compute units\", \"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH failed: custom program error: 0x408\"], inner_instructions: [[]], compute_units_consumed: 9321, return_data: TransactionReturnData { program_id: 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH, data: [] }, fee: 10000, loaded_accounts_data_size: 109190 } })"
+    },
+    {
+      "project": "multisig-treasury",
+      "label": "execute",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 9935,
+      "transactionBytes": 379,
+      "elapsedMs": 0.6442999999999302,
+      "error": null
+    },
+    {
+      "project": "multisig-treasury",
+      "label": "replay",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 9236,
+      "transactionBytes": 379,
+      "elapsedMs": 1.16990000000078,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1031)), meta: TransactionMetadata { signature: 4pUsuhq5Bsq2HoaZiQ3p18iyMrUP8KZdWhRuUnj4LjjjoaRbcajakpdiRz139jxsDymsdL8YP4ZXh7EdsxYRXbuZ, logs: [\"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH invoke [1]\", \"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH consumed 9236 of 200000 compute units\", \"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH failed: custom program error: 0x407\"], inner_instructions: [[]], compute_units_consumed: 9236, return_data: TransactionReturnData { program_id: 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH, data: [] }, fee: 10000, loaded_accounts_data_size: 109190 } })"
+    },
+    {
+      "project": "multisig-treasury",
+      "label": "close",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 9124,
+      "transactionBytes": 282,
+      "elapsedMs": 3.1134000000020023,
+      "error": null
+    },
+    {
+      "project": "multisig-treasury",
+      "label": "nonce survives closure",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 16342,
+      "transactionBytes": 419,
+      "elapsedMs": 0.9210999999995693,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1030)), meta: TransactionMetadata { signature: 4ZuBJFrtCZY2zoCau3NKQBS3ZW9qXoAuyvh8QbrHWESDvbuBzpjGfFjFFGbkqnrHzinvpVftfBnJEoeJZCUUzzSe, logs: [\"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH invoke [1]\", \"Program 11111111111111111111111111111111 invoke [2]\", \"Program 11111111111111111111111111111111 success\", \"Program 11111111111111111111111111111111 invoke [2]\", \"Program 11111111111111111111111111111111 success\", \"Program 11111111111111111111111111111111 invoke [2]\", \"Program 11111111111111111111111111111111 success\", \"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH consumed 16342 of 200000 compute units\", \"Program 44pHXbM4KuHAHkTERFrxQahGHy6tUW5kd9EkZx5CQFxH failed: custom program error: 0x406\"], inner_instructions: [[InnerInstruction { instruction: CompiledInstruction { program_id_index: 4, accounts: [1, 3], data: [2, 0, 0, 0, 60, 55, 10, 0, 0, 0, 0, 0] }, stack_height: 2 }, InnerInstruction { instruction: CompiledInstruction { program_id_index: 4, accounts: [3], data: [8, 0, 0, 0, 132, 0, 0, 0, 0, 0, 0, 0] }, stack_height: 2 }, InnerInstruction { instruction: CompiledInstruction { program_id_index: 4, accounts: [3], data: [1, 0, 0, 0, 45, 141, 68, 186, 224, 247, 78, 10, 220, 26, 56, 70, 218, 13, 164, 90, 165, 214, 187, 16, 168, 198, 150, 73, 183, 218, 57, 245, 194, 198, 249, 6] }, stack_height: 2 }]], compute_units_consumed: 16342, return_data: TransactionReturnData { program_id: 11111111111111111111111111111111, data: [] }, fee: 10000, loaded_accounts_data_size: 109015 } })"
+    },
+    {
+      "project": "token-vesting",
+      "label": "initialize",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 27757,
+      "transactionBytes": 638,
+      "elapsedMs": 1.0978000000031898,
+      "error": null
+    },
+    {
+      "project": "token-vesting",
+      "label": "before cliff",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 8172,
+      "transactionBytes": 509,
+      "elapsedMs": 0.6599999999962165,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1025)), meta: TransactionMetadata { signature: 3syJdG1URfWFmah7nP1XpEmSvifsAr99xiffraddEJfZW5k6yXqiV38whcgDXSpA6j2LSLXzc6qMDfnMqsSJag1y, logs: [\"Program 756iq4Koi37QiHxKDhDTDfTtwzkHDT4H5SHmCgyFBCpj invoke [1]\", \"Program 756iq4Koi37QiHxKDhDTDfTtwzkHDT4H5SHmCgyFBCpj consumed 8172 of 200000 compute units\", \"Program 756iq4Koi37QiHxKDhDTDfTtwzkHDT4H5SHmCgyFBCpj failed: custom program error: 0x401\"], inner_instructions: [[]], compute_units_consumed: 8172, return_data: TransactionReturnData { program_id: 756iq4Koi37QiHxKDhDTDfTtwzkHDT4H5SHmCgyFBCpj, data: [] }, fee: 10000, loaded_accounts_data_size: 247703 } })"
+    },
+    {
+      "project": "token-vesting",
+      "label": "half vested",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 11866,
+      "transactionBytes": 509,
+      "elapsedMs": 0.6993000000002212,
+      "error": null
+    },
+    {
+      "project": "token-vesting",
+      "label": "repeat claim",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 8360,
+      "transactionBytes": 509,
+      "elapsedMs": 0.6134999999994761,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1026)), meta: TransactionMetadata { signature: 3TTFZs4ntPkKcKDJoxe8dbraC4PPuofnf4b4mnB6kZiCWo6rTa7q2Dhf8PEo6oND9jEg8EN779xvsyyuYniMgbxG, logs: [\"Program 756iq4Koi37QiHxKDhDTDfTtwzkHDT4H5SHmCgyFBCpj invoke [1]\", \"Program 756iq4Koi37QiHxKDhDTDfTtwzkHDT4H5SHmCgyFBCpj consumed 8360 of 200000 compute units\", \"Program 756iq4Koi37QiHxKDhDTDfTtwzkHDT4H5SHmCgyFBCpj failed: custom program error: 0x402\"], inner_instructions: [[]], compute_units_consumed: 8360, return_data: TransactionReturnData { program_id: 756iq4Koi37QiHxKDhDTDfTtwzkHDT4H5SHmCgyFBCpj, data: [] }, fee: 10000, loaded_accounts_data_size: 247703 } })"
+    },
+    {
+      "project": "token-vesting",
+      "label": "wrong beneficiary",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 7602,
+      "transactionBytes": 509,
+      "elapsedMs": 0.6294999999954598,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(4)), meta: TransactionMetadata { signature: 5wD9sMePa2Wt2JDL3f5AZehW79pEr5JcwwuGNs6SSvd9v2V4e9gC8g7NxJ83dVFYsFSAkm6zbB8vM3VWyAbRVK5u, logs: [\"Program 756iq4Koi37QiHxKDhDTDfTtwzkHDT4H5SHmCgyFBCpj invoke [1]\", \"Program 756iq4Koi37QiHxKDhDTDfTtwzkHDT4H5SHmCgyFBCpj consumed 7602 of 200000 compute units\", \"Program 756iq4Koi37QiHxKDhDTDfTtwzkHDT4H5SHmCgyFBCpj failed: custom program error: 0x4\"], inner_instructions: [[]], compute_units_consumed: 7602, return_data: TransactionReturnData { program_id: 756iq4Koi37QiHxKDhDTDfTtwzkHDT4H5SHmCgyFBCpj, data: [] }, fee: 10000, loaded_accounts_data_size: 247703 } })"
+    },
+    {
+      "project": "token-vesting",
+      "label": "fully vested",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 11866,
+      "transactionBytes": 509,
+      "elapsedMs": 0.8263000000006286,
+      "error": null
+    },
+    {
+      "project": "token-vesting",
+      "label": "close",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 14532,
+      "transactionBytes": 477,
+      "elapsedMs": 0.8222999999998137,
+      "error": null
+    },
+    {
+      "project": "test-amm",
+      "label": "initialize",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 37783,
+      "transactionBytes": 760,
+      "elapsedMs": 1.6298999999999069,
+      "error": null
+    },
+    {
+      "project": "token-faucet",
+      "label": "create ATA",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 25924,
+      "transactionBytes": 501,
+      "elapsedMs": 1.0046000000002095,
+      "error": null
+    },
+    {
+      "project": "test-amm",
+      "label": "slippage rejects deposit",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 13709,
+      "transactionBytes": 658,
+      "elapsedMs": 0.8557000000000698,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1026)), meta: TransactionMetadata { signature: 4DBVLjM5q4iwRwC6UHtH1NfwSeNasqoyT1SijwihunjqUZjxDjMPEZxXtqdCwNM3kV3FDdJ2FTr2GJAuknqxmRjU, logs: [\"Program A6xPDzjirq8d2oW6uhZGAuFjqSA5uH8ajtjFrCNTRB9d invoke [1]\", \"Program A6xPDzjirq8d2oW6uhZGAuFjqSA5uH8ajtjFrCNTRB9d consumed 13709 of 200000 compute units\", \"Program A6xPDzjirq8d2oW6uhZGAuFjqSA5uH8ajtjFrCNTRB9d failed: custom program error: 0x402\"], inner_instructions: [[]], compute_units_consumed: 13709, return_data: TransactionReturnData { program_id: A6xPDzjirq8d2oW6uhZGAuFjqSA5uH8ajtjFrCNTRB9d, data: [] }, fee: 10000, loaded_accounts_data_size: 266387 } })"
+    },
+    {
+      "project": "test-amm",
+      "label": "initial liquidity",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 23486,
+      "transactionBytes": 658,
+      "elapsedMs": 1.2073999999993248,
+      "error": null
+    },
+    {
+      "project": "test-amm",
+      "label": "proportional liquidity",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 18549,
+      "transactionBytes": 658,
+      "elapsedMs": 1.8705009999976028,
+      "error": null
+    },
+    {
+      "project": "test-amm",
+      "label": "swap slippage",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 7121,
+      "transactionBytes": 584,
+      "elapsedMs": 1.9120000000039,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1026)), meta: TransactionMetadata { signature: 2uxa2mp9jt7NzHNNFaVytVWdiokpFZHxrERpCo7MRhq4tBUCzEuTCEV1gFKd41jHLPLB62mnLTJvu78V2Kv7WAtg, logs: [\"Program A6xPDzjirq8d2oW6uhZGAuFjqSA5uH8ajtjFrCNTRB9d invoke [1]\", \"Program A6xPDzjirq8d2oW6uhZGAuFjqSA5uH8ajtjFrCNTRB9d consumed 7121 of 200000 compute units\", \"Program A6xPDzjirq8d2oW6uhZGAuFjqSA5uH8ajtjFrCNTRB9d failed: custom program error: 0x402\"], inner_instructions: [[]], compute_units_consumed: 7121, return_data: TransactionReturnData { program_id: A6xPDzjirq8d2oW6uhZGAuFjqSA5uH8ajtjFrCNTRB9d, data: [] }, fee: 10000, loaded_accounts_data_size: 266012 } })"
+    },
+    {
+      "project": "test-amm",
+      "label": "arithmetic overflow",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 6928,
+      "transactionBytes": 584,
+      "elapsedMs": 0.9929999999949359,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1)), meta: TransactionMetadata { signature: 3Jco94Kn8dC5kgzm16nbj1kN8JEwcLLEik7GC4m7E1fSd4YruYUnQNF1617cmDeh6D87fJiv3iBwKKDfGLYHiyPd, logs: [\"Program A6xPDzjirq8d2oW6uhZGAuFjqSA5uH8ajtjFrCNTRB9d invoke [1]\", \"Program A6xPDzjirq8d2oW6uhZGAuFjqSA5uH8ajtjFrCNTRB9d consumed 6928 of 200000 compute units\", \"Program A6xPDzjirq8d2oW6uhZGAuFjqSA5uH8ajtjFrCNTRB9d failed: custom program error: 0x1\"], inner_instructions: [[]], compute_units_consumed: 6928, return_data: TransactionReturnData { program_id: A6xPDzjirq8d2oW6uhZGAuFjqSA5uH8ajtjFrCNTRB9d, data: [] }, fee: 10000, loaded_accounts_data_size: 266012 } })"
+    },
+    {
+      "project": "test-amm",
+      "label": "wrong vault",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 5371,
+      "transactionBytes": 584,
+      "elapsedMs": 1.1259999999965657,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(4)), meta: TransactionMetadata { signature: 5y7uLAx6jpKgZ7tttKGtBASc7QA5Z1oXvJzUou76whiXpvx7FnS4ruEsUrZJdoRS1VUFq54MSx9g1Hx4JYa83No8, logs: [\"Program A6xPDzjirq8d2oW6uhZGAuFjqSA5uH8ajtjFrCNTRB9d invoke [1]\", \"Program A6xPDzjirq8d2oW6uhZGAuFjqSA5uH8ajtjFrCNTRB9d consumed 5371 of 200000 compute units\", \"Program A6xPDzjirq8d2oW6uhZGAuFjqSA5uH8ajtjFrCNTRB9d failed: custom program error: 0x4\"], inner_instructions: [[]], compute_units_consumed: 5371, return_data: TransactionReturnData { program_id: A6xPDzjirq8d2oW6uhZGAuFjqSA5uH8ajtjFrCNTRB9d, data: [] }, fee: 10000, loaded_accounts_data_size: 266012 } })"
+    },
+    {
+      "project": "test-amm",
+      "label": "swap A for B",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 14063,
+      "transactionBytes": 584,
+      "elapsedMs": 1.0650000000023283,
+      "error": null
+    },
+    {
+      "project": "test-amm",
+      "label": "swap B for A",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 14064,
+      "transactionBytes": 584,
+      "elapsedMs": 0.8822000000000116,
+      "error": null
+    },
+    {
+      "project": "test-amm",
+      "label": "withdraw LP",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 18063,
+      "transactionBytes": 658,
+      "elapsedMs": 1.0318999999944936,
+      "error": null
+    },
+    {
+      "project": "pq-launchpad",
+      "label": "initialize",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 21487,
+      "transactionBytes": 615,
+      "elapsedMs": 1.258800000003248,
+      "error": null
+    },
+    {
+      "project": "pq-launchpad",
+      "label": "create ATA",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 33359,
+      "transactionBytes": 501,
+      "elapsedMs": 2.207399999999325,
+      "error": null
+    },
+    {
+      "project": "pq-launchpad",
+      "label": "mint",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 9127,
+      "transactionBytes": 452,
+      "elapsedMs": 0.7846999999965192,
+      "error": null
+    },
+    {
+      "project": "pq-launchpad",
+      "label": "replay",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 4491,
+      "transactionBytes": 452,
+      "elapsedMs": 0.7701000000015483,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1031)), meta: TransactionMetadata { signature: ETGjMoNxXaDmaDmSdcFLrkQvE5FLFMKjw24G4zcor9WZF9Ebqvk7GdjUy2mZBPUXpfVyoU5pZwmqFSfCNDhU4xg, logs: [\"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC invoke [1]\", \"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC consumed 4491 of 200000 compute units\", \"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC failed: custom program error: 0x407\"], inner_instructions: [[]], compute_units_consumed: 4491, return_data: TransactionReturnData { program_id: 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC, data: [] }, fee: 10000, loaded_accounts_data_size: 771634 } })"
+    },
+    {
+      "project": "pq-launchpad",
+      "label": "cap",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 4504,
+      "transactionBytes": 452,
+      "elapsedMs": 2.597200000003795,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1036)), meta: TransactionMetadata { signature: shgHPUZmFfnw7U5GQhr9RjEBLmn6mLGfkKZwFyfnKHSS7wHtu4fVsnBaBwWGByBGmsLcUYFZk6GmHHiWixKqz2B, logs: [\"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC invoke [1]\", \"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC consumed 4504 of 200000 compute units\", \"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC failed: custom program error: 0x40c\"], inner_instructions: [[]], compute_units_consumed: 4504, return_data: TransactionReturnData { program_id: 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC, data: [] }, fee: 10000, loaded_accounts_data_size: 771634 } })"
+    },
+    {
+      "project": "pq-launchpad",
+      "label": "unsupported extension",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 5186,
+      "transactionBytes": 452,
+      "elapsedMs": 0.7484999999942374,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(5)), meta: TransactionMetadata { signature: gkzsFRc9mvcBnXZy3QNd7LJyWTE3S9WXks4WESKU6dArzdY1oh1AXP484WFSvPKTCseNXJiRybidMPhG1V7MLyh, logs: [\"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC invoke [1]\", \"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC consumed 5186 of 200000 compute units\", \"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC failed: custom program error: 0x5\"], inner_instructions: [[]], compute_units_consumed: 5186, return_data: TransactionReturnData { program_id: 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC, data: [] }, fee: 10000, loaded_accounts_data_size: 771754 } })"
+    },
+    {
+      "project": "pq-launchpad",
+      "label": "missing new consent",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 1207,
+      "transactionBytes": 379,
+      "elapsedMs": 0.5905999999959022,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, MissingRequiredSignature), meta: TransactionMetadata { signature: 64qXAan8WBtdPE98mvwm7JrSk13N9qUtuGkDMpCFCeoR6M7TzJiURGCsKKDbgc3oN8KSTLTNcZLVzSZVXML4sjQA, logs: [\"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC invoke [1]\", \"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC consumed 1207 of 200000 compute units\", \"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC failed: missing required signature for instruction\"], inner_instructions: [[]], compute_units_consumed: 1207, return_data: TransactionReturnData { program_id: 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC, data: [] }, fee: 10000, loaded_accounts_data_size: 155319 } })"
+    },
+    {
+      "project": "pq-launchpad",
+      "label": "rotate consent",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 4273,
+      "transactionBytes": 443,
+      "elapsedMs": 0.8349000000016531,
+      "error": null
+    },
+    {
+      "project": "pq-launchpad",
+      "label": "old authority rejected",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 4438,
+      "transactionBytes": 452,
+      "elapsedMs": 0.5120999999999185,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(4)), meta: TransactionMetadata { signature: 3npMGpQ8TNGpJzSQs5Pzvt1aZq36pDTkGVsER2g7JBBk9ve1e9FmBFMj2H18UUABB39AhbiEc4bx7pfyRnWz4SU6, logs: [\"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC invoke [1]\", \"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC consumed 4438 of 200000 compute units\", \"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC failed: custom program error: 0x4\"], inner_instructions: [[]], compute_units_consumed: 4438, return_data: TransactionReturnData { program_id: 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC, data: [] }, fee: 10000, loaded_accounts_data_size: 771634 } })"
+    },
+    {
+      "project": "pq-launchpad",
+      "label": "propose recovery",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 4778,
+      "transactionBytes": 540,
+      "elapsedMs": 0.8871999999973923,
+      "error": null
+    },
+    {
+      "project": "pq-launchpad",
+      "label": "timelock",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 4136,
+      "transactionBytes": 346,
+      "elapsedMs": 0.6710000000020955,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1033)), meta: TransactionMetadata { signature: 5wfumQEAfMsFsW5wgwzRhKaMpBMCKhLGNQGspyPRWUcjMq6XTki7tGZZN9dKonTB4rWtjJkik1V9HQYMkt6rjBWF, logs: [\"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC invoke [1]\", \"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC consumed 4136 of 200000 compute units\", \"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC failed: custom program error: 0x409\"], inner_instructions: [[]], compute_units_consumed: 4136, return_data: TransactionReturnData { program_id: 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC, data: [] }, fee: 10000, loaded_accounts_data_size: 155255 } })"
+    },
+    {
+      "project": "pq-launchpad",
+      "label": "recover",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 4244,
+      "transactionBytes": 346,
+      "elapsedMs": 1.8356999999959953,
+      "error": null
+    },
+    {
+      "project": "pq-launchpad",
+      "label": "release consent",
+      "expectedSuccess": true,
+      "success": true,
+      "computeUnits": 7946,
+      "transactionBytes": 508,
+      "elapsedMs": 0.9731000000028871,
+      "error": null
+    },
+    {
+      "project": "pq-launchpad",
+      "label": "released mint rejected",
+      "expectedSuccess": false,
+      "success": false,
+      "computeUnits": 4489,
+      "transactionBytes": 452,
+      "elapsedMs": 0.7076000000015483,
+      "error": "FailedTransactionMetadata(FailedTransactionMetadata { err: InstructionError(0, Custom(1040)), meta: TransactionMetadata { signature: 5p6nb5YXnLjVc7eB1p2rXXbSroi1PzGwMHQ5cTB2kypVEif56arkVC1KFV3CQH6bXcRoxAjt3yAXTRuYHteKUdWs, logs: [\"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC invoke [1]\", \"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC consumed 4489 of 200000 compute units\", \"Program 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC failed: custom program error: 0x410\"], inner_instructions: [[]], compute_units_consumed: 4489, return_data: TransactionReturnData { program_id: 9qW7GvZtt2zoBEScQ9zoSxLwSdbB71FmQqBuekqKT3FC, data: [] }, fee: 10000, loaded_accounts_data_size: 771634 } })"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+// expect: not every path
+program Invalid { function f() -> u64 { if (true) { return 1; } } }

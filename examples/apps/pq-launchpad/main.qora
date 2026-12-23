@@ -1,0 +1,87 @@
+program PqTokenLaunchpad {
+    import "qora.token2022";
+    import "qora.pqc";
+    import "qora.recovery";
+    import "qora.clock";
+    account Launch {
+        authority: Address,
+        mint: Address,
+        cap: u64,
+        issued: u64,
+        decimals: u8,
+        epoch: u64,
+        guardians: RecoveryKeySet,
+        candidate: Address,
+        ready_slot: u64,
+        pending: bool,
+        released: bool
+    }
+    error LaunchError {
+        Cap,
+        Owner,
+        Pending,
+        Candidate,
+        Released
+    }
+    instruction initialize(authority: Mut<Signer>, mint: Mut<Signer>, launch: Init<PDA<Launch>>[payer: authority, seeds:["launch", mint.key]], token: Program[address: token_id], system: SystemProgram, token_id: Address, cap: u64, decimals: u8, guardians: RecoveryKeySet) {
+        require(cap > 0 && recovery_valid(guardians) && guardians.threshold == 2, AuthorityError::InvalidPolicy);
+        token2022::create_mint(authority, mint, launch.key, decimals, token, system);
+        launch.authority = authority.key;
+        launch.mint = mint.key;
+        launch.cap = cap;
+        launch.issued = 0;
+        launch.decimals = decimals;
+        launch.epoch = 0;
+        launch.guardians = guardians;
+        launch.candidate = authority.key;
+        launch.ready_slot = 0;
+        launch.pending = false;
+        launch.released = false;
+    }
+    instruction mint_tokens(authority: Signer, mint: Mut<Recipient>, destination: Mut<Recipient>, launch: Mut<PDA<Launch>>[seeds:["launch", mint.key], has_one: authority, has_one: mint], token: Program[address: token_id], token_id: Address, expected_epoch: u64, amount: u64) {
+        require(! launch.released, LaunchError::Released);
+        require(expected_epoch == launch.epoch, AuthorityError::Replay);
+        require(amount > 0 && launch.issued + amount <= launch.cap, LaunchError::Cap);
+        token2022::mint_to(mint, destination, launch, token, amount, launch.decimals);
+        launch.issued = launch.issued + amount;
+        launch.epoch = launch.epoch + 1;
+    }
+    instruction rotate(authority: Signer, next: Signer, mint: Recipient, launch: Mut<PDA<Launch>>[seeds:["launch", mint.key], has_one: authority, has_one: mint], expected_epoch: u64) {
+        require(expected_epoch == launch.epoch, AuthorityError::Replay);
+        launch.authority = next.key;
+        launch.epoch = launch.epoch + 1;
+        launch.pending = false;
+    }
+    instruction propose_recovery(first: Signer, second: Signer, candidate: Signer, mint: Recipient, launch: Mut<PDA<Launch>>[seeds:["launch", mint.key], has_one: mint], expected_epoch: u64) {
+        require(expected_epoch == launch.epoch, AuthorityError::Replay);
+        require(! launch.pending, LaunchError::Pending);
+        require(recovery_member(launch.guardians, first.key) && recovery_member(launch.guardians, second.key), AuthorityError::Unauthorized);
+        launch.candidate = candidate.key;
+        launch.ready_slot = clock::slot() + launch.guardians.delay_slots;
+        launch.pending = true;
+        launch.epoch = launch.epoch + 1;
+    }
+    instruction recover(candidate: Signer, mint: Recipient, launch: Mut<PDA<Launch>>[seeds:["launch", mint.key], has_one: mint], expected_epoch: u64) {
+        require(expected_epoch == launch.epoch, AuthorityError::Replay);
+        require(launch.pending && candidate.key == launch.candidate, LaunchError::Candidate);
+        require(clock::slot() >= launch.ready_slot, AuthorityError::Timelock);
+        launch.authority = candidate.key;
+        launch.pending = false;
+        launch.epoch = launch.epoch + 1;
+    }
+    instruction cancel_recovery(authority: Signer, mint: Recipient, launch: Mut<PDA<Launch>>[seeds:["launch", mint.key], has_one: authority, has_one: mint], expected_epoch: u64) {
+        require(expected_epoch == launch.epoch, AuthorityError::Replay);
+        launch.pending = false;
+        launch.epoch = launch.epoch + 1;
+    }
+    instruction release_mint(authority: Signer, next: Signer, mint: Mut<Recipient>, launch: Mut<PDA<Launch>>[seeds:["launch", mint.key], has_one: authority, has_one: mint], token: Program[address: token_id], token_id: Address, expected_epoch: u64) {
+        require(! launch.released && expected_epoch == launch.epoch, LaunchError::Released);
+        token2022::set_mint_authority(mint, launch, next, token);
+        launch.released = true;
+        launch.epoch = launch.epoch + 1;
+        launch.pending = false;
+    }
+    instruction create_destination(user: Mut<Signer>, mint: Recipient, destination: Mut<Recipient>, token: Program[address: token_id], associated: Program[address: associated_id], system: SystemProgram, token_id: Address, associated_id: Address) {
+        token2022::create_ata(user, destination, user, mint, token, associated, system);
+    }
+}

@@ -1,0 +1,2 @@
+// expect: capabilities
+program Invalid { struct S { signer: Signer } }

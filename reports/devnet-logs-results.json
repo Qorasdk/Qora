@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "network": "devnet",
+  "scope": "live-network",
+  "startedAt": "2026-12-23T06:25:00.862Z",
+  "endpoint": "https://api.devnet.solana.com",
+  "wallet": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+  "identity": {
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "nodeVersion": {
+      "feature-set": 1114245175,
+      "solana-core": "4.5.0"
+    },
+    "checkedAt": "2026-12-23T06:25:01.780Z",
+    "evidence": "trusted RPC genesis comparison"
+  },
+  "funding": {
+    "airdrop": {
+      "network": "devnet",
+      "address": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+      "timestamp": "2026-12-23T04:56:29.295Z",
+      "requestedLamports": 2000000000,
+      "result": {
+        "http": 410,
+        "retryAfter": null,
+        "body": {
+          "jsonrpc": "2.0",
+          "error": {
+            "code": 410,
+            "message": "The RPC faucet is closed on this cluster. Request test SOL at https://faucet.solana.com"
+          },
+          "id": 1
+        }
+      }
+    },
+    "finalBalanceLamports": 17345221200
+  },
+  "deployments": [],
+  "tests": [],
+  "transactions": [
+    {
+      "label": "requested logs",
+      "signature": "rpiSxZdiu9gg1PtszRjomSXgyPNe11gcjcGTZVf3usF9fromTNZiyPpF8nEmxtGXpZuecR9aJjenrFbCpdyFXs5",
+      "explorer": "https://explorer.solana.com/tx/rpiSxZdiu9gg1PtszRjomSXgyPNe11gcjcGTZVf3usF9fromTNZiyPpF8nEmxtGXpZuecR9aJjenrFbCpdyFXs5?cluster=devnet",
+      "timestamp": "2026-12-23T06:25:05.291Z",
+      "confirmationStatus": "finalized",
+      "slot": 536133015,
+      "computeUnits": 1627,
+      "serializedBytes": 311,
+      "feeLamports": 10000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        17345436200,
+        99546800,
+        453200,
+        422300
+      ],
+      "postBalances": [
+        17345426200,
+        99546800,
+        453200,
+        422300
+      ],
+      "accountKeys": [
+        "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+        "CHGzDYzHktYR1hSh1UVHUJB8D2NQUEWewX9ymsbZ1xqi",
+        "4iYGGweu8BNxhFsVirYEGi2vaJyvftFPFXzkB5CjFepx",
+        "FsndfXSb3ER66nVEMwUiHKykjBvDkHSHcHHAAJQAV55X"
+      ],
+      "logs": [
+        "Program FsndfXSb3ER66nVEMwUiHKykjBvDkHSHcHHAAJQAV55X invoke [1]",
+        "Program data: tOrDPqM0C5UFAAAAAAAAAA==",
+        "Program FsndfXSb3ER66nVEMwUiHKykjBvDkHSHcHHAAJQAV55X consumed 1627 of 200000 compute units",
+        "Program FsndfXSb3ER66nVEMwUiHKykjBvDkHSHcHHAAJQAV55X success"
+      ]
+    }
+  ],
+  "limitations": [],
+  "status": "PASSED",
+  "capabilities": {
+    "endpoint": "https://api.devnet.solana.com",
+    "checkedAt": "2026-12-23T06:25:01.781Z",
+    "researchDate": "2026-12-22",
+    "genesisHash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "nodeVersion": "4.5.0",
+    "nativeMlDsa44": {
+      "status": "UNSUPPORTED",
+      "reason": "no production v2 feature identity/activation supported by the pinned SDK; experimental v2 is restricted to the researched Edgenet genesis",
+      "experimental": true
+    },
+    "versions": {
+      "0": {
+        "status": "SUPPORTED",
+        "reason": "established Solana v0 format",
+        "experimental": false
+      },
+      "1": {
+        "status": "SUPPORTED",
+        "reason": "active feature account reported by finalized RPC",
+        "experimental": false
+      },
+      "2": {
+        "status": "UNSUPPORTED",
+        "reason": "no production v2 feature identity/activation supported by the pinned SDK; experimental v2 is restricted to the researched Edgenet genesis",
+        "experimental": true
+      },
+      "legacy": {
+        "status": "SUPPORTED",
+        "reason": "established Solana legacy format",
+        "experimental": false
+      }
+    },
+    "maxSerializedBytes": {
+      "0": 1232,
+      "1": 4096,
+      "2": null,
+      "legacy": 1232
+    },
+    "runtimeAlgorithmIntrospection": {
+      "status": "UNSUPPORTED",
+      "reason": "the supported program ABI exposes is_signer, not authenticated signature-scheme metadata",
+      "experimental": false
+    },
+    "features": [
+      {
+        "address": "txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL",
+        "active": true,
+        "activationSlot": "492480000",
+        "contextSlot": 536133424,
+        "reason": "active feature account reported by finalized RPC"
+      },
+      {
+        "address": "8KTXNkRZFexjDHadwxurDbhuchNWptwkzPxVTgVDCMy9",
+        "active": false,
+        "activationSlot": null,
+        "contextSlot": 536133427,
+        "reason": "feature account absent"
+      },
+      {
+        "address": "TxV2Dev111111111111111111111111111111111111",
+        "active": false,
+        "activationSlot": null,
+        "contextSlot": 536133429,
+        "reason": "feature account absent"
+      }
+    ],
+    "evidence": "rpc-reported",
+    "nativeVerification": "NOT_RUN"
+  },
+  "updatedAt": "2026-12-23T06:25:06.274Z",
+  "finishedAt": "2026-12-23T06:25:06.274Z"
+}

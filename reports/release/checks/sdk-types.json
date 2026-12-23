@@ -1,0 +1,15 @@
+{
+  "name": "sdk-types",
+  "command": [
+    "pnpm",
+    "check"
+  ],
+  "status": "PASSED",
+  "exitCode": 0,
+  "signal": null,
+  "startedAt": "2026-12-23T11:45:02.678Z",
+  "finishedAt": "2026-12-23T11:51:02.430Z",
+  "elapsedMs": 359753,
+  "platform": "linux",
+  "log": "checks/sdk-types.log"
+}

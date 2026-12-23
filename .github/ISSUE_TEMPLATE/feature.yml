@@ -1,0 +1,15 @@
+name: Feature proposal
+description: Propose a scoped language or developer experience improvement.
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes: {label: Developer problem and example}
+    validations: {required: true}
+  - type: textarea
+    id: design
+    attributes: {label: Proposed behavior, description: "Semantics, compatibility and alternatives."}
+    validations: {required: true}
+  - type: textarea
+    id: validation
+    attributes: {label: Validation and limitations}

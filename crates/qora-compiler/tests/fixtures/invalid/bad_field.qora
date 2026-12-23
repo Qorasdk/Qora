@@ -1,0 +1,2 @@
+// expect: unknown field
+program Invalid { account State { n: u64 } instruction f(s: Mut<Account<State>>) { s.bad = 2; } }

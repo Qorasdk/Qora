@@ -1,0 +1,2 @@
+// expect: recursive function
+program Invalid { function f() { f(); } }

@@ -1,0 +1,37 @@
+program CounterProgram {
+    account Counter {
+        authority: Address,
+        value: u64
+    }
+    error CounterError {
+        TestFailed
+    }
+    event Incremented {
+        value: u64
+    }
+    instruction initialize(authority: Mut<Signer>, counter: Init<Counter>[payer: authority], system: SystemProgram, start: u64) {
+        counter.authority = authority.key;
+        counter.value = start;
+    }
+    instruction increment(authority: Signer, counter: Mut<Account<Counter>>[has_one: authority], amount: u64) {
+        counter.value = add(counter.value, amount);
+        emit Incremented {
+            value: counter.value
+        };
+    }
+    instruction initialize_and_notify(authority: Mut<Signer>, counter: Init<Counter>[payer: authority], system: SystemProgram, target: Program[address: target_id], target_id: Address, start: u64) {
+        counter.authority = authority.key;
+        counter.value = start;
+        cpi(target,[0, 0, 0, 0], counter);
+        counter.value = counter.value + 1;
+    }
+    function add(a: u64, b: u64) -> u64 {
+        return a + b;
+    }
+    function main() -> u64 {
+        return add(40, 2);
+    }
+    function test_add() {
+        require(add(40, 2) == 42, CounterError::TestFailed);
+    }
+}

@@ -1,0 +1,277 @@
+{
+  "compiler": "qora",
+  "constants": [],
+  "encoding": "fixed-width-little-endian",
+  "enums": [
+    {
+      "error": true,
+      "errorBase": 1024,
+      "name": "CounterError",
+      "variants": [
+        "TestFailed"
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "discriminator": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "name": "initialize",
+      "opcode": 0,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": true,
+          "name": "authority",
+          "type": "Mut<Signer>"
+        },
+        {
+          "constraints": {
+            "initialize": true,
+            "owner": {
+              "kind": "programId"
+            },
+            "payer": "authority",
+            "rentExempt": true
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": true,
+          "name": "counter",
+          "type": "Init<Counter>"
+        },
+        {
+          "constraints": {
+            "systemProgram": true
+          },
+          "executable": true,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "system",
+          "type": "SystemProgram"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "start",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "name": "increment",
+      "opcode": 1,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": false,
+          "name": "authority",
+          "type": "Signer"
+        },
+        {
+          "constraints": {
+            "hasOne": [
+              {
+                "account": "authority",
+                "field": "authority"
+              }
+            ],
+            "initialize": false,
+            "owner": {
+              "kind": "programId"
+            },
+            "rentExempt": true
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": true,
+          "name": "counter",
+          "type": "Mut<Account<Counter>>"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "discriminator": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "name": "initialize_and_notify",
+      "opcode": 2,
+      "params": [
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": true,
+          "name": "authority",
+          "type": "Mut<Signer>"
+        },
+        {
+          "constraints": {
+            "initialize": true,
+            "owner": {
+              "kind": "programId"
+            },
+            "payer": "authority",
+            "rentExempt": true
+          },
+          "executable": false,
+          "isAccount": true,
+          "isSigner": true,
+          "isWritable": true,
+          "name": "counter",
+          "type": "Init<Counter>"
+        },
+        {
+          "constraints": {
+            "systemProgram": true
+          },
+          "executable": true,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "system",
+          "type": "SystemProgram"
+        },
+        {
+          "constraints": {
+            "address": {
+              "kind": "argument",
+              "name": "target_id"
+            }
+          },
+          "executable": true,
+          "isAccount": true,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "target",
+          "type": "Program"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "target_id",
+          "type": "Address"
+        },
+        {
+          "constraints": {},
+          "executable": false,
+          "isAccount": false,
+          "isSigner": false,
+          "isWritable": false,
+          "name": "start",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "program": "CounterProgram",
+  "records": [
+    {
+      "discriminator": [
+        49,
+        191,
+        142,
+        108,
+        171,
+        3,
+        89,
+        204
+      ],
+      "fields": [
+        {
+          "name": "authority",
+          "type": "Address"
+        },
+        {
+          "name": "value",
+          "type": "u64"
+        }
+      ],
+      "kind": "account",
+      "name": "Counter",
+      "size": 40,
+      "space": 48,
+      "tag": "14724804491460132657"
+    },
+    {
+      "discriminator": [
+        180,
+        234,
+        195,
+        62,
+        163,
+        52,
+        11,
+        149
+      ],
+      "fields": [
+        {
+          "name": "value",
+          "type": "u64"
+        }
+      ],
+      "kind": "event",
+      "name": "Incremented",
+      "size": 8,
+      "space": 16,
+      "tag": "10739735612132420276"
+    }
+  ],
+  "runtimeErrors": [
+    {
+      "code": 1,
+      "name": "Arithmetic"
+    },
+    {
+      "code": 2,
+      "name": "IndexBounds"
+    },
+    {
+      "code": 3,
+      "name": "InvalidAccount"
+    },
+    {
+      "code": 4,
+      "name": "Constraint"
+    }
+  ],
+  "version": 2
+}

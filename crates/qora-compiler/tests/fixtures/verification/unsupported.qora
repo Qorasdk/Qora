@@ -1,0 +1,21 @@
+program UnsupportedProperties {
+    function callee(a: u64) -> u64 {
+        return a;
+    }
+    function caller(a: u64) -> u64
+        ensures result == a
+    {
+        return callee(a);
+    }
+    function array_value(a: Array<u64, 2>) -> u64 {
+        return a[0];
+    }
+    function long_loop() -> u64 {
+        for i in 0..65 {
+            assert i < 65;
+        }
+        return 0;
+    }
+    instruction onchain(authority: Signer) {
+    }
+}

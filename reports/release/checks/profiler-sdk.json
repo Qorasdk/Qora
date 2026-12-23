@@ -1,0 +1,15 @@
+{
+  "name": "profiler-sdk",
+  "command": [
+    "node",
+    "scripts/test-profiler-sdk.mjs"
+  ],
+  "status": "FAILED",
+  "exitCode": 1,
+  "signal": null,
+  "startedAt": "2026-12-23T12:07:03.701Z",
+  "finishedAt": "2026-12-23T12:07:12.891Z",
+  "elapsedMs": 9190,
+  "platform": "linux",
+  "log": "checks/profiler-sdk.log"
+}

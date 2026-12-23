@@ -1,0 +1,21 @@
+{
+  "name": "vscode-integration",
+  "command": [
+    "pnpm",
+    "--filter",
+    "qora-vscode",
+    "exec",
+    "xvfb-run",
+    "-a",
+    "node",
+    "test/run.mjs"
+  ],
+  "status": "FAILED",
+  "exitCode": 1,
+  "signal": null,
+  "startedAt": "2026-12-23T12:07:33.062Z",
+  "finishedAt": "2026-12-23T12:07:49.396Z",
+  "elapsedMs": 16334,
+  "platform": "linux",
+  "log": "checks/vscode-integration.log"
+}

@@ -1,0 +1,2 @@
+// expect: invalid mutation
+program Invalid { account State { n: u64 } instruction f(s: Account<State>) { s.n = 2; } }

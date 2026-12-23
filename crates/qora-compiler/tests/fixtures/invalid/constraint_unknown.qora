@@ -1,0 +1,2 @@
+// expect: unsupported account constraint
+program Invalid { instruction f(a: Signer [mystery: true]) {} }

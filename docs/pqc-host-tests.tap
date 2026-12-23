@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: CLI migration signs both authorities using compiler IDL and an explicit fixture RPC; no submission
+ok 1 - CLI migration signs both authorities using compiler IDL and an explicit fixture RPC; no submission
+  ---
+  duration_ms: 29284.268382
+  type: 'test'
+  ...
+# Subtest: official ACVP and SDK conformance are host-only
+ok 2 - official ACVP and SDK conformance are host-only
+  ---
+  duration_ms: 630.19314
+  type: 'test'
+  ...
+# Subtest: key generation needs explicit opt-in, never overwrites, returns public data
+ok 3 - key generation needs explicit opt-in, never overwrites, returns public data
+  ---
+  duration_ms: 96.226222
+  type: 'test'
+  ...
+# Subtest: key inspection rejects mismatched seed/address metadata
+ok 4 - key inspection rejects mismatched seed/address metadata
+  ---
+  duration_ms: 48.476611
+  type: 'test'
+  ...
+# Subtest: typed address uses SDK derivation and immutable key copies
+ok 5 - typed address uses SDK derivation and immutable key copies
+  ---
+  duration_ms: 21.512004
+  type: 'test'
+  ...
+# Subtest: is_signer never establishes an algorithm
+ok 6 - is_signer never establishes an algorithm
+  ---
+  duration_ms: 2.156201
+  type: 'test'
+  ...
+# Subtest: recovery settings require distinct members, threshold and nonzero delay
+ok 7 - recovery settings require distinct members, threshold and nonzero delay
+  ---
+  duration_ms: 2.2877
+  type: 'test'
+  ...
+# Subtest: dual application authorization verifies both real algorithms
+ok 8 - dual application authorization verifies both real algorithms
+  ---
+  duration_ms: 147.172332
+  type: 'test'
+  ...
+# Subtest: host replay store atomically rejects repeated and concurrent authorizations
+ok 9 - host replay store atomically rejects repeated and concurrent authorizations
+  ---
+  duration_ms: 208.948246
+  type: 'test'
+  ...
+# Subtest: intent binds domain, cluster, program, account, action, nonce, epoch, payload and window
+ok 10 - intent binds domain, cluster, program, account, action, nonce, epoch, payload and window
+  ---
+  duration_ms: 389.183286
+  type: 'test'
+  ...
+# Subtest: scheme declarations cannot replace verification or inject SDK commands
+ok 11 - scheme declarations cannot replace verification or inject SDK commands
+  ---
+  duration_ms: 212.108547
+  type: 'test'
+  ...
+# Subtest: capability fixtures require exact genesis and active feature ownership
+ok 12 - capability fixtures require exact genesis and active feature ownership
+  ---
+  duration_ms: 6.085201
+  type: 'test'
+  ...
+# Subtest: profile fails closed for stale evidence, wrong genesis, unknown version and disabled v2
+ok 13 - profile fails closed for stale evidence, wrong genesis, unknown version and disabled v2
+  ---
+  duration_ms: 13.583803
+  type: 'test'
+  ...
+# Subtest: real SDK serializes, signs and verifies legacy
+ok 14 - real SDK serializes, signs and verifies legacy
+  ---
+  duration_ms: 133.41643
+  type: 'test'
+  ...
+# Subtest: real SDK serializes, signs and verifies 0
+ok 15 - real SDK serializes, signs and verifies 0
+  ---
+  duration_ms: 105.785223
+  type: 'test'
+  ...
+# Subtest: real SDK serializes, signs and verifies 1
+ok 16 - real SDK serializes, signs and verifies 1
+  ---
+  duration_ms: 104.440423
+  type: 'test'
+  ...
+# Subtest: real SDK serializes, signs and verifies 2
+ok 17 - real SDK serializes, signs and verifies 2
+  ---
+  duration_ms: 201.321732
+  type: 'test'
+  ...
+# Subtest: requested PQ never silently downgrades
+ok 18 - requested PQ never silently downgrades
+  ---
+  duration_ms: 10.613601
+  type: 'test'
+  ...
+# Subtest: size checks include actual PQ keys/signatures and reject oversized wire
+ok 19 - size checks include actual PQ keys/signatures and reject oversized wire
+  ---
+  duration_ms: 222.38053
+  type: 'test'
+  ...
+# Subtest: tampered wire signatures and noncanonical trailing bytes are rejected
+ok 20 - tampered wire signatures and noncanonical trailing bytes are rejected
+  ---
+  duration_ms: 207.022027
+  type: 'test'
+  ...
+# Subtest: submission rechecks fresh network observations before sending
+ok 21 - submission rechecks fresh network observations before sending
+  ---
+  duration_ms: 173.627023
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 39672.851302

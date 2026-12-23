@@ -1,0 +1,280 @@
+   Compiling qora-compiler v0.2.0 (/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler)
+   Compiling qora-cli v0.2.0 (/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.62s
+     Running unittests src/main.rs (/root/.cache/qora/host/debug/build/qora-cli/e7670caeb3f0a7ed/out/qora-e7670caeb3f0a7ed)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (/root/.cache/qora/host/debug/build/qora-cli/a3277e8015420406/out/cli-a3277e8015420406)
+
+running 1 test
+test scaffolding_check_format_and_errors ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+
+     Running tests/correctness_cli.rs (/root/.cache/qora/host/debug/build/qora-cli/cdf2e655c24f2706/out/correctness_cli-cdf2e655c24f2706)
+
+running 4 tests
+test invalid_scope_and_options_do_not_fall_through_to_network ... ok
+test property_and_fuzz_are_real_finite_source_runs ... ok
+test prove_and_verify_are_source_aliases_with_explicit_scope ... ok
+test failed_properties_exit_nonzero_with_counterexamples ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.74s
+
+     Running unittests src/lib.rs (/root/.cache/qora/host/debug/build/qora-compiler/790ad3841ae1be63/out/qora_compiler-790ad3841ae1be63)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/compiler.rs (/root/.cache/qora/host/debug/build/qora-compiler/79bfec7308332e64/out/compiler-79bfec7308332e64)
+
+running 10 tests
+test discriminators_are_namespaced_and_independent_of_declaration_order ... ok
+test malformed_and_deep_inputs_do_not_panic ... ok
+test formatter_preserves_tokens_comments_and_is_idempotent ... ok
+test source_locations_and_unicode_comments ... ok
+test counter_and_feature_programs_have_typed_ir ... ok
+test import_resolution_cycles_and_source_mapping ... ok
+test pq_policy_examples_import_embedded_library_and_compile_clock_access ... ok
+test invalid_fixtures_have_specific_diagnostics ... ok
+test all_solana_examples_have_deterministic_idls_and_constraints ... ok
+test generated_rust_compiles_and_executes_counter_and_features ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.91s
+
+     Running tests/correctness.rs (/root/.cache/qora/host/debug/build/qora-compiler/fb1b67cc0568a057/out/correctness-fb1b67cc0568a057)
+
+running 13 tests
+test contracts_typecheck_and_keep_result_out_of_function_body ... ok
+test missing_solver_does_not_produce_a_proof ... ok
+test formatter_preserves_contracts_and_is_idempotent ... ok
+test fuzzing_is_reproducible_and_reports_reduced_inputs ... ok
+test inconsistent_preconditions_and_empty_properties_are_not_proofs ... ok
+test unsupported_functions_are_explicit_even_in_unreachable_branches ... ok
+test imports_retain_source_locations_in_counterexamples ... ok
+test release_optimizer_preserves_contracts_and_empty_loop_invariants ... ok
+test requires_and_assertions_preserve_checked_short_circuit_semantics ... ok
+test every_integer_width_uses_checked_bounds_and_signed_truncation ... ok
+test application_properties_are_proved_and_concretely_tested ... ok
+test negative_properties_have_replayed_counterexamples ... ok
+test generated_rust_executes_contracts_on_all_returns_and_in_release ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.10s
+
+     Running tests/correctness_solver.rs (/root/.cache/qora/host/debug/build/qora-compiler/418aee5d6c2cd918/out/correctness_solver-418aee5d6c2cd918)
+
+running 4 tests
+test error_arguments_cannot_hide_unsupported_calls ... ok
+test path_limits_never_become_proofs ... ok
+test solver_unknown_protocol_errors_and_wall_timeouts_never_become_proofs ... ok
+test overflow_counterexamples_cover_all_source_widths ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.37s
+
+     Running tests/optimization.rs (/root/.cache/qora/host/debug/build/qora-compiler/3cdb01e9b73b8076/out/optimization-3cdb01e9b73b8076)
+
+running 4 tests
+test account_load_cache_does_not_cross_assignment_or_cpi ... ok
+test folds_only_checked_in_range_values_and_keeps_traps ... ok
+test inline_dce_and_short_circuit_preserve_abi_and_requirements ... ok
+test packed_views_are_selected_only_for_all_bit_valid_layouts ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/stdlib.rs (/root/.cache/qora/host/debug/build/qora-compiler/448cdf82403ec779/out/stdlib-448cdf82403ec779)
+
+running 4 tests
+test standard_library_rejects_invalid_capabilities_and_close_lifetimes ... ok
+test embedded_modules_compose_and_deduplicate ... ok
+test idl_validation_rejects_inconsistent_layouts_and_privileges ... ok
+test all_apps_generate_deterministic_clients_and_conservative_analysis ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+
+     Running unittests src/lib.rs (/root/.cache/qora/host/debug/build/qora-pq/fade4219fd15a94b/out/qora_pq-fade4219fd15a94b)
+
+running 1 test
+test disabled_native_integration_never_downgrades ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (/root/.cache/qora/host/debug/build/qora-runtime/52fc678f6b9893dd/out/qora_runtime-52fc678f6b9893dd)
+
+running 6 tests
+test stdlib::tests::fixed_math_boundaries ... ok
+test tests::canonical_wire_round_trip ... ok
+test tests::fixed_encoding_matches_canonical_wire ... ok
+test tests::packed_view_boundaries_and_validation ... ok
+test tests::cached_pda_rechecks_seed_identity_and_supplied_bump ... ok
+test tests::pda_validation_and_alias_rejection ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+   Doc-tests qora_compiler
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests qora_pq
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+   Doc-tests qora_runtime
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Checking qora-compiler v0.2.0 (/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler)
+    Checking qora-cli v0.2.0 (/mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.41s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.77s
+Source-level verification of a bounded pure-function subset. No bytecode or whole-program verification.
+PROVED_SUBSET add: 5 checked, 0 discarded
+  Source contracts and checked arithmetic only; no bytecode proof.
+PROVED_SUBSET withdraw: 6 checked, 0 discarded
+  Source contracts and checked arithmetic only; no bytecode proof.
+PROVED_SUBSET mint_supply: 5 checked, 0 discarded
+  Source contracts and checked arithmetic only; no bytecode proof.
+PROVED_SUBSET authorized: 2 checked, 0 discarded
+  Source contracts and checked arithmetic only; no bytecode proof.
+PROVED_SUBSET threshold_met: 2 checked, 0 discarded
+  Source contracts and checked arithmetic only; no bytecode proof.
+PROVED_SUBSET transition: 3 checked, 0 discarded
+  Source contracts and checked arithmetic only; no bytecode proof.
+PROVED_SUBSET bounded_counter: 18 checked, 0 discarded
+  Source contracts and checked arithmetic only; no bytecode proof.
+PROVED_SUBSET safe_division: 3 checked, 0 discarded
+  Source contracts and checked arithmetic only; no bytecode proof.
+PROVED_SUBSET signed_division: 7 checked, 0 discarded
+  Source contracts and checked arithmetic only; no bytecode proof.
+PROVED_SUBSET maximum: 2 checked, 0 discarded
+  Source contracts and checked arithmetic only; no bytecode proof.
+Source-level testing of a bounded pure-function subset. No bytecode or whole-program verification.
+TESTED_SUBSET add: 137 checked, 119 discarded
+  Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET withdraw: 44 checked, 212 discarded
+  Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET mint_supply: 137 checked, 119 discarded
+  Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET authorized: 256 checked, 0 discarded
+  Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET threshold_met: 256 checked, 0 discarded
+  Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET transition: 256 checked, 0 discarded
+  Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET bounded_counter: 256 checked, 0 discarded
+  Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET safe_division: 256 checked, 0 discarded
+  Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET signed_division: 243 checked, 13 discarded
+  Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET maximum: 256 checked, 0 discarded
+  Property: seed=42, requested cases=256. Concrete source interpreter only; finite testing is not proof.
+Source-level testing of a bounded pure-function subset. No bytecode or whole-program verification.
+TESTED_SUBSET add: 574 checked, 450 discarded
+  Fuzz: seed=42, requested cases=1024. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET withdraw: 201 checked, 823 discarded
+  Fuzz: seed=42, requested cases=1024. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET mint_supply: 574 checked, 450 discarded
+  Fuzz: seed=42, requested cases=1024. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET authorized: 1024 checked, 0 discarded
+  Fuzz: seed=42, requested cases=1024. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET threshold_met: 1024 checked, 0 discarded
+  Fuzz: seed=42, requested cases=1024. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET transition: 1024 checked, 0 discarded
+  Fuzz: seed=42, requested cases=1024. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET bounded_counter: 1024 checked, 0 discarded
+  Fuzz: seed=42, requested cases=1024. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET safe_division: 1024 checked, 0 discarded
+  Fuzz: seed=42, requested cases=1024. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET signed_division: 979 checked, 45 discarded
+  Fuzz: seed=42, requested cases=1024. Concrete source interpreter only; finite testing is not proof.
+TESTED_SUBSET maximum: 1024 checked, 0 discarded
+  Fuzz: seed=42, requested cases=1024. Concrete source interpreter only; finite testing is not proof.
+Source-level verification of a bounded pure-function subset. No bytecode or whole-program verification.
+FAILED overflow: 1 checked, 0 discarded
+  Stopped at the first failed obligation; remaining obligations are not claimed proved.
+  /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora:3:16: arithmetic bounds: Counterexample reproduced by the concrete source interpreter: arithmetic bounds at source byte 83
+    return a + 1;
+  counterexample: a = 18446744073709551615
+FAILED conservation: 4 checked, 0 discarded
+  Stopped at the first failed obligation; remaining obligations are not claimed proved.
+  /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora:7:17: ensures: Counterexample reproduced by the concrete source interpreter: ensures evaluated false: ((0 + 0) == 1)
+    ensures result + amount == balance
+  counterexample: amount = 0, balance = 1
+FAILED authorization: 1 checked, 0 discarded
+  Stopped at the first failed obligation; remaining obligations are not claimed proved.
+  /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora:12:17: ensures: Counterexample reproduced by the concrete source interpreter: ensures evaluated false: (true == (Address!val!0 == Address!val!1))
+    ensures result == (caller == owner)
+  counterexample: caller = Address!val!0, owner = Address!val!1
+FAILED supply: 3 checked, 0 discarded
+  Stopped at the first failed obligation; remaining obligations are not claimed proved.
+  /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora:18:17: ensures: Counterexample reproduced by the concrete source interpreter: ensures evaluated false: ((0 - 0) == 1)
+    ensures result - total == amount
+  counterexample: amount = 1, total = 0
+FAILED withdrawal: 3 checked, 0 discarded
+  Stopped at the first failed obligation; remaining obligations are not claimed proved.
+  /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora:24:17: ensures: Counterexample reproduced by the concrete source interpreter: ensures evaluated false: ((1 - 0) <= 0)
+    ensures balance - result <= limit
+  counterexample: amount = 1, balance = 1, limit = 0
+FAILED multisig: 1 checked, 0 discarded
+  Stopped at the first failed obligation; remaining obligations are not claimed proved.
+  /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora:29:17: ensures: Counterexample reproduced by the concrete source interpreter: ensures evaluated false: (true == ((0 > 0) && (1 >= 0)))
+    ensures result == (threshold > 0 && approvals >= threshold)
+  counterexample: approvals = 1, threshold = 0
+FAILED transition: 1 checked, 0 discarded
+  Stopped at the first failed obligation; remaining obligations are not claimed proved.
+  /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora:35:17: ensures: Counterexample reproduced by the concrete source interpreter: ensures evaluated false: (0 == 1)
+    ensures result == 1
+  counterexample: current = 0
+FAILED assertion: 1 checked, 0 discarded
+  Stopped at the first failed obligation; remaining obligations are not claimed proved.
+  /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora:40:16: assert: Counterexample reproduced by the concrete source interpreter: assert evaluated false: (0 > 0)
+    assert a > 0;
+  counterexample: a = 0
+FAILED invariant_entry: 1 checked, 0 discarded
+  Stopped at the first failed obligation; remaining obligations are not claimed proved.
+  /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora:46:23: invariant entry: Counterexample reproduced by the concrete source interpreter: invariant entry evaluated false: (1 == 0)
+    invariant total == i
+FAILED invariant_step: 3 checked, 0 discarded
+  Stopped at the first failed obligation; remaining obligations are not claimed proved.
+  /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora:55:23: invariant preservation: Counterexample reproduced by the concrete source interpreter: invariant preservation evaluated false: (2 == 1)
+    invariant total == i
+FAILED invariant_empty: 1 checked, 0 discarded
+  Stopped at the first failed obligation; remaining obligations are not claimed proved.
+  /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora:63:23: invariant entry: Counterexample reproduced by the concrete source interpreter: invariant entry evaluated false: false
+    invariant false
+FAILED early_return: 1 checked, 0 discarded
+  Stopped at the first failed obligation; remaining obligations are not claimed proved.
+  /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora:69:17: ensures: Counterexample reproduced by the concrete source interpreter: ensures evaluated false: (0 >= 1)
+    ensures result >= a
+  counterexample: a = 1
+FAILED division: 2 checked, 0 discarded
+  Stopped at the first failed obligation; remaining obligations are not claimed proved.
+  /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora:79:16: signed division overflow: Counterexample reproduced by the concrete source interpreter: signed division overflow at source byte 1976
+    return a / b;
+  counterexample: a = -128, b = -1
+FAILED remainder: 2 checked, 0 discarded
+  Stopped at the first failed obligation; remaining obligations are not claimed proved.
+  /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora:84:16: signed division overflow: Counterexample reproduced by the concrete source interpreter: signed division overflow at source byte 2077
+    return a % b;
+  counterexample: a = -128, b = -1
+FAILED short_circuit: 1 checked, 0 discarded
+  Stopped at the first failed obligation; remaining obligations are not claimed proved.
+  /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora:87:26: division by zero: Counterexample reproduced by the concrete source interpreter: division by zero at source byte 2168
+    return b == 0 && a / b > 0;
+  counterexample: a = 0, b = 0
+FAILED unsafe_precondition: 1 checked, 0 discarded
+  Stopped at the first failed obligation; remaining obligations are not claimed proved.
+  /mnt/c/Users/User/Downloads/Telegram Desktop/Qora/crates/qora-compiler/tests/fixtures/verification/negative.qora:90:18: arithmetic bounds: Counterexample reproduced by the concrete source interpreter: arithmetic bounds at source byte 2250
+    requires a - 1 > 0
+  counterexample: a = 0
+Source checks did not all pass; see the per-function status and counterexamples. No complete-verification claim is made.

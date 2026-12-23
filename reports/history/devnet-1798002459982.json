@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "network": "devnet",
+  "scope": "live-network",
+  "startedAt": "2026-12-23T05:07:22.957Z",
+  "endpoint": "https://api.devnet.solana.com",
+  "wallet": "E2jYUu7nECi6CXNxTsgvn3H3T3TYUQTooRD3CRt25CB3",
+  "identity": null,
+  "funding": {},
+  "deployments": [],
+  "tests": [
+    {
+      "name": "network command",
+      "status": "BLOCKED",
+      "reason": "RPC getGenesisHash transport failure: ENOTFOUND"
+    }
+  ],
+  "transactions": [],
+  "limitations": [],
+  "status": "BLOCKED",
+  "updatedAt": "2026-12-23T05:07:24.318Z"
+}

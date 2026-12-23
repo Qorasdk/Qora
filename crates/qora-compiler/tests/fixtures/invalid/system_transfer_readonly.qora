@@ -1,0 +1,2 @@
+// expect: system_transfer requires Mut<Signer>
+program Invalid { instruction f(a: Signer, b: Mut<Recipient>, s: SystemProgram) { system_transfer(a,b,1,s); } }

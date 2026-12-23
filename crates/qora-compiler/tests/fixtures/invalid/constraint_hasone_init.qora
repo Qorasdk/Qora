@@ -1,0 +1,2 @@
+// expect: has_one cannot inspect
+program Invalid { account State { s: Address } instruction f(a: Init<State> [has_one: s], s: Mut<Signer>, system: SystemProgram) {} }

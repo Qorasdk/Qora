@@ -1,0 +1,8 @@
+{
+  "name": "Solana v0",
+  "version": "0",
+  "status": "implemented",
+  "maxSerializedBytes": 1232,
+  "requestedScheme": "ed25519",
+  "source": "https://solana.com/docs/core/transactions"
+}

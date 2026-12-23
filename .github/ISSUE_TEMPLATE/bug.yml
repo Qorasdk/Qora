@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible compiler, runtime or tooling problem.
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: "For vulnerabilities follow SECURITY.md. Never include keys or RPC credentials."
+  - type: input
+    id: version
+    attributes: {label: Qora version and commit}
+    validations: {required: true}
+  - type: textarea
+    id: reproduction
+    attributes: {label: Minimal reproduction, description: "Source, exact commands, environment and error."}
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes: {label: Expected and actual behavior}
+    validations: {required: true}
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Evidence surface
+      options: [Compiler frontend, Generated host Rust, Actual SBF in LiteSVM, Devnet, Experimental Edgenet, VS Code, Browser playground, Other]
+    validations: {required: true}

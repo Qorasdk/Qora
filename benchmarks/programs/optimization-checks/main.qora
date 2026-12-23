@@ -1,0 +1,42 @@
+program OptimizationChecks {
+    account State {
+        authority: Address,
+        value: u64
+    }
+    error Failure {
+        Unexpected
+    }
+    function add(a: u64, b: u64) -> u64 {
+        return a + b;
+    }
+    function divide(a: u64, b: u64) -> u64 {
+        return a / b;
+    }
+    instruction compute(authority: Signer, state: Mut<Account<State>>[has_one: authority]) {
+        let unused: u64 = 2 + 3;
+        let first: u64 = state.value;
+        let second: u64 = state.value;
+        require(true || divide(1, 0) == 0, Failure::Unexpected);
+        require(!(false && divide(1, 0) == 0), Failure::Unexpected);
+        if (true) {
+            state.value = first + second + add(2, 3);
+        } else {
+            require(false, Failure::Unexpected);
+        }
+        for i in 0..0 {
+            require(false, Failure::Unexpected);
+        }
+    }
+    instruction remainder_i8() {
+        let unused: i8 = - 128 % - 1;
+    }
+    instruction remainder_i16() {
+        let unused: i16 = - 32768 % - 1;
+    }
+    instruction overflow() {
+        let unused: u8 = 255 + 1;
+    }
+    instruction division_zero() {
+        let unused: u64 = 7 / 0;
+    }
+}

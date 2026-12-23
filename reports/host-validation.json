@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-23",
+  "scope": "host-and-local-vm-only",
+  "rustWorkspace": {
+    "command": "cargo test --workspace --locked",
+    "passed": 26,
+    "failed": 0,
+    "environment": {
+      "CARGO_TARGET_DIR": "/root/.cache/qora/host",
+      "QORA_TEST_TARGET_DIR": "/root/.cache/qora/generated"
+    }
+  },
+  "hostPq": {
+    "passed": 21,
+    "failed": 0,
+    "officialAcvpCases": 21,
+    "notes": "Existing NIST known-answer coverage; no network proof"
+  },
+  "networkSafety": {
+    "passed": 6,
+    "failed": 0
+  },
+  "liteSvm": {
+    "backendTransactions": 63,
+    "applicationTransactions": 76,
+    "failedAssertions": 0,
+    "notes": "Actual ELF execution in Linux LiteSVM; separate from live network receipts"
+  },
+  "formatting": "PASSED",
+  "clippy": {
+    "command": "cargo clippy --workspace --all-targets --all-features --locked -- -D warnings",
+    "status": "PASSED"
+  },
+  "windowsLiteSvm": "UNSUPPORTED in this checkout: native Windows binding absent; Linux/WSL run passed"
+}

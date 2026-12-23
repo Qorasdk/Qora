@@ -1,0 +1,31 @@
+{
+  "name": "@qora/sdk",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./native": "./dist/native.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@qora/client": "workspace:*",
+    "@solana/kit": "8.7.0",
+    "@solana-program/token": "0.19.0",
+    "@solana-program/token-2022": "0.21.0",
+    "@qora/pq": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "24.10.1"
+  }
+}

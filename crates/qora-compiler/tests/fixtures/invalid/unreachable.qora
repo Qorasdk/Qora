@@ -1,0 +1,2 @@
+// expect: unreachable
+program Invalid { function f() { return; let x: u64 = 1; } }

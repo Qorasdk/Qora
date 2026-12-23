@@ -1,0 +1,553 @@
+{
+  "schemaVersion": 1,
+  "network": "edgenet",
+  "scope": "live-network",
+  "startedAt": "2026-12-23T05:13:23.522Z",
+  "endpoint": "https://edgenet.solana.com",
+  "wallet": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+  "identity": {
+    "genesisHash": "wnK3YuJPu95kQmNkCsSNZVphQBANPDxqXVrwBQndFWk",
+    "nodeVersion": {
+      "feature-set": 1495167912,
+      "solana-core": "5.0.0-alpha.2"
+    },
+    "checkedAt": "2026-12-23T05:16:49.871Z",
+    "evidence": "trusted RPC genesis comparison"
+  },
+  "funding": {
+    "airdrop": {
+      "network": "edgenet",
+      "address": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+      "timestamp": "2026-12-23T04:56:31.000Z",
+      "requestedLamports": 20000000000,
+      "result": {
+        "http": 200,
+        "retryAfter": null,
+        "body": {
+          "jsonrpc": "2.0",
+          "result": "5AXsA9u4ySmTinYDXcqgAVZBMbWxLJZK5WgqxaKFjPJxxDyhjnd5cXiqscB1rk344c2GvzS3cnnjXGFPhDxbobW4",
+          "id": 1
+        }
+      }
+    },
+    "balanceLamports": 20000000000,
+    "estimate": {
+      "kind": "conservative rent quotes plus estimated fee/test reserve; not a fee guarantee",
+      "programs": [
+        {
+          "name": "counter",
+          "artifactBytes": 94424,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 658395120,
+          "temporaryBufferRentLamports": 658339440,
+          "estimatedFeeAllowanceLamports": 1110000
+        },
+        {
+          "name": "registry",
+          "artifactBytes": 93240,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 650154480,
+          "temporaryBufferRentLamports": 650098800,
+          "estimatedFeeAllowanceLamports": 1100000
+        },
+        {
+          "name": "vault",
+          "artifactBytes": 101960,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 710845680,
+          "temporaryBufferRentLamports": 710790000,
+          "estimatedFeeAllowanceLamports": 1200000
+        },
+        {
+          "name": "token",
+          "artifactBytes": 149376,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 1040861040,
+          "temporaryBufferRentLamports": 1040805360,
+          "estimatedFeeAllowanceLamports": 1720000
+        },
+        {
+          "name": "migration",
+          "artifactBytes": 85848,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 598706160,
+          "temporaryBufferRentLamports": 598650480,
+          "estimatedFeeAllowanceLamports": 1020000
+        },
+        {
+          "name": "recovery",
+          "artifactBytes": 106704,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 743863920,
+          "temporaryBufferRentLamports": 743808240,
+          "estimatedFeeAllowanceLamports": 1250000
+        },
+        {
+          "name": "multisig",
+          "artifactBytes": 114504,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 798151920,
+          "temporaryBufferRentLamports": 798096240,
+          "estimatedFeeAllowanceLamports": 1340000
+        },
+        {
+          "name": "amm",
+          "artifactBytes": 169784,
+          "programRentLamports": 1141440,
+          "programDataRentLamports": 1182900720,
+          "temporaryBufferRentLamports": 1182845040,
+          "estimatedFeeAllowanceLamports": 1950000
+        }
+      ],
+      "testReserveLamports": 200000000,
+      "requiredLamports": 7786545600,
+      "additionalLamports": 0
+    },
+    "finalBalanceLamports": 13582491960
+  },
+  "deployments": [
+    {
+      "name": "counter",
+      "status": "FAILED",
+      "programId": null,
+      "requestedProgramId": "F4fr6eRsmn7jav5s9LTcKfn13HH9ZHTWPsmXiR5wsgTL",
+      "bufferAddress": "9rnn26DdiewVJAuUBLjZGH84E8Wn1VRXRXMMiK5DYaao",
+      "artifactSha256": "6ae82ada0c02a19e5e2cbc77107333bff56179fd1d36e22b3909cbcb55daebba",
+      "reason": "Deployment tool exited 1: Error: Deploying program failed: RPC response error -32002: Transaction simulation failed: Error processing Instruction 1: invalid account data for instruction; 7 log messages:"
+    },
+    {
+      "name": "registry",
+      "status": "FAILED",
+      "programId": null,
+      "requestedProgramId": "Cef1EUTwqNzVMbRUn49wC2ZdJyjFLJedBCy9Tqjfj6Mq",
+      "bufferAddress": "CxrzzfNuusmGCMDbnknatrruJbkr3foMUQvsbdAc6YCJ",
+      "artifactSha256": "d27d58b2f31fa5312d9c0bce6bf7e4cbb8049e9e2dcfcd3bac9f25609f5a6d22",
+      "reason": "Deployment tool exited 1: Error: Deploying program failed: RPC response error -32002: Transaction simulation failed: Error processing Instruction 1: invalid account data for instruction; 7 log messages:"
+    },
+    {
+      "name": "vault",
+      "status": "FAILED",
+      "programId": null,
+      "requestedProgramId": "6gjVG4JDCr6wQHSEKws5QEAmj1AAuU1ZuuNY7oToyVf5",
+      "bufferAddress": "9G2MncJTRQGDEBXRiAkFNDoiVDXC5ZiWFj4iKzADSyex",
+      "artifactSha256": "156c77d42b0fff49db832f57e3d58374fd7ddbd2aca77b3203b04dfab54607fd",
+      "reason": "Deployment tool exited 1: Error: Deploying program failed: RPC response error -32002: Transaction simulation failed: Error processing Instruction 1: invalid account data for instruction; 7 log messages:"
+    },
+    {
+      "name": "token",
+      "status": "FAILED",
+      "programId": null,
+      "requestedProgramId": "2vgTgCJFeaeJ5GL7DCA9TddkDU4L7xvs43JQUXQTSXQG",
+      "bufferAddress": "BvGfExkTN24hFSB95jg3yygY6qjh3SM1x6KPfWHphxBX",
+      "artifactSha256": "7702024698c436882e31c79fddba44252d3ef2640dfe1c84f019047673012b9a",
+      "reason": "Deployment tool exited 1: Error: Deploying program failed: RPC response error -32002: Transaction simulation failed: Error processing Instruction 1: invalid account data for instruction; 7 log messages:"
+    },
+    {
+      "name": "migration",
+      "status": "FAILED",
+      "programId": null,
+      "requestedProgramId": "BCxLhPJLZkayrdeAxzPEB16QD8zFw7btKYAcpMv12H1G",
+      "bufferAddress": "9htRDNTq12UfZTd61Dhm63KCvgDeCipTQSSJ2htH6dTa",
+      "artifactSha256": "c37b675d8b2ee4747cf828275ae72c9beed26a6d6d040f704a8db30165922002",
+      "reason": "Deployment tool exited 1: Error: Deploying program failed: RPC response error -32002: Transaction simulation failed: Error processing Instruction 1: invalid account data for instruction; 7 log messages:"
+    },
+    {
+      "name": "recovery",
+      "status": "FAILED",
+      "programId": null,
+      "requestedProgramId": "B6AXdZed4knpqJpqmN4Usu7M7UmpCFYVSzFgDH2xwTvB",
+      "bufferAddress": "FRxH4wi5N6sExT3CRf1MNAB5tKfABA4g3RXzh8tGtmf4",
+      "artifactSha256": "19dbbdb5f1ee3e6c07dd6034d06270fce04a93ee1e1e1ff0bf6224958e9833e7",
+      "reason": "Deployment tool exited 1: Error: Deploying program failed: RPC response error -32002: Transaction simulation failed: Error processing Instruction 1: invalid account data for instruction; 7 log messages:"
+    },
+    {
+      "name": "multisig",
+      "status": "FAILED",
+      "programId": null,
+      "requestedProgramId": "G74HfTMZDYHUKLi1njCXqSwLLnSZHymhkL7wERX1f24r",
+      "bufferAddress": "4mDwwF7Xibq9BbR4ZTaS53SHdwwsEKH69VyvdY9VyAUU",
+      "artifactSha256": "e6866fadbd99fd45b98c4f22fb90dad1679852a7a3591e82f2a31c4e65340c4f",
+      "reason": "Deployment tool exited 1: Error: Deploying program failed: RPC response error -32002: Transaction simulation failed: Error processing Instruction 1: invalid account data for instruction; 7 log messages:"
+    },
+    {
+      "name": "amm",
+      "status": "FAILED",
+      "programId": null,
+      "requestedProgramId": "A23opkhhE9jjjk5aTD1c16gY4Bh7FQHNxivUF1rekb4k",
+      "bufferAddress": "AsPRy2Tfc2rqDJsHZ3ifMYQjyAgvpTVCurgP71b6X5oL",
+      "artifactSha256": "fa309de4117f156641e8a5f18a02df94393ec39fea596be5593e4be95b924a93",
+      "reason": "Deployment tool exited 1: Error: Deploying program failed: RPC response error -32002: Transaction simulation failed: Error processing Instruction 1: invalid account data for instruction; 7 log messages:"
+    }
+  ],
+  "tests": [
+    {
+      "name": "counter",
+      "status": "BLOCKED",
+      "reason": "Program not deployed; see funding/deployment evidence"
+    },
+    {
+      "name": "registry",
+      "status": "BLOCKED",
+      "reason": "Program not deployed; see funding/deployment evidence"
+    },
+    {
+      "name": "vault",
+      "status": "BLOCKED",
+      "reason": "Program not deployed; see funding/deployment evidence"
+    },
+    {
+      "name": "token",
+      "status": "BLOCKED",
+      "reason": "Program not deployed; see funding/deployment evidence"
+    },
+    {
+      "name": "migration",
+      "status": "BLOCKED",
+      "reason": "Program not deployed; see funding/deployment evidence"
+    },
+    {
+      "name": "recovery",
+      "status": "BLOCKED",
+      "reason": "Program not deployed; see funding/deployment evidence"
+    },
+    {
+      "name": "multisig",
+      "status": "BLOCKED",
+      "reason": "Program not deployed; see funding/deployment evidence"
+    },
+    {
+      "name": "amm",
+      "status": "BLOCKED",
+      "reason": "Program not deployed; see funding/deployment evidence"
+    },
+    {
+      "name": "PQ: disposable ML-DSA-44 identity",
+      "status": "PASSED",
+      "startedAt": "2026-12-23T05:16:36.735Z",
+      "identity": {
+        "address": "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+        "bump": 253,
+        "publicKey": "X13sDl15pL1GKMxrdF1Q+PFMUOVrMiCkq+LDi5o5u/89RtfA1aXOgF7aFx5ZzD5hO3+RbiRVxEd/9V4A0QT6FYZSso2AL8z/HwGlLujwVa333SdGdRo0XW+ac1SdnygFe4NwQzVbvTAg/jd3Me8LmBKm3vnQMh2QuG481zY8l2mDTyCQCX4bfpNaaNgOsyH6gSq3IGmKJRpSJt4cZmnwtJrck4ccxU6ZsF0M0J3CSrYRipsFrS2nkWGBTmDQB4LdGUK5O8IE1fnO4GbtgIodiIg4gnfalsQscmsUXeGCB8U8WF5Wj5QHEew2CHo3WMjgswFbkDCaX7ohVqKKS0UDrdlUnP+2cbieD+RQPo20fwg5W/K+s0te5CccLgp+WAqST7eEgvzObMnjJKiByU8W+Jh54rlW/pPWd0r6/24BY14gUvMf5PhveDEoLO9+RZefMFQkTMI9/CIXDsm8F6N6BZtyQ3S1FKgD+MKKKE2LrgqH3XdZ9jb+5UNAI3jIBZD8mbWJbeL7vhi78Ae5yWpbHXLPgscHeVew33ZVgJuGo1s/XUplQBAYf/fLlYwLPZ5sHftDlpPY2qVbZTa/e7YkqyMJihSq8CsccnNEiraxUDdE1F21N+xnlUn61s+ct/KGMJoQEkoNA2Ue3X+hE+QFdN2x95YGoIMiBpLychVw8AA90NoStmPExWKPTNdy5PXv0+p25fXskv4l+AP6niCHWzNHFKscK26t8Vrr3DJ9U4omxr4GKTutBTSLjOQRUjb13LUhZKKQmEvRy849aOh5xQ9eDkkukcE6WodPeiVfftUEclt0QG0bEBubWQpn6fmYcikjkGR4BTVoz4uiH2bTxt9kuFZG0kKLUp4F+iSImPG2d/jy5u5iNK3EZLeX6Lzp5G1tVseOekVcFDznaUJUHDSHa1RHVJqCbyI2f4bnHEVnEjhoaR2zl3ZeuuG2BRLciLscAZVAiNe7OokZ2GyGlM6qzqlBx+ooFAQt5ioxGP9yM2+vU3qfZk+Kzvwo15kFmtGAZP23JgBScLyfWmGi9uJCVck/vjClCkai7bYBQZDX3+DAMpBBgm/6l8z6v8wOvKHtTgXSi8HJfL62Wk7amxBIWKFhm3WyqXBi1a8xzZnEXWhCY97MF+k57VtjJy4+j8XmZwixpKl2OApUG3K2k2DXV0JO7AoAUYk+bF+ngrzuxfcOThteSxQcDlgb9HD7JM1ZB28J0sI0gNBRPs98h+Wxw9ZMzB//dH8cA0fR+H43Kp8QUM6rEUyJt/cadSz7jLoSHBi9sjd95pv31FA0qhrfiHwN3e1/xAuGMhAFmH4ACd5SUAMOKfv7yEFqk7B1g5Rtsa3Q7LpKlxQ4Ac7lN7YdTb0uC6UlBlApyEYy7tX/dyGBVtHaQS+UV2iJxFRbd/ix6IjWoX+2F2Phezot5JKdXcoE4oziVzCKIdK+4n/jmY/WEk7ErqWUxM0xqqrhyg+nkwjqzH4LLQfI3vFSOEzaB/f5mojhoA6wSqRBtF3FNa5/qzijYfgLuWLFOOVHGaL4ffd9DYgVPix+q9AWfVpyDxdUA5u+FOUbnHwxcCwUCxi/T02l00k6t6prhvkXOA8fPwI3P17JKf3pSc9KMHUmbWGZ78e+PpBDBsrSSMqrDxYoqNUsVv0m6QM/xLYjtovwLx+wJVNeLRJAf7HCBqtAqVoOoFmIx4MZxHLH1tPw+q2qHR5z3EBISbX2/8WZHhu2uX0D/nHZs6dMBf7oEQ==",
+        "scheme": "ml-dsa-44",
+        "signatureBytes": 2420
+      },
+      "sdkRevision": "68650ae75301f169e060698457594c9339b1bb4f",
+      "verification": "maintained SDK key generation; host operation, not a network proof",
+      "finishedAt": "2026-12-23T05:16:36.981Z"
+    },
+    {
+      "name": "PQ: native v2 transaction",
+      "status": "PASSED",
+      "startedAt": "2026-12-23T05:16:37.031Z",
+      "assertion": "confirmed native v2 receipt and recipient balance increase",
+      "transaction": {
+        "label": "native v2 PQ transfer",
+        "signature": "defdefd066b64a9ea00f7ddc3527c7b5515d0003f2892659bd5561275a597323",
+        "explorer": "https://explorer.solana.com/tx/defdefd066b64a9ea00f7ddc3527c7b5515d0003f2892659bd5561275a597323?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+        "timestamp": "2026-12-23T05:16:47.852Z",
+        "confirmationStatus": "finalized",
+        "slot": 2459130,
+        "computeUnits": 150,
+        "serializedBytes": 3898,
+        "feeLamports": 5000,
+        "error": null,
+        "version": 2,
+        "preBalances": [
+          30000000,
+          13581490960,
+          1
+        ],
+        "postBalances": [
+          28995000,
+          13582490960,
+          1
+        ],
+        "accountKeys": [
+          "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+          "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+          "11111111111111111111111111111111"
+        ],
+        "logs": null,
+        "signers": [
+          {
+            "address": "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+            "scheme": "ml-dsa-44",
+            "signatureBytes": 2420
+          }
+        ],
+        "sdkRevision": "68650ae75301f169e060698457594c9339b1bb4f"
+      },
+      "recipient": "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+      "beforeLamports": 13581490960,
+      "afterLamports": 13582490960,
+      "finishedAt": "2026-12-23T05:16:48.271Z"
+    },
+    {
+      "name": "PQ: fee payer",
+      "status": "PASSED",
+      "startedAt": "2026-12-23T05:16:48.437Z",
+      "assertion": "native ML-DSA payer confirmed; debit equals transfer plus actual fee",
+      "transaction": {
+        "label": "PQ fee payer transaction",
+        "signature": "a1ad1bc371a8978ff7ec5dc8410f63d5a7ac2d2c2d61dfa96bc2da1ccf07a729",
+        "explorer": "https://explorer.solana.com/tx/a1ad1bc371a8978ff7ec5dc8410f63d5a7ac2d2c2d61dfa96bc2da1ccf07a729?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+        "timestamp": "2026-12-23T05:16:55.077Z",
+        "confirmationStatus": "finalized",
+        "slot": 2459168,
+        "computeUnits": 150,
+        "serializedBytes": 3898,
+        "feeLamports": 5000,
+        "error": null,
+        "version": 2,
+        "preBalances": [
+          28995000,
+          13582490960,
+          1
+        ],
+        "postBalances": [
+          28989000,
+          13582491960,
+          1
+        ],
+        "accountKeys": [
+          "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+          "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+          "11111111111111111111111111111111"
+        ],
+        "logs": null,
+        "signers": [
+          {
+            "address": "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+            "scheme": "ml-dsa-44",
+            "signatureBytes": 2420
+          }
+        ],
+        "sdkRevision": "68650ae75301f169e060698457594c9339b1bb4f"
+      },
+      "beforeLamports": 28995000,
+      "afterLamports": 28989000,
+      "finishedAt": "2026-12-23T05:16:55.600Z"
+    },
+    {
+      "name": "PQ: Qora counter invocation",
+      "status": "BLOCKED",
+      "startedAt": "2026-12-23T05:16:56.277Z",
+      "reason": "BLOCKED: counter program not deployed",
+      "finishedAt": "2026-12-23T05:16:56.409Z"
+    },
+    {
+      "name": "PQ: authority migration",
+      "status": "BLOCKED",
+      "startedAt": "2026-12-23T05:16:56.580Z",
+      "reason": "BLOCKED: migration program not deployed",
+      "finishedAt": "2026-12-23T05:16:56.714Z"
+    }
+  ],
+  "transactions": [
+    {
+      "label": "isolated test-wallet airdrop",
+      "signature": "5AXsA9u4ySmTinYDXcqgAVZBMbWxLJZK5WgqxaKFjPJxxDyhjnd5cXiqscB1rk344c2GvzS3cnnjXGFPhDxbobW4",
+      "explorer": "https://explorer.solana.com/tx/5AXsA9u4ySmTinYDXcqgAVZBMbWxLJZK5WgqxaKFjPJxxDyhjnd5cXiqscB1rk344c2GvzS3cnnjXGFPhDxbobW4?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:13:38.824Z",
+      "confirmationStatus": "finalized",
+      "slot": 2452704,
+      "computeUnits": 150,
+      "serializedBytes": 215,
+      "feeLamports": 5000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        499856626558963600,
+        0,
+        1
+      ],
+      "postBalances": [
+        499856606558958600,
+        20000000000,
+        1
+      ],
+      "accountKeys": [
+        "HFTBk75qQYRsFN9c4mfjCsVPDHsa3ZWP9oRWi696aiJq",
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "11111111111111111111111111111111"
+      ],
+      "logs": null
+    },
+    {
+      "label": "fund disposable PQ address",
+      "signature": "53jiSib4M7gKeEpUbVwhKd1mQVzzzBbCsDbKAbMCEDdkMWUncuBy196syHmCQ3oTFzgqkSDXxTVMNUZ3d9VW3mAf",
+      "explorer": "https://explorer.solana.com/tx/53jiSib4M7gKeEpUbVwhKd1mQVzzzBbCsDbKAbMCEDdkMWUncuBy196syHmCQ3oTFzgqkSDXxTVMNUZ3d9VW3mAf?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:16:40.795Z",
+      "confirmationStatus": "finalized",
+      "slot": 2459092,
+      "computeUnits": 150,
+      "serializedBytes": 215,
+      "feeLamports": 5000,
+      "error": null,
+      "version": "legacy",
+      "preBalances": [
+        13611495960,
+        0,
+        1
+      ],
+      "postBalances": [
+        13581490960,
+        30000000,
+        1
+      ],
+      "accountKeys": [
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+        "11111111111111111111111111111111"
+      ],
+      "logs": null
+    },
+    {
+      "label": "native v2 PQ transfer",
+      "signature": "defdefd066b64a9ea00f7ddc3527c7b5515d0003f2892659bd5561275a597323",
+      "explorer": "https://explorer.solana.com/tx/defdefd066b64a9ea00f7ddc3527c7b5515d0003f2892659bd5561275a597323?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:16:47.852Z",
+      "confirmationStatus": "finalized",
+      "slot": 2459130,
+      "computeUnits": 150,
+      "serializedBytes": 3898,
+      "feeLamports": 5000,
+      "error": null,
+      "version": 2,
+      "preBalances": [
+        30000000,
+        13581490960,
+        1
+      ],
+      "postBalances": [
+        28995000,
+        13582490960,
+        1
+      ],
+      "accountKeys": [
+        "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "11111111111111111111111111111111"
+      ],
+      "logs": null
+    },
+    {
+      "label": "PQ fee payer transaction",
+      "signature": "a1ad1bc371a8978ff7ec5dc8410f63d5a7ac2d2c2d61dfa96bc2da1ccf07a729",
+      "explorer": "https://explorer.solana.com/tx/a1ad1bc371a8978ff7ec5dc8410f63d5a7ac2d2c2d61dfa96bc2da1ccf07a729?cluster=custom&customUrl=https%3A%2F%2Fedgenet.solana.com",
+      "timestamp": "2026-12-23T05:16:55.077Z",
+      "confirmationStatus": "finalized",
+      "slot": 2459168,
+      "computeUnits": 150,
+      "serializedBytes": 3898,
+      "feeLamports": 5000,
+      "error": null,
+      "version": 2,
+      "preBalances": [
+        28995000,
+        13582490960,
+        1
+      ],
+      "postBalances": [
+        28989000,
+        13582491960,
+        1
+      ],
+      "accountKeys": [
+        "5i2bCajPSA2r6uXxC34BH7Rzubp5zbVdHn7U9kwC6y1x",
+        "GAAcZjdWNgstq9Lte44MSWD2i2znLbJxQonBLQZ4FDKW",
+        "11111111111111111111111111111111"
+      ],
+      "logs": null
+    }
+  ],
+  "limitations": [],
+  "status": "FAILED",
+  "capabilities": {
+    "endpoint": "https://edgenet.solana.com",
+    "checkedAt": "2026-12-23T05:13:35.628Z",
+    "researchDate": "2026-12-22",
+    "genesisHash": "wnK3YuJPu95kQmNkCsSNZVphQBANPDxqXVrwBQndFWk",
+    "nodeVersion": "5.0.0-alpha.2",
+    "nativeMlDsa44": {
+      "status": "SUPPORTED",
+      "reason": "published Edgenet genesis and finalized v1/v2/8192-byte feature accounts match; native execution is separately tested",
+      "experimental": true
+    },
+    "versions": {
+      "0": {
+        "status": "SUPPORTED",
+        "reason": "established Solana v0 format",
+        "experimental": false
+      },
+      "1": {
+        "status": "SUPPORTED",
+        "reason": "active feature account reported by finalized RPC",
+        "experimental": false
+      },
+      "2": {
+        "status": "SUPPORTED",
+        "reason": "published Edgenet genesis and finalized v1/v2/8192-byte feature accounts match; native execution is separately tested",
+        "experimental": true
+      },
+      "legacy": {
+        "status": "SUPPORTED",
+        "reason": "established Solana legacy format",
+        "experimental": false
+      }
+    },
+    "maxSerializedBytes": {
+      "0": 1232,
+      "1": 8192,
+      "2": 8192,
+      "legacy": 1232
+    },
+    "runtimeAlgorithmIntrospection": {
+      "status": "UNSUPPORTED",
+      "reason": "the supported program ABI exposes is_signer, not authenticated signature-scheme metadata",
+      "experimental": false
+    },
+    "features": [
+      {
+        "address": "txv1aq4pp281K9um3tnPgkfX8UqtFT6wcVW3hNezGLL",
+        "active": true,
+        "activationSlot": "0",
+        "contextSlot": 2458124,
+        "reason": "active feature account reported by finalized RPC"
+      },
+      {
+        "address": "8KTXNkRZFexjDHadwxurDbhuchNWptwkzPxVTgVDCMy9",
+        "active": true,
+        "activationSlot": "0",
+        "contextSlot": 2458127,
+        "reason": "active feature account reported by finalized RPC"
+      },
+      {
+        "address": "TxV2Dev111111111111111111111111111111111111",
+        "active": true,
+        "activationSlot": "0",
+        "contextSlot": 2458129,
+        "reason": "active feature account reported by finalized RPC"
+      }
+    ],
+    "evidence": "rpc-reported",
+    "nativeVerification": "NOT_RUN"
+  },
+  "updatedAt": "2026-12-23T05:16:57.094Z",
+  "nativeSdk": {
+    "experimental": true,
+    "networkVerified": false,
+    "schemes": [
+      "ed25519",
+      "ml-dsa-44"
+    ],
+    "sdkRevision": "68650ae75301f169e060698457594c9339b1bb4f",
+    "versions": [
+      "legacy",
+      "0",
+      "1",
+      "2"
+    ]
+  },
+  "finishedAt": "2026-12-23T05:16:57.094Z"
+}

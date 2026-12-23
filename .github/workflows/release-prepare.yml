@@ -1,0 +1,32 @@
+name: Prepare experimental release artifacts
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.100.1
+          targets: wasm32-unknown-unknown
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.16.0
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: bash scripts/release-build.sh
+      - run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
+      - run: bash scripts/build-wasm.sh
+      - run: pnpm editor:build && pnpm --filter qora-vscode package
+      - run: pnpm playground:build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qora-0.1.0-experimental-preparation
+          path: |
+            release/
+            packages/playground/out/
+            reports/release/reproducibility.json

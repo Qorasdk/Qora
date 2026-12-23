@@ -1,0 +1,31 @@
+program AuthorityMigrationRegistry {
+    import "std/pq.qora";
+    account Registry {
+        authority: Address,
+        epoch: u64,
+        nonce: u64
+    }
+    event Migrated {
+        old_authority: Address,
+        new_authority: Address,
+        epoch: u64
+    }
+    instruction initialize(authority: Mut<Signer>, registry: Init<Registry>[payer: authority], system: SystemProgram) {
+        registry.authority = authority.key;
+        registry.epoch = 0;
+        registry.nonce = 0;
+    }
+    // Both authorities must consent within the same signed transaction.
+    instruction migrate(authority: Signer, new_authority: Signer, registry: Mut<Account<Registry>>[has_one: authority], expected_epoch: u64, expected_nonce: u64) {
+        require(registry.epoch == expected_epoch && registry.nonce == expected_nonce, AuthorityError::Replay);
+        require(authority.key != new_authority.key, AuthorityError::InvalidPolicy);
+        registry.authority = new_authority.key;
+        registry.epoch = registry.epoch + 1;
+        registry.nonce = registry.nonce + 1;
+        emit Migrated {
+            old_authority: authority.key,
+            new_authority: new_authority.key,
+            epoch: registry.epoch
+        };
+    }
+}

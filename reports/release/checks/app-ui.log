@@ -1,0 +1,12 @@
+
+> qora-workspace@0.1.0 apps:build C:\Users\User\Downloads\Telegram Desktop\Qora
+> pnpm --filter @qora/app-ui check && pnpm --filter @qora/app-ui build
+
+
+> @qora/app-ui@0.1.0 check C:\Users\User\Downloads\Telegram Desktop\Qora\packages\app-ui
+> tsc --noEmit
+
+
+> @qora/app-ui@0.1.0 build C:\Users\User\Downloads\Telegram Desktop\Qora\packages\app-ui
+> node build.mjs
+

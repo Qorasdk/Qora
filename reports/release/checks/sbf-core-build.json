@@ -1,0 +1,15 @@
+{
+  "name": "sbf-core-build",
+  "command": [
+    "bash",
+    "scripts/build-programs.sh"
+  ],
+  "status": "FAILED",
+  "exitCode": 1,
+  "signal": null,
+  "startedAt": "2026-12-23T12:06:40.512Z",
+  "finishedAt": "2026-12-23T12:07:41.715Z",
+  "elapsedMs": 61203,
+  "platform": "linux",
+  "log": "checks/sbf-core-build.log"
+}
